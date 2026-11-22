@@ -672,6 +672,39 @@ INSIGHTS = {
             ("Waar begin ik met onderzoek naar mijn klanten?", "Met wat je al hebt: analytics, reviews en klantvragen. Vul dat aan met een korte vragenlijst over koopmotieven en gesprekken met klanten."),
         ],
     },
+    "cro-is-meer-dan-conversieratio": {
+        "title": "CRO is meer dan conversieratio: waar conversie-optimalisatie echt om draait",
+        "date": "2026-11-22",
+        "dek": "De afkorting CRO doet het vak tekort. Wij richten ons nooit alleen op conversieratio, maar op omzet, de boodschap richting klanten en een roadmap met doelen en metrics.",
+        "body": [
+            "CRO staat voor conversion rate optimization: het verhogen van het percentage bezoekers dat koopt. Als afkorting klinkt dat smal. Zo smal dat je er bijna een verkeerde indruk van krijgt. Wij gebruiken de term zelf ook, maar het vak is breder, en wij richten ons nooit alleen op de conversieratio.",
+            "## Een hogere conversieratio is niet altijd meer omzet",
+            "Omzet is het product van meerdere dingen: het aantal bezoekers, het percentage dat koopt, de gemiddelde orderwaarde en hoe vaak klanten terugkomen. Een wijziging kan de ene omhoog brengen en de andere omlaag.",
+            "Een voorbeeld uit onze eigen tests: bij <a href='/cases/schuurman/'>Schuurman</a> steeg de conversie met 29,5% door een <a href='/insights/sticky-add-to-cart-test/'>sticky add-to-cart-balk</a>, terwijl de gemiddelde orderwaarde daalde. Uiteindelijk steeg de omzet per bezoeker met 10,5%. Wie alleen naar de conversieratio had gekeken, had het effect overschat. Daarom beoordelen we een test op omzet per bezoeker, niet op conversie alleen.",
+            "Het kan ook andersom gaan. Een flinke korting trekt extra bestellingen aan en laat de conversieratio stijgen, terwijl de marge verdwijnt. De conversieratio zegt dan dat het goed gaat, en de bankrekening vertelt iets anders.",
+            "## Wat er meer bij hoort",
+            "Een webshop die meer omzet draait, doet dat meestal doordat meerdere dingen kloppen. Dit zijn onderdelen van ons werk die buiten de conversieratio vallen:",
+            "<strong>De juiste boodschap richting klanten.</strong> Onderzoek naar wat bezoekers beweegt en wat hen tegenhoudt, laat zien welke woorden, argumenten en bewijzen op de site thuishoren. Die inzichten zijn ook bruikbaar buiten de site, bijvoorbeeld in advertenties en e-mail.",
+            "<strong>Klantvragen op de site afvangen.</strong> Vragen die bezoekers steeds stellen, zoals over levering, retour of maten, kun je beantwoorden voordat iemand ze hoeft te stellen. Dat helpt de bezoeker en verlaagt de werkdruk bij de klantenservice.",
+            "<strong>Meedenken met marketing.</strong> Advertenties, e-mail en de site vertellen samen één verhaal. Als de belofte in een advertentie niet terugkomt op de landingspagina, haken bezoekers af, hoe goed de pagina zelf ook is.",
+            "<strong>De koers van de site bepalen.</strong> Waar moet de webshop over een jaar staan? Dat leggen we vast en vertalen we naar een roadmap met doelstellingen.",
+            "## Een doelboom met metrics",
+            "Zo\u2019n roadmap bouwen we op een doelboom. Bovenaan staat het hoofddoel, bijvoorbeeld meer omzet. Daaronder splits je dat op in de dingen die het bepalen: verkeer, conversie, orderwaarde, terugkerende klanten. Bij elk onderdeel hoort een metric, zodat je weet waar je aan draait.",
+            "Daarnaast leggen we vangnetmetrics vast: dingen die niet mogen verslechteren terwijl de omzet stijgt, zoals het retourpercentage, de marge, de klanttevredenheid en het aantal contacten met de klantenservice. Zo weet je niet alleen of de omzet stijgt, maar ook of de rest van de webshop gezond blijft.",
+            "## Wat dit betekent voor een traject",
+            "Bij Boldframe begint het dus met onderzoek en met het vastleggen van wat succes is, niet met een lijst verbeterpunten. Daarna testen we waar het verkeer dat toelaat, zodat we weten wat echt werkt. Hoe dat in de praktijk gaat, lees je op onze pagina over de <a href='/werkwijze/'>werkwijze</a>. En waarom een lijst best practices daar geen vervanging voor is, lees je in <a href='/insights/geen-best-practices-webshop/'>Best practice bestaat niet</a>.",
+            "## Heb jij een doelboom?",
+            "Vink aan wat bij jouw webshop al gebeurt.",
+        ],
+        "steps": [],
+        "tool": "goalcheck",
+        "faq": [
+            ("Wat betekent CRO?", "CRO staat voor conversion rate optimization, in het Nederlands conversie-optimalisatie: het systematisch verbeteren van je webshop zodat meer bezoekers klant worden. Bij Boldframe kijken we daarbij naar omzet, niet alleen naar de conversieratio."),
+            ("Waarom is conversieratio niet genoeg?", "Omdat omzet ook afhangt van orderwaarde, marge en terugkerende klanten. Een hogere conversieratio kan gepaard gaan met een lagere orderwaarde of marge, waardoor je er niets aan overhoudt."),
+            ("Wat is een doelboom?", "Een schema waarin je een hoofddoel, zoals omzet, opsplitst in de onderdelen die het bepalen en per onderdeel een metric kiest. Zo zie je waar je moet ingrijpen."),
+            ("Wat zijn vangnetmetrics?", "Metrics die niet mogen verslechteren terwijl je optimaliseert, zoals retourpercentage, marge en het aantal contacten met de klantenservice."),
+        ],
+    },
     "confirmation-bias-ab-testen": {
         "title": "Confirmation bias bij A/B-testen: probeer je eigen idee te ontkrachten",
         "date": "2026-11-02",
@@ -938,7 +971,14 @@ HYPO_QUESTIONS = [
     ("Ontkrachting", ["Heb ik vooraf opgeschreven wat mij zou overtuigen dat ik ongelijk heb?"]),
     ("Testduur", ["Heb ik vooraf vastgelegd hoe lang de test loopt en wanneer ik stop?"]),
 ]
-INSIGHT_ORDER = ["confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+GOAL_QUESTIONS = [
+    ("Hoofddoel", ["Is het hoofddoel van je webshop uitgedrukt in omzet (of marge), en niet alleen in conversieratio?"]),
+    ("Doelboom", ["Heb ik mijn hoofddoel opgesplitst in verkeer, conversie, orderwaarde en terugkerende klanten, elk met een metric?"]),
+    ("Vangnetmetrics", ["Houd ik bij of retourpercentage, marge en klantenservicecontacten gelijk blijven terwijl ik optimaliseer?"]),
+    ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
+    ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
+]
+INSIGHT_ORDER = ["cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 DIENSTEN_STEPS = [
     ("Onderzoek", "search", "We brengen de customer journey van je webshop in kaart, sporen knelpunten op met heatmaps, sessieopnames en je eigen data, en leren je klanten kennen met reviews, klantvragen en interviews — geen aannames."),
@@ -1301,6 +1341,9 @@ def build_insight(slug, x):
     elif tool == "hypocheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in HYPO_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jou al gebeurt." data-hi="Je beschermt jezelf al goed tegen je eigen vooroordeel. Blijf vooral eerlijk kijken naar uitkomsten die tegenvallen." data-mid="Een goed begin. Leg de ontbrekende punten vast voordat je de volgende test start." data-low="Begin met één ding: leg voor de volgende test je primaire metric vast en schrijf op wat je zou overtuigen dat je ongelijk hebt."><h4>Check: hoe goed bescherm je jezelf tegen confirmation bias?</h4><p class="tdesc">Vink aan wat bij jou al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
+    elif tool == "goalcheck":
+        items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in GOAL_QUESTIONS)
+        tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jouw webshop al gebeurt." data-hi="Je stuurt al op meer dan conversieratio. Leg de doelboom vast, zodat je er ook over een jaar nog op kunt terugvallen." data-mid="Een goed begin. Begin met de ontbrekende punten, vooral je doelboom en je vangnetmetrics." data-low="Begin met één stap: schrijf je hoofddoel op in omzet en splits dat op in verkeer, conversie en orderwaarde."><h4>Check: stuur je op meer dan conversieratio?</h4><p class="tdesc">Vink aan wat bij jouw webshop al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
     elif tool == "uplift":
         tool_html = '''<div class="tool" id="uplift-tool"><h4>Tool: wat is extra conversie waard?</h4><p class="tdesc">Indicatieve rekenhulp. Vul je eigen cijfers in.</p>
 <label for="up-visitors">Bezoekers per maand</label><input type="number" id="up-visitors" min="0" value="20000">
@@ -1415,7 +1458,8 @@ def build_diensten():
 <div class="facts"><div data-reveal style="--d:0"><h3>Uplift-garantie</h3><p>Minimaal 10% uplift in zes maanden, anders werken we gratis door.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>Gratis website scan binnen 48 uur.</p></div><div data-reveal style="--d:2"><h3>Capaciteit</h3><p>Maximaal 5 nieuwe shops per maand, voor diepgang per klant.</p></div></div>
 <p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></p></section>
 {build_branches_section(id_attr="")}
-<section><h2 data-reveal>Voor wie dit werkt</h2><p class="lead" data-reveal style="max-width:66ch">Wij werken met een doorlopend testprogramma: geen losse optimalisaties, maar een reeks onderbouwde experimenten die samen een strategie vormen. Dat werkt voor webshops met genoeg verkeer om betrouwbaar te testen, en die bereid zijn te leren van elke uitkomst, ook als een test verliest.</p></section>
+<section><h2 data-reveal>Voor wie dit werkt</h2><p class="lead" data-reveal style="max-width:66ch">Wij werken met een doorlopend testprogramma: geen losse optimalisaties, maar een reeks onderbouwde experimenten die samen een strategie vormen. Dat werkt voor webshops met genoeg verkeer om betrouwbaar te testen, en die bereid zijn te leren van elke uitkomst, ook als een test verliest.</p>
+<p class="lead" data-reveal style="max-width:66ch">Conversie-optimalisatie (CRO) is voor ons meer dan het verhogen van een conversieratio. We sturen op omzet, op de juiste boodschap richting klanten en op een roadmap met doelen en metrics. <a href="/insights/cro-is-meer-dan-conversieratio/">Lees waarom CRO meer is dan conversieratio →</a></p></section>
 <section><h2 data-reveal>Waar we conversie-lekken vinden</h2><p class="lead" data-reveal>Herkenbaar? Dit zijn de signalen waarmee webshopondernemers meestal bij ons aankloppen.</p>
 <div class="facts">{challenges_html}</div></section>
 <section><h2 data-reveal>Onze werkwijze</h2><p class="lead" data-reveal>Van vermoeden naar bewijs, in vier stappen — dezelfde stappen die je terugziet in elke testtijdlijn bij onze <a href="/cases/">cases</a>. <a href="/werkwijze/">Lees de volledige werkwijze →</a></p>
