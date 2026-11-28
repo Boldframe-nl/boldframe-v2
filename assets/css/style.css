@@ -364,3 +364,16 @@ footer .btn{background:var(--onblue);color:var(--blue)}
 /* Insights: lange titels mogen afbreken, de datum blijft altijd zichtbaar */
 .insight-list .row h3{white-space:normal}
 .insight-list .row span{flex:none;overflow:visible;text-overflow:clip;white-space:nowrap;text-align:right}
+
+/* Funnel breakdown (illustratie) */
+figure.fb{margin:28px 0}.fb-scroll{overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.fb-grid{display:grid;grid-template-columns:repeat(7,168px);gap:12px;min-width:max-content}
+.fb-h{background:var(--blue);color:#fff;font-weight:800;font-size:14px;padding:10px;border-radius:6px 6px 0 0;display:flex;gap:8px;align-items:center}
+.fb-h span{background:#fff;color:var(--blue);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.fb-page{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-top:0;overflow:hidden}
+.fb-page i{position:absolute;left:10%;right:10%;height:14px;background:#e6e3dc;border-radius:3px}
+.fb-page i:nth-child(1){top:14px;height:40px}.fb-page i:nth-child(2){top:66px}.fb-page i:nth-child(3){top:88px;right:40%}
+.fb-page b{position:absolute;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.55),rgba(250,170,30,.25) 55%,transparent 72%)}
+.fb-hero b{left:30%;top:6px}.fb-menu b{left:6%;top:-10px}.fb-list b{left:40%;top:50px}.fb-pdp b{left:20%;top:20px}.fb-cart b{left:50%;top:70px}.fb-form b{left:24%;top:80px}.fb-thanks b{left:36%;top:0}
+.fb-note{font-size:13px;line-height:1.4;background:var(--paper,#f6f4f0);border:2px solid var(--line);border-top:0;padding:10px;border-radius:0 0 6px 6px}
+.fb-theme{display:block;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);margin-bottom:4px}

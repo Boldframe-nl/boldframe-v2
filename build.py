@@ -590,6 +590,28 @@ def build_testimonials():
 
 STATUS_LABEL = {"w": "Winnaar", "v": "Verliezer", "l": "Loopt nog", "n": "Inconclusief"}
 
+FUNNEL_DEMO = [
+    ("1", "Homepage", "hero", "De hero wordt goed gezien, maar de blokjes met voordelen daaronder krijgen nauwelijks scroll.", "Waardepropositie"),
+    ("2", "Menu", "menu", "Veel kliks op ‘Sale’, bijna geen op de categorie waar de meeste omzet vandaan komt.", "Prijsbewust"),
+    ("3", "Collectiepagina", "list", "Filters worden amper gebruikt, bezoekers scrollen lang door een lijst zonder te kiezen.", "Effectiviteit"),
+    ("4", "Productpagina", "pdp", "Beoordelingen staan onder de vouw. Veel kliks op de foto’s, weinig op de beschrijving.", "Vertrouwen"),
+    ("5", "Winkelwagen", "cart", "Bezoekers klikken op de verzendinformatie. Die staat er niet op de pagina zelf.", "Vertrouwen"),
+    ("6", "Checkout", "form", "Veel rage clicks bij het kortingscodeveld. Bezoekers gaan zoeken naar een code.", "Prijsbewust"),
+    ("7", "Bedankpagina", "thanks", "Bezoekers scrollen niet door. Geen vervolgstap zichtbaar zonder scrollen.", "Effectiviteit"),
+]
+def funnel_demo_html():
+    cols = ""
+    for n, t, k, note, theme in FUNNEL_DEMO:
+        cols += f'<div class="fb-col"><div class="fb-h"><span>{n}</span>{t}</div><div class="fb-page fb-{k}" aria-hidden="true"><i></i><i></i><i></i><b></b></div><div class="fb-note"><span class="fb-theme">{theme}</span>{note}</div></div>'
+    return f'<figure class="fb"><div class="fb-scroll"><div class="fb-grid">{cols}</div></div><figcaption>Fictief voorbeeld ter illustratie: de zeven pagina’s naast elkaar, met bovenaan de paginatitel en eronder notities met een thema.</figcaption></figure>'
+
+HEAT_QUESTIONS = [
+    ("Moment", ["Gebruik ik heatmaps aan het begin van een onderzoeksperiode, in plaats van er constant naar te kijken?"]),
+    ("Klantreis", ["Zet ik de pagina’s van homepage tot bedankpagina naast elkaar in één overzicht?"]),
+    ("Notities", ["Leg ik per pagina vast waar bezoekers volgens mij tegenaan lopen?"]),
+    ("Thema’s", ["Bundel ik die notities in thema’s die over meerdere pagina’s lopen?"]),
+    ("Meerdere bronnen", ["Onderbouw ik hypotheses ook met interviews, reviews, klantenservicevragen of analytics?"]),
+]
 INSIGHTS = {
     "hoeveel-verkeer-om-te-testen": {
         "title": "Hoeveel verkeer heb je nodig om te testen?",
@@ -670,6 +692,49 @@ INSIGHTS = {
             ("Wat is het verschil tussen een best practice en een goede praktijk?", "Een best practice voer je zonder meer door. Een goede praktijk is een hypothese die je eerst test bij je eigen bezoekers."),
             ("Moet ik dan alles testen?", "Waar je genoeg verkeer voor hebt wel. Heb je te weinig bezoekers voor een betrouwbare test, dan kun je goede praktijken met onderzoek en analyse toepassen, maar blijft de uitkomst een inschatting."),
             ("Waar begin ik met onderzoek naar mijn klanten?", "Met wat je al hebt: analytics, reviews en klantvragen. Vul dat aan met een korte vragenlijst over koopmotieven en gesprekken met klanten."),
+        ],
+    },
+    "heatmaps-webshop-funnel-breakdown": {
+        "title": "Heatmaps voor webshops: zo gebruik je ze in een funnel breakdown",
+        "date": "2026-11-28",
+        "dek": "Heatmaps laten zien wat bezoekers doen, niet waarom. Zo zetten we ze in voor webshops: naast elkaar als klantreis, met thema’s en als onderbouwing voor hypotheses.",
+        "body": [
+            "Een heatmap laat zien waar bezoekers klikken, hoe ver ze scrollen en wat ze wel en niet zien. Handig, maar je kunt er uren naar staren zonder dat het iets oplevert. Dit artikel gaat over hoe wij heatmaps voor webshops inzetten, en waarom we ze bewust niet continu gebruiken.",
+            "## Wanneer gebruiken wij heatmaps?",
+            "Bij de eerste onboarding van een klant en daarna aan het begin van elke onderzoeksprint. Een onderzoeksprint duurt bij ons twee tot drie maanden. Aan het eind van zo’n periode bekijken we wat de tests en het onderzoek ons hebben geleerd, en we starten de volgende periode met een nieuwe analyse. Bij grote wijzigingen op de site doen we de analyse ook opnieuw, zodat we zien hoe de site daarna wordt ervaren en wat die wijzigingen hebben bijgedragen.",
+            "Dat is deels bewust. Wie constant naar heatmaps kijkt, verdrinkt in de data, en zo sterk is de tool ook weer niet. Je ziet wat er gebeurt, maar niet waarom. Dat laatste moet je zelf bedenken en daarna toetsen.",
+            "## Alleen voor webshops",
+            "Wij gebruiken heatmaps uitsluitend voor webshops. Dat heeft een reden: een webshop heeft een vaste klantreis die je helemaal kunt volgen, van homepage tot bedankpagina. Daardoor kun je de heatmaps in een funnel breakdown naast elkaar zetten, en dat is waar ze het meest opleveren.",
+            "## De funnel breakdown",
+            "We lopen de klantreis stap voor stap door: homepage, menu, collectiepagina, productpagina, winkelwagen, checkout en bedankpagina. Van elke pagina zetten we de scrolldiepte en de clickmap naast elkaar, met de paginatitel erboven.",
+            funnel_demo_html(),
+            "Dat geeft drie dingen. Je krijgt een overzicht van hoe een bezoeker de hele klantreis doorloopt. Je kunt de uitval per pagina controleren aan de hand van het aantal sessies. En je kunt notities plaatsen op de plekken waar bezoekers volgens jou tegen iets aanlopen, zoals motivatie, informatievoorziening of bruikbaarheid.",
+            "## Van losse inzichten naar thema’s",
+            "Door de notities naast elkaar te leggen, zie je dat dezelfde problemen op meerdere pagina’s terugkomen. Dat zijn thema’s, bijvoorbeeld waardepropositie, vertrouwen, prijsbewustzijn, effectiviteit van het artikel of autoriteit. Een thema is sterker dan een losse observatie, omdat het door meerdere pagina’s wordt ondersteund.",
+            "Leg je dit niet vast, dan loop je het risico dat je uren naar heatmaps kijkt, losse inzichten verzamelt en die niet goed documenteert. Je weet dan achteraf niet meer welke observatie bij welk thema hoort.",
+            "## Eén bron is niet genoeg",
+            "Wij halen hypotheses nooit alleen uit heatmaps. Thema’s onderbouwen we met zoveel mogelijk bronnen: interviews met klanten, reviews, chatberichten en klantenservicevragen, analytics en de uitkomsten van eerdere tests. Een heatmap ondersteunt meestal vooral wat je al vermoedt. Je kunt zien of iets wat je denkt ook werkelijk gebeurt. Meer over onze aanpak lees je op de pagina over onze <a href='/werkwijze/'>werkwijze</a>.",
+            "## Een voorbeeld: links in blogteksten bij Ecodor",
+            "Bij <a href='/cases/ecodor/'>Ecodor</a> zagen we in de heatmaps dat tekstlinks in blogberichten regelmatig werden aangeklikt, terwijl ze in de teksten nauwelijks opvielen. Bezoekers vonden de links dus wel, maar moesten ernaar zoeken. Dat leidde tot een concrete hypothese: als links opvallender zijn, komen meer bezoekers bij de informatie die ze zoeken.",
+            "We testten dat door alle links op de hele website een opvallende, dikgedrukte groene kleur te geven. De variant won: meer bezoekers kwamen bij de informatie die ze wilden zien, en er werd meer besteld. De heatmap gaf geen antwoord, maar wees wel de plek aan waar we moesten zoeken.",
+            "## Heatmaps tijdens en na een A/B-test",
+            "Heatmaps en sessieopnames zijn ook nuttig tijdens een test. Bij de eindevaluatie kijk je hoe de variant echt is ervaren, en bepaal je mede waarom hij won, verloor of geen effect had. Alleen afgaan op het dashboard van je testtool, en een groene uitslag simpelweg doorvoeren, is te weinig. Je wilt zo goed mogelijk begrijpen waarom iets gebeurt en een winnaar op alle manieren proberen te ontkrachten. Daarover lees je meer in ons artikel over <a href='/insights/confirmation-bias-ab-testen/'>confirmation bias bij A/B-testen</a>.",
+            "## Een klik is geen omzet",
+            "Dit is een veelgemaakte vergissing. Dat een bezoeker op je grote knop klikt en sneller op de productpagina komt, betekent niet dat hij sneller gaat bestellen. Misschien mist hij onderweg juist informatie. Een keuzehulp met 1% kliks kan veel meer waard zijn dan een menu-item met 5%. Je kunt de omzet achter een klik meten. Hoe dat werkt, behandelen we in een apart artikel.",
+            "## Tip: laat AI helpen met Clarity",
+            "Wij gebruiken vooral Microsoft Clarity. Die tool kan van de heatmaps en sessieopnames best goede samenvattingen maken. Dat is een snel startpunt om te begrijpen wat al die data betekent. Je kunt er ook op een chatachtige manier met AI over praten en specifieke vragen stellen. Zie het als een eerste lezing: controleer de samenvatting altijd zelf aan de hand van de opnames.",
+            "## Check: doe je het goed?",
+            "Vink aan wat bij jouw webshop al gebeurt.",
+        ],
+        "steps": [],
+        "tool": "heatcheck",
+        "faq": [
+            ("Wat is een heatmap?", "Een visuele weergave van waar bezoekers op een pagina klikken en hoe ver ze scrollen. Zo zie je wat bezoekers wel en niet zien."),
+            ("Welke tool gebruikt Boldframe voor heatmaps?", "Vooral Microsoft Clarity. Hotjar kan ook. Clarity maakt bovendien samenvattingen van heatmaps en sessieopnames, en je kunt er met AI vragen over stellen."),
+            ("Wat is een funnel breakdown?", "De klantreis van je webshop, pagina voor pagina naast elkaar gezet: homepage, menu, collectiepagina, productpagina, winkelwagen, checkout en bedankpagina. Met scrolldiepte, clickmaps en notities per pagina."),
+            ("Hoe vaak moet je heatmaps bekijken?", "Wij doen het bij de onboarding, aan het begin van elke onderzoeksprint van twee tot drie maanden en bij grote wijzigingen op de site. Constant kijken levert vooral losse, moeilijk te gebruiken inzichten op."),
+            ("Kun je hypotheses opstellen op basis van heatmaps alleen?", "Dat raden we af. Combineer heatmaps met klantinterviews, reviews, chatberichten, klantenservicevragen en analytics, en bundel de inzichten in thema’s."),
+            ("Is een klik hetzelfde als omzet?", "Nee. Meer kliks op een knop betekent niet automatisch meer bestellingen. Meet daarom de omzet achter een klik, niet alleen het aantal kliks."),
         ],
     },
     "cro-is-meer-dan-conversieratio": {
@@ -978,7 +1043,7 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 DIENSTEN_STEPS = [
     ("Onderzoek", "search", "We brengen de customer journey van je webshop in kaart, sporen knelpunten op met heatmaps, sessieopnames en je eigen data, en leren je klanten kennen met reviews, klantvragen en interviews — geen aannames."),
@@ -1341,6 +1406,9 @@ def build_insight(slug, x):
     elif tool == "hypocheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in HYPO_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jou al gebeurt." data-hi="Je beschermt jezelf al goed tegen je eigen vooroordeel. Blijf vooral eerlijk kijken naar uitkomsten die tegenvallen." data-mid="Een goed begin. Leg de ontbrekende punten vast voordat je de volgende test start." data-low="Begin met één ding: leg voor de volgende test je primaire metric vast en schrijf op wat je zou overtuigen dat je ongelijk hebt."><h4>Check: hoe goed bescherm je jezelf tegen confirmation bias?</h4><p class="tdesc">Vink aan wat bij jou al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
+    elif tool == "heatcheck":
+        items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in HEAT_QUESTIONS)
+        tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jou al gebeurt." data-hi="Je gebruikt heatmaps zoals bedoeld: als onderdeel van een breder onderzoek. Vergeet niet om ook bij een test te kijken hoe de variant is ervaren." data-mid="Een goed begin. Zet de ontbrekende stappen in je volgende onderzoeksperiode." data-low="Begin met één funnel breakdown: zet de pagina’s naast elkaar en schrijf per pagina op waar bezoekers tegenaan lijken te lopen."><h4>Check: gebruik je heatmaps slim?</h4><p class="tdesc">Vink aan wat bij jou al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
     elif tool == "goalcheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in GOAL_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jouw webshop al gebeurt." data-hi="Je stuurt al op meer dan conversieratio. Leg de doelboom vast, zodat je er ook over een jaar nog op kunt terugvallen." data-mid="Een goed begin. Begin met de ontbrekende punten, vooral je doelboom en je vangnetmetrics." data-low="Begin met één stap: schrijf je hoofddoel op in omzet en splits dat op in verkeer, conversie en orderwaarde."><h4>Check: stuur je op meer dan conversieratio?</h4><p class="tdesc">Vink aan wat bij jouw webshop al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
@@ -1381,7 +1449,7 @@ def build_insight(slug, x):
     schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n"
     body = f'''<a class="back" href="/insights/">← Alle insights</a>
 <header class="hero" style="padding-top:32px;padding-bottom:24px">{HERO_BG}<span class="meta">{fmt_date(x['date'])} · Door Roy van Hees</span><h1 class="case">{x['title']}</h1><p>{x['dek']}</p></header>
-<section class="art">{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith("<ul") else f"<p>{p}</p>")) for p in x['body'])}{steps_html}{tool_html}</section>
+<section class="art">{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith(("<ul", "<figure")) else f"<p>{p}</p>")) for p in x['body'])}{steps_html}{tool_html}</section>
 {faq_html}<section class="art"><div class="byline"><img src="/assets/img/roy.jpg" alt="Roy van Hees" width="72" height="72" loading="lazy"><p><strong>Geschreven door <a href="/over-ons/">Roy van Hees</a></strong>, oprichter van Boldframe. Hij werkt al elf jaar in de e-commerce en doet tegenwoordig vooral onderzoek en A/B-tests voor webshops.</p></div></section>{build_signup()}'''
     desc = x["dek"] if len(x["dek"]) <= 160 else x["dek"][:157].rsplit(" ", 1)[0] + "…"
     return page(x["title"], desc, f"/insights/{slug}/", body, schema)
