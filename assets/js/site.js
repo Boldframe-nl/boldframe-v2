@@ -379,6 +379,54 @@ document.addEventListener("pointermove", (e) => {
   }
 })();
 
+// 14) Tools: survey samenstellen en testduur plannen (insights).
+(function () {
+  const sv = document.getElementById("sv-tool");
+  if (sv) {
+    const out = document.getElementById("sv-out");
+    const boxes = Array.from(sv.querySelectorAll("input[type=checkbox]"));
+    const update = () => {
+      out.value = boxes.filter((b) => b.checked).map((b, i) => (i + 1) + ". " + b.parentElement.textContent.replace(/\s+/g, " ").trim()).join("\n");
+    };
+    boxes.forEach((b) => b.addEventListener("change", update));
+    update();
+  }
+
+  const tp = document.getElementById("tp-tool");
+  if (tp) {
+    const out = document.getElementById("tp-out");
+    const el = (i) => document.getElementById(i);
+    const nl = (n, d) => n.toLocaleString(LOC, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+    const iso = (d) => d.toISOString().slice(0, 10);
+    if (!el("tp-start").value) el("tp-start").value = iso(new Date());
+    const update = () => {
+      const ev = parseFloat(el("tp-events").value), vr = parseInt(el("tp-var").value, 10), c = parseFloat(el("tp-sig").value), exp = parseFloat(el("tp-exp").value) / 100;
+      if (!(ev > 0 && exp > 0)) { out.textContent = T("Vul alle velden in voor een indicatie.", "Fill in all fields for an indication."); return; }
+      const rows = [];
+      let pick = null;
+      for (let w = 2; w <= 8; w++) {
+        const n = (ev * (w / 4)) / vr;
+        const mde = Math.sqrt(c / n);
+        if (w % 2 === 0) rows.push(T("Na " + w + " weken", "After " + w + " weeks") + ": " + T("zo’n " + nl(Math.round(n)) + " gebeurtenissen per versie, kleinste meetbare effect ongeveer ", "about " + nl(Math.round(n)) + " events per version, smallest measurable effect about ") + nl(mde * 100, mde < 0.1 ? 1 : 0) + "%");
+        if (pick === null && mde <= exp) pick = w;
+      }
+      let verdict;
+      if (pick) {
+        const start = new Date(el("tp-start").value + "T12:00:00");
+        const end = new Date(start.getTime() + pick * 7 * 86400000);
+        const f = (d) => d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
+        verdict = T("Plan <strong>" + pick + " volle weken</strong>" + (isNaN(start) ? "" : ": van " + f(start) + " tot en met " + f(new Date(end.getTime() - 86400000))) + ". Schrijf dit op voordat de test start en hou je eraan.", "Plan <strong>" + pick + " full weeks</strong>" + (isNaN(start) ? "" : ": from " + f(start) + " up to and including " + f(new Date(end.getTime() - 86400000))) + ". Write this down before the test starts and stick to it.");
+        if (pick < 4) verdict += T(" Onze standaard ligt tussen de vier en acht weken; twee weken is het minimum.", " Our standard is between four and eight weeks; two weeks is the minimum.");
+      } else {
+        verdict = T("Met dit volume meet je binnen acht weken dit effect niet. Test deze wijziging niet apart: bundel meerdere wijzigingen tot één grotere test, kies een meetwaarde die vaker voorkomt, of voer door op basis van onderzoek.", "With this volume you cannot measure this effect within eight weeks. Do not test this change on its own: bundle several changes into one bigger test, choose a metric that occurs more often, or implement it based on research.");
+      }
+      out.innerHTML = rows.join("<br>") + "<br><br>" + verdict + "<br><small>" + T("Vuistregel: kleinste meetbare effect op conversie. Voor omzet per bezoeker ligt het ruwweg 1,3 tot 1,5 keer hoger.", "Rule of thumb: smallest measurable effect on conversion. For revenue per visitor it is roughly 1.3 to 1.5 times higher.") + "</small>";
+    };
+    ["tp-events", "tp-var", "tp-sig", "tp-exp", "tp-start"].forEach((i) => el(i).addEventListener("input", update));
+    update();
+  }
+})();
+
 // 12) Meetpunten voor micro-conversies (alleen als GA4 is geladen, dus na toestemming).
 (function () {
   const ev = (name, params) => { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); };

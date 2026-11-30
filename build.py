@@ -257,8 +257,8 @@ CASES = {
                 "observation": "Uit onze koopmotieven-survey (95 kopers) bleek dat zelfs kopers nog twijfelen aan de werking van het product en de oprechtheid van de site.",
                 "principle": "Social proof: ervaringen van andere klanten nemen twijfel weg op het moment dat de bezoeker beslist.",
                 "hyp": "Als we onder de trust-box op de productpagina’s van de urineproducten een compacte slider met zes echte klantreviews plaatsen, stijgt het percentage bezoekers dat bestelt, omdat twijfel aan de werking de grootste rem is.",
-                "metrics": [("-3 tot -9%", "Omzet per bezoeker", "na correctie van een foutieve order")],
-                "note": "We stopten de test voortijdig. Een eventueel klein effect betrouwbaar aantonen had nog zo’n twee maanden geduurd, en Black Friday zou de uitkomst vertekenen. In de eerste cijfers zat bovendien een order in een andere valuta die verkeerd was meegerekend; zonder die order komt de omzet per bezoeker op -3 tot -9%.",
+                "metrics": [("-3 tot -9%", "Omzet per bezoeker", "")],
+                "note": "We stopten de test voortijdig. Een eventueel klein effect betrouwbaar aantonen had nog zo’n twee maanden geduurd, en Black Friday zou de uitkomst vertekenen. De omzet per bezoeker kwam uit op -3 tot -9%.",
                 "learn": "Extra social proof onder de trust-box voegt niets toe en neigt negatief. De beoordeling van 4,9 die al in de trust-box staat, is waarschijnlijk genoeg. Extra elementen blijven bij Ecodor een risico, dus de pagina blijft zoals hij was en de testruimte gaat naar tests met meer potentieel.",
                 "pinned": False,
             },
@@ -551,7 +551,7 @@ CASES = {
                 "principle": "Prijsframing en anchoring: een doorgestreepte prijs dient als anker en een percentage maakt het voordeel concreet. Daarnaast verliesaversie: wie niet bestelt, mist de korting.",
                 "hyp": "Als we het prijsvoordeel al op de productkaart laten zien, met percentages, het bespaarde bedrag en een label ‘Gratis verzending’, sluiten we aan op het belangrijkste koopmotief en verwachten we meer doorkliks naar productpagina’s en meer orders.",
                 "metrics": [("+17,5%", "Gemiddelde orderwaarde", "significant"), ("+22,5%", "Orderwaarde op mobiel", "99,6% kans"), ("+12,5%", "Omzet per bezoeker", "trend, niet significant"), ("-2,4%", "Doorklik naar de productpagina", "primaire metric")],
-                "note": "De test liep 31 dagen met ongeveer 1.100 bezoekers per variant. De primaire metric, de doorklik naar de productpagina, won niet. Wel voegden bezoekers vaker iets toe aan de winkelwagen (+4,7%) en nam het aantal orders toe (+4,6%, niet significant). Het besluit rust daarom op orderwaarde en omzet per bezoeker. In de eerste weken is omzet dubbel geteld; het relatieve verschil is bruikbaar, de bedragen van het testtool niet. Vooral duurdere producten waren afgeprijsd, en november had veel aanbiedingen, dus buiten zo’n periode kan het effect kleiner zijn.",
+                "note": "De test liep 31 dagen met ongeveer 1.100 bezoekers per variant. De primaire metric, de doorklik naar de productpagina, won niet. Wel voegden bezoekers vaker iets toe aan de winkelwagen (+4,7%) en nam het aantal orders toe (+4,6%, niet significant). Het besluit rust daarom op orderwaarde en omzet per bezoeker. Vooral duurdere producten waren afgeprijsd, en november had veel aanbiedingen, dus buiten zo’n periode kan het effect kleiner zijn.",
                 "learn": "Prijsvoordeel zichtbaar maken stuurt naar een hogere orderwaarde, niet naar meer klikken: bezoekers kiezen gerichter en vaker een duurder product. We hebben de wijziging voor alle bezoekers aangezet. Omdat de test een bundel was, weten we nog niet welk onderdeel het effect geeft. Dat isoleren we met een vervolgtest: alleen het label ‘Gratis verzending’ tegenover alleen de kortingspercentages.",
                 "img": "/assets/img/tests/s6.jpg", "alt": "Schuurman productkaarten voor en na: kortingspercentage, bespaard bedrag en label Gratis verzending",
                 "pinned": False,
@@ -563,7 +563,7 @@ CASES = {
                 "principle": "Vertrouwen en sociale bewijskracht: wie ziet dat anderen tevreden zijn en dat er een echt persoon achter de winkel staat, twijfelt minder.",
                 "hyp": "Als we de losse checklist onder de add-to-cart vervangen door één compacte trust-sectie met de reviewscore (4,85/5 uit 235+ beoordelingen), een slider met klantreviews en Maarten als persoonlijke specialist, nemen we twijfel over de betrouwbaarheid van de winkel weg op het moment dat de bezoeker beslist. Dat leidt tot een hogere add-to-cart rate en een hogere algehele conversieratio.",
                 "metrics": [("-0,6%", "Add-to-cart (primair)", ""), ("-3,3%", "Conversieratio", "28% kans op winst"), ("+2,75%", "Interactie op de pagina", "wel significant"), ("ca. -5%", "Omzet per bezoeker", "niet significant")],
-                "note": "De test liep 28 dagen met 2.617 bezoekers in de controle en 2.673 in de variant. Primaire metric: add-to-cart rate op de productpagina. Secundair: conversieratio, klikken op WhatsApp naar Maarten en klikken naar de beoordelingenpagina. In de cijfers van het dashboard werd omzet dubbel geteld; op basis van conversie en orderwaarde komt de omzet per bezoeker uit op ongeveer -5%.",
+                "note": "De test liep 28 dagen met 2.617 bezoekers in de controle en 2.673 in de variant. Primaire metric: add-to-cart rate op de productpagina. Secundair: conversieratio, klikken op WhatsApp naar Maarten en klikken naar de beoordelingenpagina. De omzet per bezoeker, berekend uit conversie en orderwaarde, komt uit op ongeveer -5%.",
                 "learn": "Meer vertrouwen is niet meer verkopen: wie het voer al kent, wil vooral snel bestellen. Bezoekers deden wel meer op de pagina, maar bestelden niet vaker, en extra klikopties leiden mogelijk af van bestellen. Daarom hebben we de grote variant niet doorgevoerd.",
                 "img": "/assets/img/tests/s5.jpg", "alt": "Schuurman productpagina op mobiel voor en na: compacte trust-sectie met reviews en persoonlijk advies",
                 "next": "Als directe aanpassing, zonder nieuwe test, staat nu een vereenvoudigde versie live: de reviewscore als gewone tekst en een opgeschoonde lijst van vijf punten. De klikbare elementen die we verdachten van afleiden, zijn weggelaten. We volgen de add-to-cart rate over vier weken voor en na de wijziging.",
@@ -685,6 +685,69 @@ HEAT_QUESTIONS = [
     ("Meerdere bronnen", ["Onderbouw ik hypotheses ook met interviews, reviews, klantenservicevragen of analytics?"]),
 ]
 INSIGHTS = {
+    "koopmotieven-survey-webshop": {
+        "title": "Waarom kocht je hier, en waar twijfelde je over?",
+        "date": "2026-12-03",
+        "publish": "2026-12-03",
+        "dek": "Twee vragen aan kopers leveren ons meer op dan de meeste dashboards: waarom ze hier kochten en waar ze bijna over twijfelden. Zo zetten we de survey op, en zo gebruiken we de antwoorden.",
+        "body": [
+            "<figure class=\"fig\"><img src=\"/assets/img/insights/koopmotieven-survey.jpg\" alt=\"De vraag ‘Waarom kocht je hier?’ op een blauwe achtergrond met bergen\" width=\"1200\" height=\"630\" loading=\"lazy\"></figure>",
+            "## Eerst de vraag, dan de data",
+            "Een dashboard laat zien wat bezoekers doen. Waarom ze dat doen, zie je er niet in. Daarom beginnen we bij elke webshop niet bij de cijfers, maar bij wat er al leeft: wat denkt de klant, en wat willen wij weten. Een korte survey direct na de aankoop, gemaakt in Tally, is daar onze eerste stap voor.",
+            "## De twee vragen die elke keer terugkomen",
+            "<ul><li><strong>Waarom kocht je bij ons?</strong></li><li><strong>Wat deed je bijna twijfelen?</strong></li></ul>",
+            "We gebruiken bij elke webshop dezelfde basisopzet, zodat de resultaten tussen shops vergelijkbaar zijn. Alles wat daar bovenop komt, hangt af van wat we willen weten.",
+            "## Wat het bij twee webshops opleverde",
+            "<ul><li><strong>Ecodor</strong> (95 kopers): zelfs kopers twijfelen nog aan de werking van het product en aan de oprechtheid van de site.</li><li><strong>Schuurman</strong> (140 bruikbare antwoorden): 51% noemt prijs als reden om te bestellen, en 64% als aanbiedingen en gratis verzending meetellen. Drie kopers noemden de verzendkosten als barrière.</li></ul>",
+            "Bij Schuurman stond op de categoriepagina’s alleen een generiek label ‘Aanbieding’. Dat werd de basis voor <a href='/cases/schuurman/'>een test met het prijsvoordeel op de productkaart</a>. Zonder de survey hadden we niet geweten dat prijs voor zoveel kopers de reden is.",
+            "## Welke vragen kun je erbij zetten?",
+            "Stel de vragenlijst bij zodra de antwoorden zich gaan herhalen en de eerste inzichten binnen zijn. Voorbeelden voor een volgende ronde: hoe kwam je bij ons terecht, zocht je nog iets dat je niet kon vinden, bestel je weleens bij een concurrent. Voor bezoekers die afhaken kun je een korte exit-poll gebruiken.",
+            "Eén vraag zetten we er altijd bij, direct na de aankoop: ‘Hoe makkelijk was het om je bestelling te plaatsen?’ op een schaal van 1 tot 7. Dat is de Customer Effort Score. Hij meet precies waar wij aan werken: de wrijving in de funnel. Een lage of dalende score is een signaal om de sessie-opnames en de funnel te bekijken.",
+            "## Wat je met de antwoorden doet",
+            "<ol><li>Zet elke observatie op een los kaartje, met de bron erbij.</li><li>Leg kaartjes die over hetzelfde onderliggende probleem of dezelfde drijfveer gaan bij elkaar.</li><li>Geef het thema een naam, als klantbehoefte, drijfveer of blokkade.</li><li>Weeg het thema: hoe vaker en uit hoe meer verschillende bronnen het terugkomt, hoe sterker het is. Een thema uit drie bronnen weegt zwaarder dan tien kaartjes uit één bron.</li></ol>",
+            "Open antwoorden zijn ook input voor de 5 Whys: vijf keer achter elkaar ‘waarom?’ vragen, tot je bij de echte drijfveer uitkomt.",
+            "## Wat een survey niet is",
+            "<ul><li>Alleen kopers antwoorden. Wie afhaakte, hoor je niet. Daar is de exit-poll voor.</li><li>Klanten zijn niet rationeel. Wat ze zeggen, leggen we daarom altijd naast wat ze doen. Een twijfel uit de survey wordt pas een sterk thema als we hem ook in het gedrag terugzien.</li><li>Een survey levert hypotheses op, geen bewijs. Bewijs komt uit een A/B-test.</li><li>Je hebt genoeg bestellingen nodig om voldoende reacties te krijgen.</li></ul>",
+            "## Stel je eigen survey samen",
+        ],
+        "steps": [],
+        "tool": "surveygen",
+        "faq": [
+            ("Wanneer stuur je een koopmotieven-survey?", "Direct na de aankoop, bijvoorbeeld op de bedankpagina. Dan is de beslissing nog vers."),
+            ("Hoeveel vragen zet je in de survey?", "Begin met twee: waarom kocht je bij ons, en wat deed je bijna twijfelen. Voeg vragen toe zodra de antwoorden zich gaan herhalen."),
+            ("Wat is de Customer Effort Score?", "Een vraag direct na de aankoop: ‘Hoe makkelijk was het om je bestelling te plaatsen?’ op een schaal van 1 tot 7. Een lage of dalende score is een signaal om te zoeken naar wrijving in de funnel."),
+        ],
+    },
+    "testduur-vooraf-bepalen": {
+        "title": "Bepaal de duur van je A/B-test vooraf, en houd je eraan",
+        "date": "2026-12-17",
+        "publish": "2026-12-17",
+        "dek": "Na 15 dagen stond onze test op +9,4% met 95% kans. Na 28 dagen was het -0,6%. Daarom leggen we de looptijd vooraf vast, in volle weken, en wijken we er niet van af. Zo reken je hem uit.",
+        "body": [
+            "## Wat er gebeurde",
+            "Bij Schuurman testten we een compacte trust-sectie onder de add-to-cart-knop. Na 15 dagen stond de add-to-cart rate op +9,4%, met 95% kans dat de variant beter was. Na 28 dagen stond hij op -0,6%. Waren we na 15 dagen gestopt, dan hadden we een winnaar uitgerold die geen winnaar was.",
+            "Bij een titeltest voor Ecodor zagen we het andersom: de doorklik stond na 9 dagen op -11% en na 18 dagen rond nul.",
+            "## Waarom een test heen en weer schommelt",
+            "In de eerste dagen zijn er weinig gebeurtenissen, dus het percentage schommelt flink door een paar bestellingen meer of minder. Dat een test vroeg 95% kans laat zien, betekent niet dat hij die kans houdt. Wie elke dag kijkt en stopt zodra het groen is, heeft een veel grotere kans op een schijnwinnaar dan de 5% of 10% die hij dacht te accepteren. Een vroeg gestopte test toont bovendien vaker een effect dat te groot is.",
+            "## De regel: bepaal de looptijd vooraf, in volle weken",
+            "<ol><li>Reken vooraf uit welk effect je met jouw verkeer kunt meten.</li><li>Kies een looptijd in volle weken, zodat elke weekdag even vaak meetelt. Op maandag koopt een klant anders dan op zondag.</li><li>Beoordeel nooit eerder dan na twee volle weken. Onze standaard ligt tussen de vier en acht weken, afhankelijk van het volume.</li><li>Schrijf de einddatum op voordat de test start, samen met de besluitregel, bijvoorbeeld: ‘inconclusief betekent doorvoeren, duidelijk negatief betekent terugzetten’.</li><li>Hou je eraan. Stop niet eerder omdat het groen is, en verleng niet omdat het ‘bijna’ significant is.</li></ol>",
+            "Eén uitzondering spreken we vooraf af: een bloeder-regel. Daalt de omzet per bezoeker hard, bijvoorbeeld -15% of slechter op meer dan 100 bestellingen, dan stoppen we eerder om de schade te beperken.",
+            "## De rekensom",
+            "Het kleinste effect dat je kunt meten, is bij een vuistregel ongeveer de wortel van 9 gedeeld door N. Daarbij gaan we uit van 90% kans (eenzijdig) en 80% power, en is N het aantal gebeurtenissen per variant, zoals bestellingen of add-to-carts. Bij 95% zekerheid (tweezijdig) wordt het de wortel van 16 gedeeld door N.",
+            "Voorbeeld Schuurman, met ongeveer 1.000 bestellingen per 28 dagen en 90% kans:",
+            "<ul><li><strong>4 weken:</strong> zo’n 500 bestellingen per variant, kleinste meetbare effect op conversie ongeveer 13%.</li><li><strong>6 weken:</strong> zo’n 750 bestellingen per variant, ongeveer 11%.</li><li><strong>8 weken:</strong> zo’n 1.000 bestellingen per variant, ongeveer 9,5%.</li></ul>",
+            "Voor omzet per bezoeker ligt het kleinste meetbare effect ruwweg 1,3 tot 1,5 keer hoger dan voor conversie. Ligt het kleinste meetbare effect boven wat de wijziging realistisch kan opleveren, dan test je haar niet apart. Dan voer je haar door op basis van onderzoek, of bundel je meerdere kleine wijzigingen tot één grotere test.",
+            "Wil je het uitrekenen op bezoekers en conversieratio, gebruik dan ook <a href='/insights/hoeveel-verkeer-om-te-testen/'>Hoeveel verkeer heb je nodig om te testen?</a>",
+            "## Plan je testduur",
+        ],
+        "steps": [],
+        "tool": "plantest",
+        "faq": [
+            ("Hoe lang moet een A/B-test duren?", "Dat bepaal je vooraf, in volle weken, op basis van het effect dat je met jouw aantal bestellingen of add-to-carts kunt meten. Minimaal twee volle weken, en bij ons meestal tussen de vier en acht."),
+            ("Mag je een A/B-test eerder stoppen als hij al significant is?", "Nee. Een vroege winnaar is vaak geen winnaar, en een vroeg gestopte test overschat het effect. De uitzondering is een vooraf afgesproken bloeder-regel, bijvoorbeeld bij -15% omzet per bezoeker op meer dan 100 bestellingen."),
+            ("Waarom in volle weken?", "Omdat het gedrag per weekdag verschilt. Met volle weken telt elke dag even vaak mee in beide varianten."),
+        ],
+    },
     "segmenten-ab-test-te-weinig-data": {
         "title": "Mobiel wint, desktop weten we niet: segmenten in een A/B-test",
         "date": "2026-12-03",
@@ -756,7 +819,7 @@ INSIGHTS = {
             "Een testuitslag is één bewijsstuk, geen besluit. Onze hoofdmetric is omzet per bezoeker, niet het aantal doorkliks. Een primaire metric die niet wint terwijl de hoofdmetric de goede kant op beweegt, is een reden om beter te kijken, niet om automatisch te stoppen. Bezoekers klikten niet vaker door, maar kozen gerichter en vaker een duurder product.",
             "Dat botst met een regel die we zelf hanteren: leg vooraf je primaire metric vast, en is die negatief, dan is de test niet geslaagd (zie <a href='/insights/confirmation-bias-ab-testen/'>confirmation bias bij A/B-testen</a>). Achteraf een andere metric kiezen is precies het risico waartegen die regel beschermt. Daarom zeggen we hier open dat de primaire metric verloor, en beschouwen we de uitkomst als een onderbouwd besluit en niet als bewezen.",
             "## Wat we niet zeker weten",
-            "<ul><li>De test was een bundel, dus we weten niet welk onderdeel het effect geeft. Een vervolgtest zet alleen het label ‘Gratis verzending’ tegenover alleen de kortingspercentages.</li><li>Vooral duurdere producten waren afgeprijsd, en november had veel aanbiedingen. Buiten zo’n periode kan het effect kleiner zijn.</li><li>In de eerste weken is omzet dubbel geteld. Het relatieve verschil is bruikbaar, de bedragen uit het testtool niet.</li></ul>",
+            "<ul><li>De test was een bundel, dus we weten niet welk onderdeel het effect geeft. Een vervolgtest zet alleen het label ‘Gratis verzending’ tegenover alleen de kortingspercentages.</li><li>Vooral duurdere producten waren afgeprijsd, en november had veel aanbiedingen. Buiten zo’n periode kan het effect kleiner zijn.</li></ul>",
             "## Wat is een hogere orderwaarde je waard?",
         ],
         "steps": [],
@@ -1193,7 +1256,7 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["segmenten-ab-test-te-weinig-data", "meer-vertrouwen-is-niet-meer-verkopen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 # Geplande publicatie: een insight met "publish": "JJJJ-MM-DD" verschijnt pas vanaf die dag (Nederlandse tijd).
 # Tot die dag staat hij alleen als noindex-voorbeeld op /voorbeeld/<slug>/ (en /en/preview/...).
@@ -1212,6 +1275,7 @@ def is_live(slug):
     return date.fromisoformat(INSIGHTS[slug].get("publish", "1970-01-01")) <= TODAY
 
 
+# Geparkeerd (niet in INSIGHT_ORDER, dus niet gebouwd): segmenten-ab-test-te-weinig-data, meer-vertrouwen-is-niet-meer-verkopen
 LIVE_ORDER = [sl for sl in INSIGHT_ORDER if is_live(sl)]
 SCHEDULED = [sl for sl in INSIGHT_ORDER if not is_live(sl)]
 
@@ -1595,6 +1659,20 @@ def build_insight(slug, x, preview=False):
 <label for="be-margin">Brutomarge (%)</label><input type="number" id="be-margin" min="1" max="100" value="35">
 <label for="be-cost">Kosten van het traject per maand (\u20ac)</label><input type="number" id="be-cost" min="0" value="1000">
 <div class="tool-out" id="be-out" aria-live="polite"></div></div>'''
+    elif tool == "surveygen":
+        always = ["Waarom kocht je bij ons?", "Wat deed je bijna twijfelen?"]
+        extra = ["Hoe kwam je bij ons terecht?", "Zocht je nog iets dat je niet kon vinden?", "Bestel je weleens bij een andere webshop voor dit soort producten?", "Hoe makkelijk was het om je bestelling te plaatsen? (1 = heel moeilijk, 7 = heel makkelijk)", "Hoe waarschijnlijk is het dat je ons aanbeveelt? (0 tot 10)", "Mogen we je bellen voor een kort gesprek? Laat dan je e-mailadres of telefoonnummer achter."]
+        a_html = "".join(f'<label class="chk-row"><input type="checkbox" checked disabled> {q}</label>' for q in always)
+        e_html = "".join(f'<label class="chk-row"><input type="checkbox"> {q}</label>' for q in extra)
+        tool_html = f'''<div class="tool" id="sv-tool"><h4>Tool: stel je koopmotieven-survey samen</h4><p class="tdesc">De eerste twee vragen horen er altijd in. Vink aan wat je verder wilt weten en kopieer de vragenlijst naar Tally.</p><fieldset class="chk"><legend>Altijd</legend>{a_html}</fieldset><fieldset class="chk"><legend>Daarnaast</legend>{e_html}</fieldset><label for="sv-out">Jouw vragenlijst</label><textarea id="sv-out" rows="8" readonly></textarea><button type="button" class="btn small" data-copy="#sv-out">Kopieer vragenlijst</button></div>'''
+    elif tool == "plantest":
+        tool_html = '''<div class="tool" id="tp-tool"><h4>Tool: hoe lang laat je je test lopen?</h4><p class="tdesc">Indicatieve rekenhulp met de vuistregel hierboven. Vul je eigen cijfers in; de beginwaarden zijn een voorbeeld.</p>
+<label for="tp-events">Gebeurtenissen per maand op de pagina\u2019s die je test (bestellingen of add-to-carts)</label><input type="number" id="tp-events" min="1" value="1000">
+<label for="tp-var">Aantal versies (inclusief origineel)</label><select id="tp-var"><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+<label for="tp-sig">Zekerheid</label><select id="tp-sig"><option value="9" selected>90% (eenzijdig)</option><option value="16">95% (tweezijdig)</option></select>
+<label for="tp-exp">Effect dat de wijziging realistisch kan opleveren (relatief, %)</label><input type="number" id="tp-exp" min="1" max="200" value="12">
+<label for="tp-start">Startdatum van de test</label><input type="date" id="tp-start">
+<div class="tool-out" id="tp-out" aria-live="polite"></div></div>'''
     elif tool == "trustcheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in TRUST_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat voor jouw webshop geldt." data-hi="Vertrouwen is bij jou waarschijnlijk echt een knelpunt. Test een concrete oplossing, het liefst op het beslismoment." data-mid="Twijfelgeval. Zoek eerst bevestiging in je onderzoek: noemen bezoekers die twijfel zelf, en staat het antwoord al op de pagina?" data-low="Vertrouwen is waarschijnlijk niet je eerste knelpunt. Begin met een wijziging waar meer bezoekers last van hebben."><h4>Check: heeft jouw shop extra vertrouwen nodig?</h4><p class="tdesc">Vink aan wat voor jouw webshop geldt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
