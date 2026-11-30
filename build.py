@@ -247,6 +247,7 @@ CASES = {
                 "metrics": [("-27%", "Omzet per bezoeker", "gecorrigeerd voor uitschieters"), ("-15,15%", "Conversieratio", ""), ("-12%", "Add-to-cart", ""), ("-26,2%", "Conversie desktop", "mobiel: -12,2%")],
                 "note": "Gepland was 4 weken, maar we stopten na twee weken vanwege het duidelijk negatieve resultaat. Het 90%-interval voor de omzet per bezoeker loopt van -43% tot -5%. Omdat de test vroeg stopte, is het effect waarschijnlijk overschat: de richting is betrouwbaar, de exacte grootte niet.",
                 "learn": "Een webshop moet eruitzien als een webshop. In 90 dagen sorteerden slechts zo’n 63 bezoekers, dus het verlies komt niet van het gebruik maar van de afwezigheid: filter en sortering laten bezoekers voelen dat ze op een volwaardige collectiepagina zijn. Een laag klikaandeel is geen bewijs dat een element overbodig is. De controleversie blijft staan.",
+                "img": "/assets/img/tests/e9.jpg", "alt": "Ecodor categoriepagina op mobiel voor en na: filterknop en sortering weggehaald, omzet per bezoeker -27%",
                 "pinned": False,
             },
             {
@@ -269,6 +270,7 @@ CASES = {
                 "metrics": [("-15,4%", "Conversie", "94% kans dat de controle beter is"), ("-10,9%", "Omzet per bezoeker", ""), ("+9%", "Orderwaarde", "niet significant"), ("-4,9%", "Add-to-cart op mobiel", "")],
                 "note": "De test liep 14 dagen met 1.622 bezoekers en 286 conversies. Het verlies zit vooral na de klik op toevoegen: 48% van de winkelwagens werd een order in de controle, tegen 42% in de variant. Een balk op de productpagina zou dat deel van de funnel niet moeten raken, en een klant meldde tijdens de test dat de knop eerst niet werkte. We hebben daarom op meerdere apparaten en in meerdere browsers gezocht naar een technische fout, en vonden die niet.",
                 "learn": "Dezelfde test won bij Schuurman, maar verloor hier. Mogelijk voelt een balk die steeds om een aankoop vraagt pusherig bij een webshop waar bezoekers de productinformatie uitgebreid lezen. We hebben hem niet doorgevoerd en toetsen die verklaring met een vervolgtest. Lees ook ons verhaal over <a href='/insights/sticky-add-to-cart-test/'>de sticky add-to-cart-test bij twee webshops</a>.",
+                "img": "/assets/img/tests/e7.jpg", "alt": "Ecodor productpagina op mobiel voor en na: sticky add-to-cart-balk onderaan, omzet per bezoeker -10,89%",
                 "pinned": False,
             },
             {
@@ -550,6 +552,7 @@ CASES = {
                 "metrics": [("+17,5%", "Gemiddelde orderwaarde", "significant"), ("+22,5%", "Orderwaarde op mobiel", "99,6% kans"), ("+12,5%", "Omzet per bezoeker", "trend, niet significant"), ("-2,4%", "Doorklik naar de productpagina", "primaire metric")],
                 "note": "De test liep 31 dagen met ongeveer 1.100 bezoekers per variant. De primaire metric, de doorklik naar de productpagina, won niet. Wel voegden bezoekers vaker iets toe aan de winkelwagen (+4,7%) en nam het aantal orders toe (+4,6%, niet significant). Het besluit rust daarom op orderwaarde en omzet per bezoeker. In de eerste weken is omzet dubbel geteld; het relatieve verschil is bruikbaar, de bedragen van het testtool niet. Vooral duurdere producten waren afgeprijsd, en november had veel aanbiedingen, dus buiten zo’n periode kan het effect kleiner zijn.",
                 "learn": "Prijsvoordeel zichtbaar maken stuurt naar een hogere orderwaarde, niet naar meer klikken: bezoekers kiezen gerichter en vaker een duurder product. We hebben de wijziging voor alle bezoekers aangezet. Omdat de test een bundel was, weten we nog niet welk onderdeel het effect geeft. Dat isoleren we met een vervolgtest: alleen het label ‘Gratis verzending’ tegenover alleen de kortingspercentages.",
+                "img": "/assets/img/tests/s6.jpg", "alt": "Schuurman productkaarten voor en na: kortingspercentage, bespaard bedrag en label Gratis verzending",
                 "pinned": False,
             },
             {
