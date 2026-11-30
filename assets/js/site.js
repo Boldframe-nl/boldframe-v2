@@ -416,7 +416,7 @@ document.addEventListener("pointermove", (e) => {
         const end = new Date(start.getTime() + pick * 7 * 86400000);
         const f = (d) => d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
         verdict = T("Plan <strong>" + pick + " volle weken</strong>" + (isNaN(start) ? "" : ": van " + f(start) + " tot en met " + f(new Date(end.getTime() - 86400000))) + ". Schrijf dit op voordat de test start en hou je eraan.", "Plan <strong>" + pick + " full weeks</strong>" + (isNaN(start) ? "" : ": from " + f(start) + " up to and including " + f(new Date(end.getTime() - 86400000))) + ". Write this down before the test starts and stick to it.");
-        if (pick < 4) verdict += T(" Onze standaard ligt tussen de vier en acht weken; twee weken is het minimum.", " Our standard is between four and eight weeks; two weeks is the minimum.");
+        if (pick <= 2) verdict += T(" Twee volle weken is onze ondergrens: dan heb je twee volledige weekcycli.", " Two full weeks is our lower limit: that gives you two complete weekly cycles.");
       } else {
         verdict = T("Met dit volume meet je binnen acht weken dit effect niet. Test deze wijziging niet apart: bundel meerdere wijzigingen tot één grotere test, kies een meetwaarde die vaker voorkomt, of voer door op basis van onderzoek.", "With this volume you cannot measure this effect within eight weeks. Do not test this change on its own: bundle several changes into one bigger test, choose a metric that occurs more often, or implement it based on research.");
       }
