@@ -218,7 +218,7 @@ CASES = {
              "items": [
                  ("Indicatief, niet absoluut", "flask", "Onze uitslagen komen vaak uit op een chance to beat van ongeveer 90 tot 95%. Dat is sterk genoeg om op te sturen, maar geen wetenschappelijk bewijs. Bij Ecodor kiezen we daar bewust voor: een hoge testsnelheid en snel winsten boeken weegt zwaarder dan 100% zekerheid."),
                  ("Niet elke test wint", "cross", "Over 20 tests, waarvan een deel nog loopt, is de winrate op dit moment 45%; de rest was negatief of onbeslist. Dat is precies waarom we testen: een verliezer gaat niet live, dus de shop wordt niet slechter. Een negatieve uitslag stuurt bovendien de volgende hypothese."),
-                 ("Dit is een selectie", "search", "Hier staan vooral de tests met aanzienlijke winst, plus een verliezer als voorbeeld. Het zijn niet alle 20 tests die we hebben gedraaid."),
+                 ("Dit is een selectie", "search", "Hier staan vooral de tests met aanzienlijke winst, aangevuld met recente verliezers en onbeslist gebleven tests. Het zijn niet alle tests die we hebben gedraaid."),
              ]},
             {"type": "text", "h2": "Wat het heeft opgeleverd", "paras": [
                 "In een kleine twee jaar staat er een sterke webshop met veel learnings. Ecodor heeft in Nederland online een sterke marktpositie opgebouwd, bedient inkomend verkeer goed en overtuigt bezoekers dat dit het product is dat hen helpt.",
@@ -227,6 +227,50 @@ CASES = {
             {"type": "cta", "h2": "Benieuwd wat dit voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/schuurman/", "Bekijk ook de case van Schuurman →")},
         ],
         "tests": [
+            {
+                "id": "e10", "started": "2026-11-09", "status": "n", "duration": "18 dagen",
+                "title": "Duidelijkere, uniforme titels op de categoriepagina",
+                "observation": "De titels van de UF2000-producten hadden geen vast patroon: de inhoud stond soms vooraan, soms achteraan en soms helemaal niet. Een derde van de interne zoekopdrachten gaat over varianten als ‘navul’ en ‘concentraat’, dus klanten zoeken op vorm en inhoud. 58% van de bezoekers van deze categoriepagina bereikt geen productpagina.",
+                "principle": "De wet van Hick: hoe makkelijker opties te onderscheiden zijn, hoe sneller iemand kiest.",
+                "hyp": "Als we de titels van de UF2000-producten inkorten tot een vast patroon (productnaam, vorm en inhoud), klikken meer bezoekers door naar een productpagina zonder dat de omzet per bezoeker daalt, omdat klanten de 13 varianten sneller kunnen onderscheiden.",
+                "metrics": [("-0,5%", "Doorklik naar de productpagina", ""), ("Gelijk", "Conversieratio", "11,52% tegen 11,46%"), ("+0,3%", "Omzet per bezoeker", "na controle van de ruwe data")],
+                "note": "De test liep 18 dagen met 1.462 bezoekers. Het dashboard liet eerst +31% omzet per bezoeker zien, maar dat kwam door een grote dealerorder die alleen in het dashboard stond. In de ruwe orderdata is het verschil +0,3% en niet te onderscheiden van toeval. Vooraf hadden we afgesproken: geen hogere doorklik betekent geen doorvoer.",
+                "learn": "Op de categoriepagina kiest de bezoeker waarschijnlijk niet op de titel, maar op beeld, positie en prijs. Het is de derde categoriepagina-test zonder winst, dus daar zit voorlopig geen hefboom. De nieuwe titels zijn niet slechter en kunnen om redenen van consistentie en SEO alsnog live, maar niet als conversiemaatregel. En kijk bij een piek in omzet altijd naar de ruwe data: het dashboard maakte van een nulresultaat een schijnbare winst.",
+                "pinned": False,
+            },
+            {
+                "id": "e9", "started": "2026-10-26", "status": "v", "duration": "14 dagen",
+                "title": "Categoriepagina opschonen: filter en sortering weghalen",
+                "observation": "In de heatmap krijgt de filterknop 0,04% van alle klikken en de sorteerdropdown 1,39%. Vrijwel alle interactie gaat direct naar de producten. Samen nemen filter en sortering op mobiel ongeveer een kwart van het eerste scherm in. Een eerdere test liet al zien dat alles wat de producten naar beneden duwt, conversie kost.",
+                "principle": "De wet van Hick en cognitieve belasting: elk element dat niets toevoegt, vertraagt de route naar het product.",
+                "hyp": "Als we de filterknop, de sorteerdropdown en de resultaatteller van de categoriepagina’s weghalen, plaatsen meer bezoekers een bestelling, omdat de producten hoger in beeld komen en er minder keuzes tussen de bezoeker en het product staan.",
+                "metrics": [("-27%", "Omzet per bezoeker", "gecorrigeerd voor uitschieters"), ("-15,15%", "Conversieratio", ""), ("-12%", "Add-to-cart", ""), ("-26,2%", "Conversie desktop", "mobiel: -12,2%")],
+                "note": "Gepland was 4 weken, maar we stopten na twee weken vanwege het duidelijk negatieve resultaat. Het 90%-interval voor de omzet per bezoeker loopt van -43% tot -5%. Omdat de test vroeg stopte, is het effect waarschijnlijk overschat: de richting is betrouwbaar, de exacte grootte niet.",
+                "learn": "Een webshop moet eruitzien als een webshop. In 90 dagen sorteerden slechts zo’n 63 bezoekers, dus het verlies komt niet van het gebruik maar van de afwezigheid: filter en sortering laten bezoekers voelen dat ze op een volwaardige collectiepagina zijn. Een laag klikaandeel is geen bewijs dat een element overbodig is. De controleversie blijft staan.",
+                "pinned": False,
+            },
+            {
+                "id": "e8", "started": "2026-10-23", "status": "n", "duration": "",
+                "title": "Klantreviews onder de trust-box op productpagina’s",
+                "observation": "Uit onze koopmotieven-survey (95 kopers) bleek dat zelfs kopers nog twijfelen aan de werking van het product en de oprechtheid van de site.",
+                "principle": "Social proof: ervaringen van andere klanten nemen twijfel weg op het moment dat de bezoeker beslist.",
+                "hyp": "Als we onder de trust-box op de productpagina’s van de urineproducten een compacte slider met zes echte klantreviews plaatsen, stijgt het percentage bezoekers dat bestelt, omdat twijfel aan de werking de grootste rem is.",
+                "metrics": [("-3 tot -9%", "Omzet per bezoeker", "na correctie van een foutieve order")],
+                "note": "We stopten de test voortijdig. Een eventueel klein effect betrouwbaar aantonen had nog zo’n twee maanden geduurd, en Black Friday zou de uitkomst vertekenen. In de eerste cijfers zat bovendien een order in een andere valuta die verkeerd was meegerekend; zonder die order komt de omzet per bezoeker op -3 tot -9%.",
+                "learn": "Extra social proof onder de trust-box voegt niets toe en neigt negatief. De beoordeling van 4,9 die al in de trust-box staat, is waarschijnlijk genoeg. Extra elementen blijven bij Ecodor een risico, dus de pagina blijft zoals hij was en de testruimte gaat naar tests met meer potentieel.",
+                "pinned": False,
+            },
+            {
+                "id": "e7", "started": "2026-10-09", "status": "v", "duration": "14 dagen",
+                "title": "Sticky add-to-cart-balk op de productpagina",
+                "observation": "Meer dan 70% van de mobiele bezoekers scrolt langs de ‘In winkelwagen’-knop om informatie, toepassingen en reviews te lezen. Wie daarna overtuigd is, moet terug naar boven. Ook klikken veel bezoekers op de beoordelingenlink onder de afbeeldingen, waarna het beeld langs de knop naar beneden schuift.",
+                "principle": "Het Fogg Behavior Model: gedrag is motivatie plus capaciteit plus trigger. Een vaste knop verlaagt de moeite op het moment dat de motivatie piekt.",
+                "hyp": "Als de ‘In winkelwagen’-knop op mobiel altijd onderaan in beeld blijft, voegen meer bezoekers het product toe, omdat ze direct kunnen bestellen zodra ze overtuigd zijn, zonder terug te scrollen.",
+                "metrics": [("-15,4%", "Conversie", "94% kans dat de controle beter is"), ("-10,9%", "Omzet per bezoeker", ""), ("+9%", "Orderwaarde", "niet significant"), ("-4,9%", "Add-to-cart op mobiel", "")],
+                "note": "De test liep 14 dagen met 1.622 bezoekers en 286 conversies. Het verlies zit vooral na de klik op toevoegen: 48% van de winkelwagens werd een order in de controle, tegen 42% in de variant. Een balk op de productpagina zou dat deel van de funnel niet moeten raken, en een klant meldde tijdens de test dat de knop eerst niet werkte. We hebben daarom op meerdere apparaten en in meerdere browsers gezocht naar een technische fout, en vonden die niet.",
+                "learn": "Dezelfde test won bij Schuurman, maar verloor hier. Mogelijk voelt een balk die steeds om een aankoop vraagt pusherig bij een webshop waar bezoekers de productinformatie uitgebreid lezen. We hebben hem niet doorgevoerd en toetsen die verklaring met een vervolgtest. Lees ook ons verhaal over <a href='/insights/sticky-add-to-cart-test/'>de sticky add-to-cart-test bij twee webshops</a>.",
+                "pinned": False,
+            },
             {
                 "id": "e6", "started": "2026-09-24", "status": "w", "duration": "",
                 "title": "Degradatie van het verkooppunt",
@@ -459,14 +503,14 @@ CASES = {
     },
     "schuurman": {
         "name": "Schuurman Dier & Hengelsport",
-        "sub": "Lopend testtraject in dierenvoeding & hengelsport",
+        "sub": "Testtraject in dierenvoeding & hengelsport",
         "headline": "Testen waar de omzet echt vandaan komt.",
-        "eyebrow": "Lopend testtraject",
-        "intro": "Schuurman Dier & Hengelsport heeft een enorm assortiment, en het grootste deel van de omzet komt uit dierenvoeding. Samen bouwen we een testprogramma op dat daarop is afgestemd. Twee tests zijn afgerond, de derde loopt op dit moment.",
+        "eyebrow": "Testtraject",
+        "intro": "Schuurman Dier & Hengelsport heeft een enorm assortiment, en het grootste deel van de omzet komt uit dierenvoeding. Samen bouwen we een testprogramma op dat daarop is afgestemd. Er zijn nu vijf tests afgerond, met drie winnaars.",
         "hero": "/assets/img/cases/schuurman-hero.jpg",
         "stats": [
-            {"count": 3, "label": "tests: twee afgerond, één loopt nog"},
-            {"text": "+29,5%", "label": "conversie met de sticky add-to-cart-balk (+41% op mobiel)"},
+            {"count": 5, "label": "afgeronde tests, waarvan drie winnaars"},
+            {"text": "+49,9%", "label": "omzet per bezoeker met de nieuwe homepage (+10,5% met de sticky add-to-cart-balk)"},
             {"count": 50, "suffix": "%", "label": "van de productpagina-bezoekers scrolt langs de add-to-cart-knop"},
             {"count": 70, "suffix": "%", "label": "van de productpagina-bezoekers voegt uiteindelijk niets toe aan de winkelwagen"},
         ],
@@ -490,23 +534,35 @@ CASES = {
                  ("Focus op dieren", "paw", "De meeste omzet komt uit dierenwinkelproducten, dus die krijgen nu voorrang."),
                  ("Ruimte voor de zoekfunctie", "search", "Zoeken werd op mobiel veel gebruikt, maar op desktop bleef het achter omdat het een klein icoontje was. Het is nu een groot veld. Zoekverkeer converteert doorgaans 2 tot 3 keer zo goed, mits de zoekfunctie goed werkt."),
              ]},
-            {"type": "tests", "h2": "Testtijdlijn", "lead": "Elke test met hypothese en uitkomst, ook als er geen significant verschil uit komt. Zodra de lopende test is afgerond, voegen we het resultaat hier toe."},
+            {"type": "tests", "h2": "Testtijdlijn", "lead": "Elke test met hypothese en uitkomst, ook als er geen significant verschil uit komt. Nieuwste bovenaan."},
             {"type": "text", "h2": "Waar Schuurman nu staat", "paras": [
-                "Schuurman staat nog aan het begin van een testtraject. De eerste winnaar is de sticky add-to-cart-balk, die op mobiel de conversie met 41% liet stijgen. We tonen nog geen omzetcijfers of groei van de webshop als geheel: die kunnen we pas eerlijk benoemen na meerdere afgeronde winnende tests. Deze pagina wordt aangevuld zodra de resultaten van de lopende test binnen zijn.",
+                "Schuurman staat nog aan het begin van een testtraject, maar de eerste winnaars zijn er. De nieuwe homepage met de dierenwinkel centraal liet de omzet per bezoeker met bijna 50% stijgen, de sticky add-to-cart-balk verhoogde op mobiel de conversie met 41%, en prijsvoordeel op de productkaart verhoogde de gemiddelde orderwaarde met ruim 17%. Tegelijk hielp meer vertrouwen op de productpagina niet: wie het voer al kent, wil vooral snel bestellen. We tonen nog geen omzetcijfers of groei van de webshop als geheel: die kunnen we pas eerlijk benoemen na meer afgeronde winnende tests.",
             ]},
             {"type": "cta", "h2": "Benieuwd wat een testtraject voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/ecodor/", "Bekijk ook de case van Ecodor →")},
         ],
         "tests": [
             {
-                "id": "s5", "started": "2026-10-14", "status": "l", "duration": "",
+                "id": "s6", "started": "2026-10-27", "status": "w", "duration": "31 dagen",
+                "title": "Prijsvoordeel zichtbaar op de productkaart",
+                "observation": "In onze koopmotieven-survey (140 bruikbare antwoorden) noemt 51% prijs als reden om bij Schuurman te bestellen, en 64% als aanbiedingen en gratis verzending meetellen. Toch stond er op de categorie- en zoekpagina’s alleen een generiek label ‘Aanbieding’, zonder percentage of bespaard bedrag, en gratis verzending was nergens op de productkaart te zien. Drie kopers noemden de verzendkosten als barrière.",
+                "principle": "Prijsframing en anchoring: een doorgestreepte prijs dient als anker en een percentage maakt het voordeel concreet. Daarnaast verliesaversie: wie niet bestelt, mist de korting.",
+                "hyp": "Als we het prijsvoordeel al op de productkaart laten zien, met percentages, het bespaarde bedrag en een label ‘Gratis verzending’, sluiten we aan op het belangrijkste koopmotief en verwachten we meer doorkliks naar productpagina’s en meer orders.",
+                "metrics": [("+17,5%", "Gemiddelde orderwaarde", "significant"), ("+22,5%", "Orderwaarde op mobiel", "99,6% kans"), ("+12,5%", "Omzet per bezoeker", "trend, niet significant"), ("-2,4%", "Doorklik naar de productpagina", "primaire metric")],
+                "note": "De test liep 31 dagen met ongeveer 1.100 bezoekers per variant. De primaire metric, de doorklik naar de productpagina, won niet. Wel voegden bezoekers vaker iets toe aan de winkelwagen (+4,7%) en nam het aantal orders toe (+4,6%, niet significant). Het besluit rust daarom op orderwaarde en omzet per bezoeker. In de eerste weken is omzet dubbel geteld; het relatieve verschil is bruikbaar, de bedragen van het testtool niet. Vooral duurdere producten waren afgeprijsd, en november had veel aanbiedingen, dus buiten zo’n periode kan het effect kleiner zijn.",
+                "learn": "Prijsvoordeel zichtbaar maken stuurt naar een hogere orderwaarde, niet naar meer klikken: bezoekers kiezen gerichter en vaker een duurder product. We hebben de wijziging voor alle bezoekers aangezet. Omdat de test een bundel was, weten we nog niet welk onderdeel het effect geeft. Dat isoleren we met een vervolgtest: alleen het label ‘Gratis verzending’ tegenover alleen de kortingspercentages.",
+                "pinned": False,
+            },
+            {
+                "id": "s5", "started": "2026-10-14", "status": "n", "duration": "28 dagen",
                 "title": "Compacte trust-sectie onder de add-to-cart",
                 "observation": "70% van de productpagina-bezoekers voegt geen product toe aan de winkelwagen. Een deel twijfelt waarschijnlijk niet aan het product, maar aan de winkel: is deze shop betrouwbaar, en waarom hier bestellen en niet bij een grotere speler? Op de productpagina stond geen social proof, wel een lange lijst met acht losse USP's in dezelfde vorm, waardoor de belangrijkste punten niet opvielen. Ondertussen blijven er sterke trustsignalen onbenut: 235+ beoordelingen met gemiddeld 4,85/5, en een fysieke winkel met een vaste specialist.",
                 "principle": "Vertrouwen en sociale bewijskracht: wie ziet dat anderen tevreden zijn en dat er een echt persoon achter de winkel staat, twijfelt minder.",
                 "hyp": "Als we de losse checklist onder de add-to-cart vervangen door één compacte trust-sectie met de reviewscore (4,85/5 uit 235+ beoordelingen), een slider met klantreviews en Maarten als persoonlijke specialist, nemen we twijfel over de betrouwbaarheid van de winkel weg op het moment dat de bezoeker beslist. Dat leidt tot een hogere add-to-cart rate en een hogere algehele conversieratio.",
-                "metrics": [],
-                "note": "Primaire metric: add-to-cart rate op de productpagina. Secundair: conversieratio, klikken op WhatsApp naar Maarten en klikken naar de beoordelingenpagina.",
-                "learn": "Nog geen learning: de test loopt.",
+                "metrics": [("-0,6%", "Add-to-cart (primair)", ""), ("-3,3%", "Conversieratio", "28% kans op winst"), ("+2,75%", "Interactie op de pagina", "wel significant"), ("ca. -5%", "Omzet per bezoeker", "niet significant")],
+                "note": "De test liep 28 dagen met 2.617 bezoekers in de controle en 2.673 in de variant. Primaire metric: add-to-cart rate op de productpagina. Secundair: conversieratio, klikken op WhatsApp naar Maarten en klikken naar de beoordelingenpagina. In de cijfers van het dashboard werd omzet dubbel geteld; op basis van conversie en orderwaarde komt de omzet per bezoeker uit op ongeveer -5%.",
+                "learn": "Meer vertrouwen is niet meer verkopen: wie het voer al kent, wil vooral snel bestellen. Bezoekers deden wel meer op de pagina, maar bestelden niet vaker, en extra klikopties leiden mogelijk af van bestellen. Daarom hebben we de grote variant niet doorgevoerd.",
                 "img": "/assets/img/tests/s5.jpg", "alt": "Schuurman productpagina op mobiel voor en na: compacte trust-sectie met reviews en persoonlijk advies",
+                "next": "Als directe aanpassing, zonder nieuwe test, staat nu een vereenvoudigde versie live: de reviewscore als gewone tekst en een opgeschoonde lijst van vijf punten. De klikbare elementen die we verdachten van afleiden, zijn weggelaten. We volgen de add-to-cart rate over vier weken voor en na de wijziging.",
                 "pinned": False,
             },
             {
@@ -518,6 +574,16 @@ CASES = {
                 "note": "De test liep 15 dagen met 2.817 gebruikers en 287 conversies. Mobiel is 74% van het verkeer, en daar is de kans dat de variant beter is dan het origineel 99,60%. Op desktop (24% van het verkeer) daalden de conversie (-8,85%) en de omzet per bezoeker (-22,5%), maar dat is gebaseerd op slechts 67 conversies en dus niet te onderscheiden van toeval. De directe add-to-cart actie steeg op desktop wel met 12,32% (op basis van 168 acties). De gemiddelde orderwaarde daalde, maar het hogere aantal bestellingen compenseert dat ruim.",
                 "learn": "De sticky balk werkt duidelijk op mobiel, waar het merendeel van de bezoekers zit. Op desktop is de data te beperkt voor een conclusie. We hebben de balk op de hele website doorgevoerd en nemen daarmee een berekend risico voor desktop, dat we blijven volgen.",
                 "img": "/assets/img/tests/s3.jpg", "alt": "Schuurman productpagina op mobiel voor en na: sticky add-to-cart-balk onderaan",
+                "pinned": False,
+            },
+            {
+                "id": "s4", "started": "2026-09-21", "status": "w", "duration": "23 dagen",
+                "title": "Homepage met de dierenwinkel centraal",
+                "observation": "Het grootste deel van de omzet komt uit dierenvoeding, maar de homepage presenteerde zich vooral als hengelsportwinkel. De aandacht van bezoekers ging dus niet naar waar Schuurman het meest verkoopt.",
+                "hyp": "Als we de homepage opsplitsen in een duidelijke ingang voor de dierenwinkel en een voor de hengelsport, met de dierenartikelen centraal, vinden meer bezoekers sneller wat ze zoeken en neemt de omzet per bezoeker toe.",
+                "metrics": [("+49,87%", "Omzet per bezoeker", "94,7% kans op winst"), ("+28,81%", "Conversieratio", ""), ("+16,43%", "Gemiddelde orderwaarde", ""), ("+188%", "Omzet per bezoeker op desktop", "99% kans")],
+                "note": "De test liep 23 dagen met 1.073 bezoekers en 116 conversies, dus de aantallen zijn klein. Op desktop (23% van het verkeer) is het resultaat statistisch overtuigend: de conversie meer dan verdubbelde. Op mobiel (74% van het verkeer) was de trend positief (+18% omzet per bezoeker), maar met 83 conversies is het volume te laag voor een harde conclusie; daar bleef de kans op winst op 70% steken.",
+                "learn": "Meer aandacht voor de dierenartikelen zorgt voor meer omzet, en bezoekers op desktop reageren sterk op visuele sturing. We kunnen met enige zekerheid zeggen dat deze weergave beter aansluit bij wat bezoekers willen zien. We hebben de nieuwe homepage doorgevoerd.",
                 "pinned": False,
             },
             {
@@ -1212,7 +1278,7 @@ def test_card(t, i=0, order=0):
         learn = f'<p>{t["learn"]}</p>'
     note = f'<p class="t-note">{t["note"]}</p>' if t.get("note") else ""
     nxt = f'<p><span class="lbl">Vervolgstap</span>{t["next"]}</p>' if t.get("next") else ""
-    img = f'<img src="{t["img"]}" alt="{t["alt"]}" loading="lazy" width="1000" height="1000">'
+    img = f'<img src="{t["img"]}" alt="{t["alt"]}" loading="lazy" width="1000" height="1000">' if t.get("img") else ""
     return f'<li class="{cls}" data-order="{order}" data-reveal style="--d:{i}">{head}<h3>{t["title"]}</h3>{why}{hyp}{metrics_html(t["metrics"])}{note}{learn}{nxt}{img}</li>'
 
 
