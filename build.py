@@ -160,7 +160,7 @@ def build_branches_section(id_attr=' id="branches"'):
 #   tests   h2, lead            (de testtijdlijn met vastpinnen)
 #   cta     h2, lead, other=(url, label)
 # Test-velden: id, status (w/v/l), title, hyp, metrics[(waarde, label, sub)], learn, img, alt,
-#   pinned; optioneel: date, duration, observation, principle, note, next.
+#   optioneel: date, duration, observation, principle, note, next.
 CASES = {
     "ecodor": {
         "name": "Ecodor",
@@ -213,7 +213,7 @@ CASES = {
                  ["In heatmaps werden tekstlinks in blogs vaak gebruikt, maar bezoekers die op een blogbericht landen brachten verhoudingsgewijs weinig omzet op.", "Opvallendere tekstlinks"],
                  ["Interne zoekopdrachten, Google Ads en Search Console lieten zien dat ‘enzymatische reiniger’ een sleutelterm is, en AI-chatbots noemen dit type product vaak als oplossing voor kattengeur. Ook bleek er een breed scala aan toepassingen.", "Toepassingsgebied bij de productomschrijving"],
              ]},
-            {"type": "tests", "h2": "Wat we testten", "lead": "Een selectie van de 20 tests die we draaiden, met hypothese, uitkomst en learning. Nieuwste bovenaan, vastgepinde tests eerst."},
+            {"type": "tests", "h2": "Wat we testten", "lead": "Een selectie van de 20 tests die we draaiden, met hypothese, uitkomst en learning. Nieuwste bovenaan, winnaars in het blauw."},
             {"type": "cards", "h2": "Hoe we testen, en wat dat betekent", "lead": "Cijfers zijn pas bruikbaar als je weet hoe ze tot stand kwamen.",
              "items": [
                  ("Indicatief, niet absoluut", "flask", "Onze uitslagen komen vaak uit op een chance to beat van ongeveer 90 tot 95%. Dat is sterk genoeg om op te sturen, maar geen wetenschappelijk bewijs. Bij Ecodor kiezen we daar bewust voor: een hoge testsnelheid en snel winsten boeken weegt zwaarder dan 100% zekerheid."),
@@ -536,7 +536,7 @@ CASES = {
                  ("Focus op dieren", "paw", "De meeste omzet komt uit dierenwinkelproducten, dus die krijgen nu voorrang."),
                  ("Ruimte voor de zoekfunctie", "search", "Zoeken werd op mobiel veel gebruikt, maar op desktop bleef het achter omdat het een klein icoontje was. Het is nu een groot veld. Zoekverkeer converteert doorgaans 2 tot 3 keer zo goed, mits de zoekfunctie goed werkt."),
              ]},
-            {"type": "tests", "h2": "Testtijdlijn", "lead": "Elke test met hypothese en uitkomst, ook als er geen significant verschil uit komt. Nieuwste bovenaan."},
+            {"type": "tests", "h2": "Testtijdlijn", "lead": "Elke test met hypothese en uitkomst, ook als er geen significant verschil uit komt. Nieuwste bovenaan, winnaars in het blauw."},
             {"type": "text", "h2": "Waar Schuurman nu staat", "paras": [
                 "Schuurman staat nog aan het begin van een testtraject, maar de eerste winnaars zijn er. De nieuwe homepage met de dierenwinkel centraal liet de omzet per bezoeker met bijna 50% stijgen, de sticky add-to-cart-balk verhoogde op mobiel de conversie met 41%, en prijsvoordeel op de productkaart verhoogde de gemiddelde orderwaarde met ruim 17%. Tegelijk hielp meer vertrouwen op de productpagina niet: wie het voer al kent, wil vooral snel bestellen. We tonen nog geen omzetcijfers of groei van de webshop als geheel: die kunnen we pas eerlijk benoemen na meer afgeronde winnende tests.",
             ]},
@@ -1263,11 +1263,8 @@ def test_card(t, i=0, order=0):
     date = f'<span>Gestart {fmt_date(t["date"])}</span>' if t.get("date") else ""
     if t.get("started"):
         date = f'<span>Gestart {fmt_date(t["started"])}</span>'
-    pinned = t["pinned"]
-    cls = "item pinned" if pinned else "item"
-    pressed = "true" if pinned else "false"
-    label = "Losmaken" if pinned else "Vastpinnen"
-    head = f'<div class="meta"><span class="tag {t["status"]}">{STATUS_LABEL[t["status"]]}</span>{date}{dur}<button class="pin" type="button" aria-pressed="{pressed}">{PIN_SVG}<span class="pin-label">{label}</span></button></div>'
+    cls = "item win" if t["status"] == "w" else "item"
+    head = f'<div class="meta"><span class="tag {t["status"]}">{STATUS_LABEL[t["status"]]}</span>{date}{dur}</div>'
     if t.get("observation"):
         why = f'<div class="why"><p><span class="lbl">Observatie</span>{t["observation"]}</p>'
         if t.get("principle"):
@@ -1342,16 +1339,8 @@ def table_html(head, rows):
 
 
 def tests_section(c, h2, lead):
-    ordered = list(c["tests"])
-    pinned = [(i, t) for i, t in enumerate(ordered) if t["pinned"]]
-    rest = [(i, t) for i, t in enumerate(ordered) if not t["pinned"]]
-    grp = f'<li class="grp">{PIN_SVG}Vastgepind</li>'
-    if pinned:
-        pinned_html = f'<div class="tl-pinned"><ul class="tl" style="margin-bottom:10px">{grp}{"".join(test_card(t, n, i) for n, (i, t) in enumerate(pinned))}</ul></div>'
-    else:
-        pinned_html = f'<div class="tl-pinned" hidden><ul class="tl" style="margin-bottom:10px">{grp}</ul></div>'
-    rest_html = "".join(test_card(t, n, i) for n, (i, t) in enumerate(rest))
-    return f'<section><h2 data-reveal>{h2}</h2><p class="lead" data-reveal>{lead}</p>{pinned_html}<div class="tl-rest"><ul class="tl">{rest_html}</ul></div></section>'
+    items = "".join(test_card(t, n, n) for n, t in enumerate(c["tests"]))
+    return f'<section><h2 data-reveal>{h2}</h2><p class="lead" data-reveal>{lead}</p><div class="tl-rest"><ul class="tl">{items}</ul></div></section>'
 
 
 def render_block(b, c):
@@ -1415,7 +1404,7 @@ def build_case(slug, c):
     body = f'''<a class="back" href="/cases/">← Alle cases</a>
 <header class="hero" style="padding-top:32px">{HERO_BG}<h1 class="case">{c['name']}</h1><p>{c['intro']}</p><img class="chero" src="{c['hero']}" alt="{c['name']} homepage" loading="lazy"></header>
 {facts}
-{tests_section(c, "Testtijdlijn", "Elke test met hypothese, uitkomst en learning. Nieuwste bovenaan, vastgepinde tests eerst.")}'''
+{tests_section(c, "Testtijdlijn", "Elke test met hypothese, uitkomst en learning. Nieuwste bovenaan, winnaars in het blauw.")}'''
     return page(c["name"], c["sub"], f"/cases/{slug}/", body)
 
 

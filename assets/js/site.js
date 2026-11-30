@@ -66,33 +66,6 @@ if (siteNav) {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
-// 1) Vastpinnen van tests binnen een case (client-side, per bezoek).
-document.addEventListener("click", (e) => {
-  const p = e.target.closest(".pin");
-  if (!p) return;
-  const item = p.closest(".item");
-  const list = item.closest(".tl");
-  const pinnedGroup = document.querySelector(".tl-pinned");
-  const willPin = p.getAttribute("aria-pressed") !== "true";
-  p.setAttribute("aria-pressed", willPin ? "true" : "false");
-  p.querySelector(".pin-label").textContent = willPin ? "Losmaken" : "Vastpinnen";
-  item.classList.toggle("pinned", willPin);
-  if (willPin && pinnedGroup) {
-    pinnedGroup.querySelector("ul").appendChild(item);
-    pinnedGroup.hidden = false;
-  } else if (!willPin) {
-    const rest = document.querySelector(".tl-rest ul");
-    if (rest) {
-      // herplaats op volgorde (data-order, oplopend = nieuwste eerst)
-      const o = parseInt(item.dataset.order || "0", 10);
-      const items = Array.from(rest.children);
-      const next = items.find((li) => parseInt(li.dataset.order || "0", 10) > o);
-      rest.insertBefore(item, next || null);
-    }
-    if (pinnedGroup && !pinnedGroup.querySelector(".item")) pinnedGroup.hidden = true;
-  }
-});
-
 // 2) Kopieer-knoppen voor de insight-tools.
 document.addEventListener("click", (e) => {
   const cp = e.target.closest("[data-copy]");

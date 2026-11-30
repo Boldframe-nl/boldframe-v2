@@ -106,17 +106,16 @@ a.row:hover h3{text-decoration:underline}
 .chero{display:block;width:100%;max-width:720px;border-radius:6px;border:2px solid var(--line);margin-top:24px}
 
 .tl{position:relative;margin:0;padding:0 0 0 34px;list-style:none;border-left:3px solid var(--blue)}
-.grp{font-weight:800;margin:0 0 16px -34px;padding-left:34px;display:flex;gap:8px;align-items:center}
-.grp svg{width:18px;height:18px}
 .item{position:relative;border:2px solid var(--line);padding:24px;margin-bottom:22px;border-radius:6px;transition:transform .25s ease,box-shadow .25s ease}
 .item:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--blue) 14%,transparent)}
 .item::before{content:"";position:absolute;left:-42px;top:30px;width:13px;height:13px;background:var(--blue);border-radius:50%;border:3px solid var(--bg)}
-.item.pinned{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
-.item.pinned .meta,.item.pinned p{color:var(--onblue)}
+.item.win{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+.item.win .meta,.item.win p{color:var(--onblue)}
+.item.win a{color:var(--onblue);text-decoration:underline}
 .meta{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:14px;font-weight:700;margin-bottom:8px;flex-wrap:wrap}
 .tag{border:2px solid currentColor;border-radius:99px;padding:1px 10px}
 .tag.w{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
-.pinned .tag.w{background:var(--onblue);color:var(--blue)}
+.win .tag.w{background:var(--onblue);color:var(--blue);border-color:var(--onblue)}
 .tag.l{border-style:dashed}
 .item h3{margin:0 0 10px;font-size:24px;line-height:1.2;font-stretch:105%;font-weight:800}
 .item p{margin:0 0 12px}
@@ -126,8 +125,6 @@ a.row:hover h3{text-decoration:underline}
 .metrics b{display:block;font-stretch:120%;font-weight:900;font-size:30px;line-height:1.1}
 .metrics small{display:block;opacity:.85;font-size:14px}
 .item img{display:block;width:100%;max-width:420px;border-radius:4px;margin-top:8px}
-.pin{margin-left:auto;font:inherit;font-size:14px;font-weight:700;background:none;color:inherit;border:2px solid currentColor;border-radius:99px;padding:3px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.pin svg{width:14px;height:14px}
 
 .tool{border:2px solid var(--blue);border-radius:6px;padding:22px;margin:20px 0 32px;background:color-mix(in srgb,var(--blue) 6%,var(--bg))}
 .tool h4{margin:0 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;font-weight:800}
@@ -167,7 +164,6 @@ footer .btn{background:var(--onblue);color:var(--blue)}
   .tl{padding-left:26px}
   .item{padding:18px}
   .item::before{left:-34px}
-  .grp{margin-left:-26px;padding-left:26px}
 }
 
 .steps{list-style:none;margin:0;padding:0}
@@ -244,7 +240,7 @@ footer .btn{background:var(--onblue);color:var(--blue)}
 .why p,.item p .lbl{margin:0}
 .lbl{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;opacity:.75;margin-bottom:2px}
 .t-note{font-size:14px;opacity:.9}
-.item.pinned .lbl{opacity:.8}
+.item.win .lbl{opacity:.8}
 
 .facts>div>.icon{margin-bottom:8px;color:var(--blue)}
 
