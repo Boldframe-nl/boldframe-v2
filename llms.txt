@@ -6,6 +6,8 @@
 - [Diensten](https://boldframe.nl/diensten/): het Webshop Groei-Traject en veelgestelde vragen
 - [Werkwijze](https://boldframe.nl/werkwijze/): onderzoek, hypothese, A/B-test en implementatie
 - [Cases](https://boldframe.nl/cases/): resultaten van Ecodor, Bidet.nl, Petite Zara en Schuurman, uitgedrukt in multipliers
+- [Onderzoek](https://boldframe.nl/onderzoek/): de onderzoeksmethoden van Boldframe
+- [7E-scan](https://boldframe.nl/onderzoek/7e-scan/): heuristische analyse met concurrentievergelijking, met gratis sjabloon
 - [Over ons](https://boldframe.nl/over-ons/)
 
 ## Insights

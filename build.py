@@ -715,7 +715,7 @@ INSIGHTS = {
             "Door de notities naast elkaar te leggen, zie je dat dezelfde problemen op meerdere pagina’s terugkomen. Dat zijn thema’s, bijvoorbeeld waardepropositie, vertrouwen, prijsbewustzijn, effectiviteit van het artikel of autoriteit. Een thema is sterker dan een losse observatie, omdat het door meerdere pagina’s wordt ondersteund.",
             "Leg je dit niet vast, dan loop je het risico dat je uren naar heatmaps kijkt, losse inzichten verzamelt en die niet goed documenteert. Je weet dan achteraf niet meer welke observatie bij welk thema hoort.",
             "## Heatmaps zijn een startpunt, geen bewijs",
-            "Een heatmap bewijst niets. Hij laat zien dat er iets gebeurt, en ondersteunt vooral wat je al vermoedt: je kunt zien of iets wat je denkt ook werkelijk gebeurt. Of het ertoe doet, weet je pas als je het toetst. Wij gebruiken vooral Microsoft Clarity. Die kan van heatmaps en sessieopnames ook samenvattingen maken, een snel startpunt waar je met AI vragen over kunt stellen. Controleer die altijd zelf. Daarom bouwen wij hypotheses nooit alleen op heatmaps. Thema’s onderbouwen we met zoveel mogelijk bronnen: interviews met klanten, reviews, chatberichten en klantenservicevragen, analytics en de uitkomsten van eerdere tests. Meer over onze aanpak lees je op de pagina over onze <a href='/werkwijze/'>werkwijze</a>.",
+            "Een heatmap bewijst niets. Hij laat zien dat er iets gebeurt, en ondersteunt vooral wat je al vermoedt: je kunt zien of iets wat je denkt ook werkelijk gebeurt. Of het ertoe doet, weet je pas als je het toetst. Wij gebruiken vooral Microsoft Clarity. Die kan van heatmaps en sessieopnames ook samenvattingen maken, een snel startpunt waar je met AI vragen over kunt stellen. Controleer die altijd zelf. Daarom bouwen wij hypotheses nooit alleen op heatmaps. Thema’s onderbouwen we met zoveel mogelijk bronnen: interviews met klanten, reviews, chatberichten en klantenservicevragen, analytics en de uitkomsten van eerdere tests. Meer over onze aanpak lees je op de pagina over onze <a href='/werkwijze/'>werkwijze</a>. Een andere manier om een onderzoeksperiode te starten is onze <a href='/onderzoek/7e-scan/'>7E-scan</a>, een heuristische analyse met concurrentievergelijking.",
             "## Een voorbeeld: links in blogteksten bij Ecodor",
             "Bij <a href='/cases/ecodor/'>Ecodor</a> zagen we in de heatmaps dat tekstlinks in blogberichten regelmatig werden aangeklikt, terwijl ze in de teksten nauwelijks opvielen. Dat was de aanleiding, geen bewijs. Het leidde tot een concrete hypothese: als links opvallender zijn, komen meer bezoekers bij de informatie die ze zoeken. Of dat klopte, moest de A/B-test uitwijzen.",
             "We testten dat door alle links op de hele website een opvallende, dikgedrukte groene kleur te geven. De variant won: meer bezoekers kwamen bij de informatie die ze wilden zien, en er werd meer besteld. De heatmap gaf dus geen antwoord, maar wees wel de plek aan waar we moesten zoeken. De test toetste de hypothese.",
@@ -1504,6 +1504,8 @@ def build_llms():
              f"- [Diensten]({base}/diensten/): het Webshop Groei-Traject en veelgestelde vragen",
              f"- [Werkwijze]({base}/werkwijze/): onderzoek, hypothese, A/B-test en implementatie",
              f"- [Cases]({base}/cases/): resultaten van Ecodor, Bidet.nl, Petite Zara en Schuurman, uitgedrukt in multipliers",
+             f"- [Onderzoek]({base}/onderzoek/): de onderzoeksmethoden van Boldframe",
+             f"- [7E-scan]({base}/onderzoek/7e-scan/): heuristische analyse met concurrentievergelijking, met gratis sjabloon",
              f"- [Over ons]({base}/over-ons/)", "", "## Insights"]
     for slug in INSIGHT_ORDER:
         lines.append(f"- [{INSIGHTS[slug]['title']}]({base}/insights/{slug}/): {re.sub(r'<[^>]+>', '', INSIGHTS[slug]['dek'])}")
@@ -1530,6 +1532,7 @@ def build_diensten():
 <p class="lead" data-reveal style="max-width:66ch">Conversie-optimalisatie (CRO) is voor ons meer dan het verhogen van een conversieratio. We sturen op omzet, op de juiste boodschap richting klanten en op een roadmap met doelen en metrics. <a href="/insights/cro-is-meer-dan-conversieratio/">Lees waarom CRO meer is dan conversieratio →</a></p></section>
 <section><h2 data-reveal>Waar we conversie-lekken vinden</h2><p class="lead" data-reveal>Herkenbaar? Dit zijn de signalen waarmee webshopondernemers meestal bij ons aankloppen.</p>
 <div class="facts">{challenges_html}</div></section>
+{onderzoek_tags_html()}
 <section><h2 data-reveal>Onze werkwijze</h2><p class="lead" data-reveal>Van vermoeden naar bewijs, in vier stappen — dezelfde stappen die je terugziet in elke testtijdlijn bij onze <a href="/cases/">cases</a>. <a href="/werkwijze/">Lees de volledige werkwijze →</a></p>
 <ul class="steps">{steps_html}</ul></section>
 <section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>'''
@@ -1562,6 +1565,7 @@ def build_werkwijze():
 <ul class="steps-detail">{steps_html}</ul></section>
 <section><h2 data-reveal>Zo leren we jouw klanten kennen</h2><p class="lead" data-reveal style="max-width:66ch">Data laat zien wat bezoekers doen, maar niet waarom. Daarom onderzoeken we ook de mensen achter de cijfers. Dit is het begin van elke hypothese. Welke methoden we inzetten hangt af van je shop, je verkeer en wat er al bekend is.</p>
 <div class="facts">{klant_html}</div></section>
+{onderzoek_tags_html()}
 <section><h2 data-reveal>Hoe we prioriteren</h2><p class="lead" data-reveal>Met meerdere knelpunten tegelijk is de vraag niet wát we testen, maar in welke volgorde. We wegen elke hypothese op drie punten.</p>
 <div class="facts">{priority_html}</div></section>
 <section><h2 data-reveal>Wat je kunt verwachten</h2><p class="lead" data-reveal>Korte lijnen, geen dikke rapporten. Na elke afgeronde test krijg je een update met de uitkomst, de learning, en wat we daarna gaan testen — terug te zien in de testtijdlijn van je eigen <a href="/cases/">case</a>. Blijft de afgesproken uplift uit? Dan werken we gratis door: lees de <a href="/diensten/">uplift-garantie</a>.</p>
@@ -1628,7 +1632,7 @@ def build_privacy():
 
 def build_sitemap():
     base = SITE_URL.rstrip("/")
-    paths = ["/", "/cases/", "/diensten/", "/werkwijze/", "/over-ons/", "/insights/"]
+    paths = ["/", "/cases/", "/diensten/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/"]
     paths += [f"/cases/{slug}/" for slug in CASES]
     paths += [f"/insights/{slug}/" for slug in INSIGHT_ORDER]
     urls = "".join(f"<url><loc>{base}{pth}</loc></url>" for pth in paths)
@@ -1639,6 +1643,320 @@ def build_robots():
     if LIVE:
         return f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL.rstrip('/')}/sitemap.xml\n"
     return "User-agent: *\nDisallow: /\n\n# Stage-omgeving. Zet LIVE = True in build.py bij livegang.\n"
+
+
+E7_QUESTIONS = {
+ "Relevantie": [
+  [
+   "Homepage / Ads",
+   "Sluit de hero-headline en visual direct aan bij de primaire zoekintentie / advertentiebelofte?"
+  ],
+  [
+   "Homepage",
+   "Is binnen 3 seconden duidelijk wat voor soort webshop dit is en welke productcategorieën er verkocht worden?"
+  ],
+  [
+   "Homepage",
+   "Is de doelgroep ('voor wie is dit?') direct herkenbaar in beeldtaal en tone-of-voice?"
+  ],
+  [
+   "Landingpages / PLP",
+   "Overeenstemming tussen zoekterm/filter en pagina-titel/H1 (geen misleidende of lege pagina's)?"
+  ],
+  [
+   "PLP / PDP",
+   "Worden unieke verkoopeigenschappen (USP's) direct getoond in de header of boven de vouw?"
+  ],
+  [
+   "PDP",
+   "Is de prijs-kwaliteitverhouding direct logisch (prijsklasse past bij merkuitstraling en product)?"
+  ]
+ ],
+ "Vertrouwen": [
+  [
+   "Global Header",
+   "Zijn onafhankelijke keurmerken (bijv. Trustpilot) of reviewscores zichtbaar?"
+  ],
+  [
+   "Global Footer",
+   "Zijn KvK, BTW-nummer, fysiek adres en klantenservicegegevens eenvoudig vindbaar?"
+  ],
+  [
+   "PDP",
+   "Zijn er authentieke klantreviews aanwezig op productniveau inclusief cijfer-breakdown?"
+  ],
+  [
+   "Global",
+   "Is het visuele ontwerp professioneel, modern en consistent?"
+  ],
+  [
+   "PDP / Cart",
+   "Worden bekende merklogo's van betaal- en verzendpartners getoond?"
+  ],
+  [
+   "PDP",
+   "Is social proof aanwezig (bijv. '1.200+ keer verkocht' of 'Populaire keuze')?"
+  ]
+ ],
+ "Oriëntatie": [
+  [
+   "Global Header",
+   "Is de zoekbalk altijd prominent aanwezig, direct herkenbaar en voorzien van duidelijke placeholder-tekst?"
+  ],
+  [
+   "Global Navigation",
+   "Is het hoofdmenu ingedeeld in herkenbare categorieën met een heldere visuele hiërarchie?"
+  ],
+  [
+   "PLP",
+   "Zijn er category-specifieke filters aanwezig (maat, kleur, prijs, materiaal) op een logische plek?"
+  ],
+  [
+   "PLP",
+   "Staat het totaal aantal gevonden producten duidelijk vermeld en past dit dynamisch aan bij filteren?"
+  ],
+  [
+   "PDP",
+   "Is de primaire Call-to-Action ('In winkelmand') het meest opvallende element op het scherm?"
+  ],
+  [
+   "Checkout",
+   "Is de navigatie in de checkout afgeschermd (enclosed checkout) om afleiding te voorkomen?"
+  ]
+ ],
+ "Stimulans": [
+  [
+   "PLP",
+   "Staat de standaardsortering op 'Meest populair' of 'Best verkocht' in plaats van alfabetisch?"
+  ],
+  [
+   "PLP / PDP",
+   "Zijn kortingen, actieprijzen en besparingen helder visueel geaccentueerd?"
+  ],
+  [
+   "PDP",
+   "Zijn er minstens 4-6 hoge-resolutie foto's inclusief context-, detail- en sfeerbeelden?"
+  ],
+  [
+   "PDP",
+   "Is er sprake van cross-sell / 'Maak je set compleet' aanbevelingen met toegevoegde waarde?"
+  ],
+  [
+   "Cart",
+   "Wordt een gratis verzenddrempel visueel aangegeven (bijv. 'Nog €15 voor gratis verzending')?"
+  ],
+  [
+   "PDP",
+   "Wordt er een gevoel van schaarste of urgentie gecreëerd op een eerlijke manier?"
+  ]
+ ],
+ "Veiligheid": [
+  [
+   "PDP",
+   "Is de actuele voorraadstatus én concrete levertijd direct vermeld bij de koopknop?"
+  ],
+  [
+   "PDP / Cart",
+   "Zijn de exacte verzendkosten en retourvoorwaarden transparant vóór de checkout?"
+  ],
+  [
+   "PDP",
+   "Is er een maattabel, fit-guide of keuzehulp aanwezig om miskopen en twijfel te voorkomen?"
+  ],
+  [
+   "Cart / Checkout",
+   "Zijn alle kosten (totaal, BTW, toeslagen) 100% transparant zonder verrassingen?"
+  ],
+  [
+   "PDP / Cart",
+   "Is er direct een link of knop naar de klantenservice/chat voor acute vragen?"
+  ],
+  [
+   "Checkout",
+   "Is de afrondknop voorzien van een duidelijke, wettelijk correcte en actiegerichte tekst?"
+  ]
+ ],
+ "Gemak": [
+  [
+   "Global Header",
+   "Ondersteunt de zoekbalk autocomplete/autosuggesties met productafbeeldingen?"
+  ],
+  [
+   "PLP",
+   "Zijn reeds gekozen filters zichtbaar als 'chips' en met één klik te verwijderen?"
+  ],
+  [
+   "PLP",
+   "Ververst de pagina soepel bij filteren zonder dat de hele pagina hard moet herladen?"
+  ],
+  [
+   "PDP",
+   "Bevat de productbeschrijving makkelijk scanbare bullet points?"
+  ],
+  [
+   "Cart",
+   "Is het aantal artikelen in de winkelmand direct aan te passen zonder pagina-reload?"
+  ],
+  [
+   "Checkout",
+   "Is gast-checkout direct mogelijk?"
+  ],
+  [
+   "Checkout",
+   "Worden adresgegevens automatisch ingevuld op basis van ingevoerde postcode/huisnummer?"
+  ],
+  [
+   "Checkout",
+   "Is het aantal invulvelden in de formulieren tot een absoluut minimum beperkt?"
+  ]
+ ],
+ "Bevestiging": [
+  [
+   "PDP / Cart",
+   "Verschijnt er bij toevoegen aan winkelmand een duidelijke, directe visuele bevestiging?"
+  ],
+  [
+   "Checkout",
+   "Wordt er inline-validatie gebruikt bij het invullen van een veld?"
+  ],
+  [
+   "Checkout",
+   "Krijgt de gebruiker bij een foutieve invoer een heldere, hulpvaardige foutmelding?"
+  ]
+ ]
+}
+
+E7_LAYERS = [
+    ("Relevantie", "Ben ik op de juiste plek?", "Herkenning of afwijzing"),
+    ("Vertrouwen", "Kan ik dit bedrijf vertrouwen?", "Van twijfel naar zekerheid"),
+    ("Oriëntatie", "Waar vind ik wat ik zoek?", "Van verwarring naar overzicht"),
+    ("Stimulans", "Waarom zou ik dit nu kopen?", "Verlangen en urgentie"),
+    ("Veiligheid", "Is dit een veilige keuze?", "Angst voor een miskoop"),
+    ("Gemak", "Gaat het afrekenen soepel?", "Van ergernis naar rust"),
+    ("Bevestiging", "Heb ik de juiste keuze gemaakt?", "Opluchting of spijt"),
+]
+E7_BENCH = [  # afgeronde scores per laag: jouw shop, concurrent A, B, C
+    ("Relevantie", [50, 50, 45, 55]), ("Vertrouwen", [30, 80, 30, 45]), ("Oriëntatie", [15, 60, 30, 45]),
+    ("Stimulans", [20, 70, 30, 60]), ("Veiligheid", [5, 55, 30, 45]), ("Gemak", [50, 60, 50, 55]), ("Bevestiging", [10, 35, 30, 25]),
+]
+E7_PYR_FILL = ["#d9d5f7", "#b9b1ee", "#968bdf", "#7060cf", "#4a37bf", "#2f1cb5", "#1800ad"]
+
+def e7_pyramid_svg():
+    h, gap, n = 44, 3, 7
+    total = n * h + (n - 1) * gap
+    def half(y): return 12 + (170 - 12) * y / total
+    out = []
+    for i, (name, q, em) in enumerate(E7_LAYERS):
+        y0 = i * (h + gap); y1 = y0 + h
+        cx = 180
+        pts = f"{cx-half(y0):.1f},{y0} {cx+half(y0):.1f},{y0} {cx+half(y1):.1f},{y1} {cx-half(y1):.1f},{y1}"
+        col = "#14006e" if i < 3 else "#ffffff"
+        out.append(f'<polygon points="{pts}" fill="{E7_PYR_FILL[i]}"/><text x="{cx}" y="{y0+h/2+5}" text-anchor="middle" font-size="15" font-weight="800" fill="{col}">{i+1}. {name}</text>')
+    return f'<svg viewBox="0 0 360 {total}" role="img" aria-label="De zeven conversielagen als piramide, van relevantie bovenaan tot bevestiging onderaan" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto">{"".join(out)}</svg>'
+
+def e7_journey_html():
+    cards = "".join(f'<li><span class="j-n">{i+1}</span><strong>{n}</strong><em>{q}</em><span class="j-em">{em}</span></li>' for i, (n, q, em) in enumerate(E7_LAYERS))
+    return f'<div class="j-scroll"><ol class="j-flow">{cards}</ol></div>'
+
+def e7_bench_html():
+    labels = ["Petite Zara", "Concurrent A", "Concurrent B", "Concurrent C"]
+    legend = "".join(f'<span class="bm-l bm-c{i}">{l}</span>' for i, l in enumerate(labels))
+    rows = ""
+    for name, vals in E7_BENCH:
+        bars = "".join(f'<div class="bm-bar bm-c{i}" style="width:{max(v,4)}%"><b>{v}</b></div>' for i, v in enumerate(vals))
+        rows += f'<div class="bm-row"><div class="bm-name">{name}</div><div class="bm-bars">{bars}</div></div>'
+    return f'<figure class="bm"><div class="bm-legend">{legend}</div>{rows}<figcaption>Voorbeeld: score per conversielaag (0 tot 100%) van een kinderkledingwebshop tegenover drie concurrenten. De scores zijn afgerond en de concurrenten zijn anoniem gemaakt.</figcaption></figure>'
+
+def e7_questions_html():
+    out = ""
+    for name, q, em in E7_LAYERS:
+        items = "".join(f"<li>{t}</li>" for pt, t in E7_QUESTIONS[name])
+        out += f"<details><summary>{name} ({len(E7_QUESTIONS[name])} vragen)</summary><ul>{items}</ul></details>"
+    return f'<div class="faq">{out}</div>'
+
+E7_FAQ = [
+    ("Wat is de 7E-scan?", "De 7E-scan is een heuristische analyse met concurrentievergelijking van Boldframe. Je beantwoordt ruim 40 ja/nee-vragen over je webshop en die van je concurrenten en ziet per conversielaag waar je achterloopt."),
+    ("Wat is een heuristische analyse?", "Een beoordeling van een website aan de hand van bewezen richtlijnen, in plaats van op basis van gebruikersdata. Het is een snelle manier om kansen te vinden, maar het bewijst niet dat een wijziging werkt."),
+    ("Waar is de 7E-scan op gebaseerd?", "Op de UX-richtlijnen van het Baymard Institute voor e-commerce, gelegd op de zeven conversielagen van het model van André Morys van Konversion Kraft. De invulling als binaire scan met concurrentievergelijking is een eigen werkwijze."),
+    ("Is de lijst met vragen vast?", "Nee. Je kunt eigen vragen toevoegen en vragen weglaten die niet passen. Wij houden de lijst bewust kort, ruim 40 vragen, en breiden hem af en toe uit, bijvoorbeeld bij bevestiging."),
+    ("Welke concurrenten neem je mee?", "Webshops met hetzelfde hoofdproduct en dezelfde diensten. Of je vraagt de eigenaar met wie hij zich vergelijkt, zodat de uitkomst bij hem aansluit."),
+    ("Is de scan genoeg om je webshop te verbeteren?", "Nee. Het is een startpunt. Combineer hem met klantonderzoek zoals gesprekken, reviews en klantenservicevragen, en toets je hypotheses met A/B-tests."),
+    ("Is het sjabloon gratis?", "Ja, je kunt het sjabloon vrij downloaden als Excel-bestand."),
+]
+
+def build_7e():
+    base = SITE_URL.rstrip("/")
+    url = f"{base}/onderzoek/7e-scan/"
+    title = "7E-scan: heuristische analyse met concurrentievergelijking voor webshops"
+    dek = "Zie in een paar uur waar je webshop achterloopt op je concurrenten, aan de hand van Baymard-richtlijnen en zeven conversielagen. Met gratis sjabloon."
+    plain = lambda t: re.sub(r"<[^>]+>", "", t)
+    faq_html = '<section class="art"><h2>Veelgestelde vragen</h2><div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in E7_FAQ) + "</div></section>"
+    graph = [
+        {"@type": "Article", "headline": title, "description": dek, "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "nl-NL", "mainEntityOfPage": url,
+         "author": {"@type": "Person", "name": "Roy van Hees", "url": f"{base}/over-ons/", "jobTitle": "Oprichter Boldframe"},
+         "publisher": {"@type": "Organization", "name": "Boldframe", "url": f"{base}/", "logo": {"@type": "ImageObject", "url": f"{base}/assets/img/logo-blue.png"}}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Boldframe", "item": f"{base}/"},
+            {"@type": "ListItem", "position": 2, "name": "Onderzoek", "item": f"{base}/onderzoek/"},
+            {"@type": "ListItem", "position": 3, "name": "7E-scan", "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in E7_FAQ]},
+    ]
+    schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n"
+    body = f'''<a class="back" href="/onderzoek/">← Hoe wij onderzoek doen</a>
+<header class="hero" style="padding-top:32px;padding-bottom:24px">{HERO_BG}<span class="meta">Onderzoeksmethode · Door Roy van Hees</span><h1 class="case">{title}</h1><p>{dek}</p></header>
+<section class="art">
+<p><strong>De 7E-scan is onze heuristische analyse met concurrentievergelijking.</strong> Je beantwoordt ruim 40 ja/nee-vragen over je eigen webshop en die van je concurrenten, en ziet per conversielaag waar je achterloopt en waar een eerste hypothese ligt.</p>
+<h2>Waarvoor gebruiken we hem?</h2>
+<p>Als startpunt van een onderzoeksperiode. Zonder veel onderzoek naar data of klanten kun je hiermee al snel zien waar je webshop steken laat vallen ten opzichte van de concurrentie, en hoe je daar dichterbij kunt komen. Je leert van wat de concurrentie doet en van bekende richtlijnen. Dat kan leiden tot hypotheses die je daarna test.</p>
+<p>Ook aan een klant kun je zo laten zien waar de webshop nu staat. En vul je de scan na een paar maanden opnieuw in, dan zie je of je beter scoort dan de vorige keer en dan de concurrentie.</p>
+<p>Heeft een webshop minder dan 500 bestellingen per maand, dan is een A/B-test vaak niet betrouwbaar. Dan is dit een goede basis om mee te beginnen.</p>
+<h2>Waar komt hij vandaan?</h2>
+<p>De 7E-scan combineert twee bronnen. De eerste is het <strong>Baymard Institute</strong>, dat op basis van uitgebreid gebruikersonderzoek UX-richtlijnen voor e-commerce publiceert. De tweede is het model met zeven conversielagen van <strong>André Morys</strong> (Konversion Kraft). Wij vonden het lastig om met zo\u2019n model als één persoon objectief vast te stellen waar een webshop staat. Daarom maakten wij er een ja/nee-lijst van: is iets aanwezig en goed uitgevoerd, ja of nee. Dat is onze eigen invulling.</p>
+<h2>De zeven lagen</h2>
+<p>Een bezoeker doorloopt in zijn hoofd een aantal vragen, steeds op een ander moment in de klantreis. Elke laag hoort bij zo\u2019n vraag.</p>
+{e7_pyramid_svg()}
+<h2>De klantreis en de emoties erachter</h2>
+<p>Bij elke laag hoort een emotie. Als een laag niet op orde is, voelt de bezoeker iets negatiefs en haakt hij eerder af. Is hij wel op orde, dan voelt hij zich zekerder. Wat je moet laten zien verschilt per soort product: wie iets duurs koopt, wil zichzelf kunnen overtuigen dat het een investering is. Wie een schoonmaakmiddel koopt, wil zeker weten dat het zijn probleem oplost.</p>
+{e7_journey_html()}
+<h2>Zo scoor je</h2>
+<p>Je klikt door je eigen webshop en door die van je concurrenten. Bij elke vraag vul je een <strong>1</strong> in als het aanwezig is en goed is uitgevoerd, en een <strong>0</strong> als het ontbreekt, gebrekkig is of frictie geeft. Twijfel je, vul dan een 0 in. De score per laag is het aantal punten gedeeld door het aantal vragen, maal 100%.</p>
+<p>Dit maakt de beoordeling objectiever, maar niet volledig objectief: een vraag als \u2018is de zoekbalk prominent?\u2019 blijft een oordeel. Laat daarom liefst twee mensen onafhankelijk van elkaar scoren en bespreek de verschillen. Let ook op een laag met weinig vragen: bij bevestiging telt één antwoord voor ruim 30 procentpunt.</p>
+<p>De vragen zijn niet in steen gebeiteld. Iedereen kan eigen vragen toevoegen of vragen weglaten. Wij werken de lijst zelf ook regelmatig bij en kunnen tot ongeveer 50 vragen groeien, zeker bij bevestiging. Toch houden we hem bewust kort: met ruim 40 vragen krijg je al een goed gevoel bij waar je staat, en een langere lijst kost onnodig veel tijd om in te vullen.</p>
+{e7_questions_html()}
+<h2>Welke concurrenten vergelijk je?</h2>
+<p>Webshops die hetzelfde hoofdproduct en dezelfde diensten aanbieden als de webshop die je beoordeelt. Het kan ook slim zijn om aan de klant te vragen welke concurrenten hij het meest relevant vindt en met wie hij zichzelf vergelijkt. Dan sluit de analyse beter aan dan wanneer jij zelf concurrenten uitzoekt.</p>
+<h2>Een voorbeeld: Petite Zara</h2>
+<p>Voor de kinderkledingwebshop Petite Zara (tegenwoordig Petite Z Boutique) hebben we de scan ingevuld voor de webshop en drie concurrenten. Op basis van 48 vragen (een eerdere versie van de lijst) scoorden twee CRO-experts onafhankelijk. De webshop scoorde onder het marktgemiddelde, vooral op vertrouwen, oriëntatie, stimulans en veiligheid.</p>
+{e7_bench_html()}
+<p>Dat leverde drie thema\u2019s op. <strong>Oriëntatie:</strong> er waren weinig relevante filters, bijvoorbeeld op maat, leeftijd, kleur en prijs. <strong>Vertrouwen:</strong> er waren weinig reviews, garanties en merken zichtbaar op de belangrijkste productpagina\u2019s. <strong>Stimulans:</strong> de productpagina\u2019s waren generiek, zonder duidelijke waardepropositie en urgentie. Dat zijn aanleidingen voor hypotheses die je daarna test, geen bewezen oplossingen.</p>
+<h2>Wat doe je met de uitkomst?</h2>
+<p>De lagen waar je het verst achterloopt zijn thema\u2019s waar je als eerste aan kunt werken. Per thema formuleer je een hypothese en je test die. Achteraf vul je de scan opnieuw in om te zien of je opschuift, en je kunt hem samen met je klant bespreken.</p>
+<h2>Eerlijk over wat het is</h2>
+<p>Dit is <strong>geen afvinklijst die garandeert dat je webshop beter wordt</strong>. Een lijst met best practices bestaat niet voor jouw bezoekers, zoals we uitleggen in ons artikel over <a href="/insights/geen-best-practices-webshop/">waarom best practice niet bestaat</a>. De 7E-scan is een raamwerk om je huidige stand van zaken in kaart te brengen. Een lage score is een aanleiding om iets te onderzoeken, geen bewijs dat iets werkt.</p>
+<p>Beperk je traject dus niet tot deze scan. Praat met klanten, lees je reviews en analyseer de vragen die klanten stellen via chat, e-mail en telefoon. Zo weet je waar de twijfels zitten en kun je daar je webshop op verbeteren. Wil je zien hoe wij ook heatmaps gebruiken, lees dan <a href="/insights/heatmaps-webshop-funnel-breakdown/">heatmaps in een funnel breakdown</a>.</p>
+<div class="tool"><h4>Download: het 7E-scan sjabloon</h4><p class="tdesc">Een Excel-bestand met de vragen per laag, ruimte voor jouw webshop en drie concurrenten, en een dashboard dat per laag je score uitrekent. Gratis te gebruiken.</p><p><a class="btn" href="/assets/downloads/boldframe-7e-scan-sjabloon.xlsx" download>Download het sjabloon (Excel)</a></p></div>
+</section>
+{faq_html}<section class="art"><div class="byline"><img src="/assets/img/roy.jpg" alt="Roy van Hees" width="72" height="72" loading="lazy"><p><strong>Geschreven door <a href="/over-ons/">Roy van Hees</a></strong>, oprichter van Boldframe. Hij werkt al elf jaar in de e-commerce en doet tegenwoordig vooral onderzoek en A/B-tests voor webshops.</p></div></section>{build_signup()}'''
+    return page(title, dek, "/onderzoek/7e-scan/", body, schema)
+
+ONDERZOEK_METHODS = [
+    ("7E-scan: heuristische analyse met concurrentievergelijking", "/onderzoek/7e-scan/", "Zie per conversielaag waar je webshop achterloopt op je concurrenten."),
+    ("Heatmaps in een funnel breakdown", "/insights/heatmaps-webshop-funnel-breakdown/", "De klantreis naast elkaar, met notities en thema\u2019s."),
+]
+
+def onderzoek_tags_html(h2="Hoe wij onderzoek doen"):
+    tags = "".join(f'<a class="tag" href="{u}">{t}</a>' for t, u, d in ONDERZOEK_METHODS)
+    return f'<section><h2 data-reveal>{h2}</h2><p class="lead" data-reveal style="max-width:66ch">Onderzoek naar je klanten en je webshop is het begin van elke hypothese. Dit zijn de methoden waar we over schrijven. <a href="/onderzoek/">Bekijk alle methoden →</a></p><div class="tags" data-reveal>{tags}</div></section>'
+
+def build_onderzoek():
+    base = SITE_URL.rstrip("/")
+    rows = "".join(f'<li data-reveal style="--d:{i}"><a class="row" href="{u}"><h3>{t}</h3><span>{d}</span></a></li>' for i, (t, u, d) in enumerate(ONDERZOEK_METHODS))
+    graph = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Boldframe", "item": f"{base}/"}, {"@type": "ListItem", "position": 2, "name": "Onderzoek", "item": f"{base}/onderzoek/"}]}]
+    schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n"
+    body = f'''<header class="hero">{HERO_BG}<h1 style="font-size:clamp(36px,7vw,64px)">Hoe wij onderzoek doen.</h1><p>Elke test begint met onderzoek naar je klanten en je webshop. Hier lees je welke methoden we gebruiken, wanneer, en wat we ermee doen.</p></header>
+<section class="art"><p>Geen enkele methode vertelt het hele verhaal. Daarom combineren we data, klantonderzoek en onderzoek naar je webshop, bundelen we de inzichten in thema\u2019s en toetsen we de hypotheses met A/B-tests. Er komen steeds meer methoden bij.</p><ul class="list meth-list">{rows}</ul></section>
+<section class="art"><p>Lees ook hoe een traject er in de praktijk uitziet op onze pagina over de <a href="/werkwijze/">werkwijze</a>.</p></section>{build_signup()}'''
+    return page("Hoe wij onderzoek doen", "De onderzoeksmethoden van Boldframe voor webshops: 7E-scan, heatmaps in een funnel breakdown en meer.", "/onderzoek/", body, schema)
 
 
 def write(path, content):
@@ -1659,6 +1977,8 @@ def main():
         write(f"/insights/{slug}/", build_insight(slug, INSIGHTS[slug]))
     write("/diensten/", build_diensten())
     write("/werkwijze/", build_werkwijze())
+    write("/onderzoek/", build_onderzoek())
+    write("/onderzoek/7e-scan/", build_7e())
     write("/over-ons/", build_over_ons())
     write("/privacy/", build_privacy())
     write("/nieuwsbrief/bedankt/", build_bedankt())

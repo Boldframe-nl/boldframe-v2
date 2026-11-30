@@ -377,3 +377,22 @@ figure.fb{margin:28px 0}.fb-scroll{overflow-x:auto;padding-bottom:10px;-webkit-o
 .fb-hero b{left:30%;top:6px}.fb-menu b{left:6%;top:-10px}.fb-list b{left:40%;top:50px}.fb-pdp b{left:20%;top:20px}.fb-cart b{left:50%;top:70px}.fb-form b{left:24%;top:80px}.fb-thanks b{left:36%;top:0}
 .fb-note{font-size:13px;line-height:1.4;background:var(--paper,#f6f4f0);border:2px solid var(--line);border-top:0;padding:10px;border-radius:0 0 6px 6px}
 .fb-theme{display:block;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);margin-bottom:4px}
+
+/* Onderzoek: tags, klantreis, benchmark */
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.tag{display:inline-block;padding:9px 16px;border:2px solid var(--blue);border-radius:999px;font-weight:700;text-decoration:none;color:var(--blue)}.tag:hover{background:var(--blue);color:#fff}
+.j-scroll{overflow-x:auto;margin:20px 0;padding-bottom:8px}.j-flow{list-style:none;display:flex;gap:10px;padding:0;margin:0;min-width:max-content}
+.j-flow li{width:164px;border:2px solid var(--line);border-radius:8px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px;position:relative}
+.j-flow li:not(:last-child):after{content:"\2192";position:absolute;right:-13px;top:50%;font-weight:800;color:var(--blue);background:var(--paper,#f6f4f0);line-height:1}
+.j-n{background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.j-flow em{font-style:normal;font-size:14px}.j-em{margin-top:auto;font-size:13px;font-weight:800;color:var(--blue);border-top:2px solid var(--line);padding-top:6px}
+figure.bm{margin:24px 0}.bm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:14px;font-weight:700}
+.bm-l:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.bm-c0{--c:#1800ad}.bm-c1{--c:#9a96b8}.bm-c2{--c:#b7b4cc}.bm-c3{--c:#d3d1e0}
+.bm-row{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:10px 0}.bm-name{font-weight:800;font-size:14px}
+.bm-bars{display:flex;flex-direction:column;gap:3px}.bm-bar{background:var(--c);height:16px;border-radius:0 3px 3px 0;min-width:22px;display:flex;align-items:center;justify-content:flex-end}
+.bm-bar b{font-size:11px;padding:0 5px;color:#fff;line-height:1}.bm-c2 b,.bm-c3 b{color:#14006e}
+figure.bm figcaption{font-size:14px;opacity:.75;margin-top:8px}
+.art svg[role=img]{margin:24px auto 32px!important}.art .faq{margin-bottom:32px}
+@media(min-width:900px){.j-flow{min-width:0;display:grid;grid-template-columns:repeat(7,1fr)}.j-flow li{width:auto}}
+
+.meth-list .row h3{white-space:normal}.meth-list .row span{white-space:normal;text-align:left;max-width:46ch}@media(min-width:760px){.meth-list .row{flex-wrap:wrap}}
