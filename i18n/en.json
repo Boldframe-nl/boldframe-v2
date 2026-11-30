@@ -1513,5 +1513,6 @@
 "Tool: wat is een hogere orderwaarde waard?": "Tool: what is a higher order value worth?",
 "Bestellingen per maand": "Orders per month",
 "Stijging van de orderwaarde (%)": "Increase in order value (%)",
-"Brutomarge na korting (%)": "Gross margin after discount (%)"
+"Brutomarge na korting (%)": "Gross margin after discount (%)",
+"Dat botst met een regel die we zelf hanteren: leg vooraf je primaire metric vast, en is die negatief, dan is de test niet geslaagd (zie <a href=\"/insights/confirmation-bias-ab-testen/\">confirmation bias bij A/B-testen</a>). Achteraf een andere metric kiezen is precies het risico waartegen die regel beschermt. Daarom zeggen we hier open dat de primaire metric verloor, en beschouwen we de uitkomst als een onderbouwd besluit en niet als bewezen.": "That clashes with a rule we apply ourselves: fix your primary metric in advance, and if it is negative, the test has not succeeded (see <a href=\"/en/insights/confirmation-bias-ab-testing/\">confirmation bias in A/B testing</a>). Choosing a different metric afterwards is exactly the risk that rule protects against. That is why we say openly here that the primary metric lost, and treat the outcome as a well-founded decision and not as proven."
 }
