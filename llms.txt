@@ -1,6 +1,6 @@
 # Boldframe
 
-> Boldframe doet data-gedreven conversie-optimalisatie (CRO) met A/B-tests voor webshops, gevestigd in Maassluis. Oprichter: Roy van Hees. Het Webshop Groei-Traject heeft een uplift-garantie.
+> Boldframe doet data-gedreven conversie-optimalisatie (CRO) met A/B-tests voor webshops, gevestigd in Maassluis. Oprichter: Roy van Hees.
 
 ## Pagina's
 - [Diensten](https://boldframe.nl/diensten/): het Webshop Groei-Traject en veelgestelde vragen

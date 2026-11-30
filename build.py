@@ -959,8 +959,6 @@ INSIGHTS = {
             "Als je al verkeer hebt maar de omzet daar achterblijft, bijvoorbeeld door afhakers op de productpagina of in de checkout. Dan levert elke procent extra conversie direct extra omzet op, zonder dat je meer hoeft uit te geven aan advertenties.",
             "## Hoe lang duurt het voordat het terugverdiend is?",
             "Dat hangt af van je verkeer. Met ongeveer 500 meetbare conversies per maand kun je snel testen en zie je een uitslag in twee tot drie weken. Heb je minder, dan werk je met onderzoek en best practices en meet je het effect over langere periodes. <a href='/insights/hoeveel-verkeer-om-te-testen/'>Lees hoeveel verkeer je nodig hebt om te testen</a>.",
-            "## Onze uplift-garantie",
-            "Bij het <a href='/diensten/'>Webshop Groei-Traject</a> nemen we een deel van het risico: halen we binnen zes maanden niet minimaal 10% uplift in omzet per bezoeker, dan vervallen de maandelijkse kosten totdat we dat wel hebben aangetoond.",
         ],
         "steps": [],
         "tool": "breakeven",
@@ -968,7 +966,6 @@ INSIGHTS = {
             ("Loont conversie-optimalisatie voor een kleine webshop?", "Dat hangt af van je omzet en marge. Met de rekentool zie je hoeveel extra omzet je nodig hebt om de kosten terug te verdienen. Is die stijging erg groot, dan past een lichter traject met nulmeting en best practices beter dan een volledig testprogramma."),
             ("Hoeveel extra omzet heb ik nodig om break-even te draaien?", "Deel de maandelijkse kosten door je brutomarge. Bij \u20ac1.000 per maand en 30% marge is dat ongeveer \u20ac3.300 extra omzet per maand."),
             ("Hoe snel zie ik resultaat van conversie-optimalisatie?", "Bij ongeveer 500 meetbare conversies per maand toont een A/B-test in twee tot drie weken een effect. Bij minder verkeer meet je het effect van aanpassingen over langere perioden."),
-            ("Wat is een uplift-garantie?", "Bij Boldframe vervallen de maandelijkse kosten als we binnen zes maanden niet minimaal 10% uplift in omzet per bezoeker halen, totdat we dat wel hebben aangetoond."),
         ],
     },
     "ai-scan-landingspagina": {
@@ -1060,7 +1057,6 @@ DIENSTEN_CHALLENGES = [
 DIENSTEN_FAQ = [
     ("Moet ik mijn webbouwer ontslaan?", "Zeker niet. We kunnen de volledige development van je webshop op ons nemen, maar werken minstens zo graag samen met je huidige webbouwer om een bewezen winnaar structureel door te voeren."),
     ("Vertraagt dit mijn site?", "Nee. Een test draait via lichte A/B-testtools naast je bestaande webshop; pas een bewezen winnaar verwerken we structureel in de code."),
-    ("Wat als de uplift uitblijft?", "Dan werken we kosteloos door. Halen we binnen zes maanden niet minimaal 10% uplift in omzet per bezoeker, dan vervallen de maandelijkse kosten van het traject totdat we dat wel hebben aangetoond. Het is dus geen geld-terug-garantie: we stoppen niet, maar blijven testen tot het resultaat er is. De meetmethode leggen we vooraf samen vast, op basis van de A/B-tests."),
     ("Moet ik direct duizenden euro's investeren in aanpassingen?", "Nee. We beginnen met de tests die het meeste opleveren tegen de minste ontwikkeltijd, en breiden pas uit zodra die hun waarde hebben bewezen."),
     ("Ik heb al andere marketingpartijen, werk jij hen niet tegen?", "Nee. Jouw advertentie- of SEO-partij zorgt voor het verkeer; wij zorgen dat een groter deel daarvan ook daadwerkelijk klant wordt."),
     ("Heb ik wel tijd om al die analyses door te nemen?", "Nauwelijks. Wij doen de analyse en het testen; jij krijgt korte, concrete updates — zoals de testtijdlijn die je bij elke case terugziet."),
@@ -1500,7 +1496,7 @@ def faq_schema(faq):
 
 def build_llms():
     base = SITE_URL.rstrip("/")
-    lines = ["# Boldframe", "", "> Boldframe doet data-gedreven conversie-optimalisatie (CRO) met A/B-tests voor webshops, gevestigd in Maassluis. Oprichter: Roy van Hees. Het Webshop Groei-Traject heeft een uplift-garantie.", "", "## Pagina's",
+    lines = ["# Boldframe", "", "> Boldframe doet data-gedreven conversie-optimalisatie (CRO) met A/B-tests voor webshops, gevestigd in Maassluis. Oprichter: Roy van Hees.", "", "## Pagina's",
              f"- [Diensten]({base}/diensten/): het Webshop Groei-Traject en veelgestelde vragen",
              f"- [Werkwijze]({base}/werkwijze/): onderzoek, hypothese, A/B-test en implementatie",
              f"- [Cases]({base}/cases/): resultaten van Ecodor, Bidet.nl, Petite Zara en Schuurman, uitgedrukt in multipliers",
@@ -1524,8 +1520,8 @@ def build_diensten():
     )
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in DIENSTEN_FAQ)
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Conversie-optimalisatie, geen giswerk.</h1><p>Je advertenties trekken bezoekers, maar als je landingspagina's en checkout ze niet vasthouden, betaal je voor verkeer dat nooit klant wordt. Wij herstellen die correlatie tussen advertentie en landingspagina met data-gedreven A/B-tests.</p></header>
-<section><h2 data-reveal>Het Webshop Groei-Traject met uplift-garantie</h2><p class="lead" data-reveal>Meer rendement uit de bezoekers die je al hebt. Een hoge klikfrequentie is waardeloos als je checkout de verkoop blokkeert. Daarom nemen wij het risico: halen we binnen zes maanden niet minimaal 10% uplift, dan werken we gratis door totdat we het wel hebben aangetoond. Geen geld-terug-garantie, maar een traject dat doorgaat tot het resultaat er is.</p>
-<div class="facts"><div data-reveal style="--d:0"><h3>Uplift-garantie</h3><p>Minimaal 10% uplift in zes maanden, anders werken we gratis door.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>Gratis website scan binnen 48 uur.</p></div><div data-reveal style="--d:2"><h3>Capaciteit</h3><p>Maximaal 5 nieuwe shops per maand, voor diepgang per klant.</p></div></div>
+<section><h2 data-reveal>Het Webshop Groei-Traject</h2><p class="lead" data-reveal>Meer rendement uit de bezoekers die je al hebt. Een hoge klikfrequentie is waardeloos als je checkout de verkoop blokkeert. Daarom onderzoeken we wat bezoekers echt tegenhoudt en meten we het effect van elke aanpassing met A/B-tests.</p>
+<div class="facts"><div data-reveal style="--d:0"><h3>Aanpak</h3><p>Onderzoek, A/B-tests en implementatie in één traject.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>Gratis website scan binnen 48 uur.</p></div><div data-reveal style="--d:2"><h3>Capaciteit</h3><p>Maximaal 5 nieuwe shops per maand, voor diepgang per klant.</p></div></div>
 <p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></p></section>
 {build_branches_section(id_attr="")}
 <section><h2 data-reveal>Voor wie dit werkt</h2><p class="lead" data-reveal style="max-width:66ch">Wij werken met een doorlopend testprogramma: geen losse optimalisaties, maar een reeks onderbouwde experimenten die samen een strategie vormen. Dat werkt voor webshops met genoeg verkeer om betrouwbaar te testen, en die bereid zijn te leren van elke uitkomst, ook als een test verliest.</p>
@@ -1538,7 +1534,7 @@ def build_diensten():
 <section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>'''
     return page(
         "Diensten",
-        "Data-gedreven conversie-optimalisatie voor MKB-webshops: het Webshop Groei-Traject met uplift-garantie van Boldframe.",
+        "Data-gedreven conversie-optimalisatie voor MKB-webshops: het Webshop Groei-Traject van Boldframe.",
         "/diensten/",
         body,
         faq_schema(DIENSTEN_FAQ),
@@ -1568,7 +1564,7 @@ def build_werkwijze():
 {onderzoek_tags_html()}
 <section><h2 data-reveal>Hoe we prioriteren</h2><p class="lead" data-reveal>Met meerdere knelpunten tegelijk is de vraag niet wát we testen, maar in welke volgorde. We wegen elke hypothese op drie punten.</p>
 <div class="facts">{priority_html}</div></section>
-<section><h2 data-reveal>Wat je kunt verwachten</h2><p class="lead" data-reveal>Korte lijnen, geen dikke rapporten. Na elke afgeronde test krijg je een update met de uitkomst, de learning, en wat we daarna gaan testen — terug te zien in de testtijdlijn van je eigen <a href="/cases/">case</a>. Blijft de afgesproken uplift uit? Dan werken we gratis door: lees de <a href="/diensten/">uplift-garantie</a>.</p>
+<section><h2 data-reveal>Wat je kunt verwachten</h2><p class="lead" data-reveal>Korte lijnen, geen dikke rapporten. Na elke afgeronde test krijg je een update met de uitkomst, de learning, en wat we daarna gaan testen — terug te zien in de testtijdlijn van je eigen <a href="/cases/">case</a>.</p>
 <p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></p></section>'''
     return page(
         "Werkwijze",
