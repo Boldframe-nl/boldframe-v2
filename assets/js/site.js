@@ -326,6 +326,59 @@ document.addEventListener("pointermove", (e) => {
   }
 })();
 
+// 13) Tools: segment-check (toeval in een segment) en orderwaarde (insights).
+(function () {
+  const nl = (n, d) => n.toLocaleString(LOC, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const val = (id) => parseFloat(document.getElementById(id).value);
+  const pct = (x, d) => (x > 0 ? "+" : "") + nl(x * 100, d === undefined ? 0 : d) + "%";
+  // Standaardnormale verdeling (Abramowitz & Stegun 7.1.26)
+  const phi = (z) => {
+    const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2);
+    return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+  };
+
+  const seg = document.getElementById("seg-tool");
+  if (seg) {
+    const out = document.getElementById("seg-out");
+    const update = () => {
+      const va = val("seg-va"), ca = val("seg-ca"), vb = val("seg-vb"), cb = val("seg-cb"), k = val("seg-k");
+      if (!(va > ca && ca > 0 && vb > cb && cb > 0 && k >= 1)) { out.textContent = T("Vul alle velden in (conversies kleiner dan bezoekers) voor een indicatie.", "Fill in all fields (conversions lower than visitors) for an indication."); return; }
+      const ra = ca / va, rb = cb / vb, ratio = rb / ra, ln = Math.log(ratio);
+      const se = Math.sqrt(1 / ca - 1 / va + 1 / cb - 1 / vb);
+      const lo = Math.exp(ln - 1.96 * se) - 1, hi = Math.exp(ln + 1.96 * se) - 1;
+      const better = phi(ln / se);
+      const any = 1 - Math.pow(0.95, Math.round(k));
+      let verdict;
+      if (lo > 0) verdict = T("Het gemeten voordeel is groter dan toeval alleen verklaart. Dit segment is te geloven.", "The measured advantage is larger than chance alone explains. You can believe this segment.");
+      else if (hi < 0) verdict = T("Het gemeten nadeel is groter dan toeval alleen verklaart. Dit segment is te geloven.", "The measured disadvantage is larger than chance alone explains. You can believe this segment.");
+      else verdict = T("Niet te onderscheiden van toeval. Zeg niet ‘het werkt’ of ‘het werkt niet’, maar ‘te beperkt voor een conclusie’.", "Not distinguishable from chance. Do not say ‘it works’ or ‘it does not work’, but ‘too limited for a conclusion’.");
+      const segNote = k > 1 ? T("<br><small>Je kijkt naar " + nl(k) + " segmenten: de kans dat er minstens één toevallig significant lijkt is " + nl(any * 100) + "%.</small>", "<br><small>You are looking at " + nl(k) + " segments: the chance that at least one looks significant by coincidence is " + nl(any * 100) + "%.</small>") : "";
+      out.innerHTML = T(
+        "Conversie controle " + nl(ra * 100, 2) + "%, variant " + nl(rb * 100, 2) + "%: een verschil van <strong>" + pct(ratio - 1, 1) + "</strong>. Door toeval kan het echte verschil tussen <strong>" + pct(lo) + " en " + pct(hi) + "</strong> liggen (95%-interval). Kans dat de variant beter is: " + nl(better * 100) + "%. " + verdict + segNote,
+        "Conversion control " + nl(ra * 100, 2) + "%, variant " + nl(rb * 100, 2) + "%: a difference of <strong>" + pct(ratio - 1, 1) + "</strong>. Because of chance the real difference can lie between <strong>" + pct(lo) + " and " + pct(hi) + "</strong> (95% interval). Chance the variant is better: " + nl(better * 100) + "%. " + verdict + segNote);
+    };
+    ["seg-va", "seg-ca", "seg-vb", "seg-cb", "seg-k"].forEach((i) => document.getElementById(i).addEventListener("input", update));
+    update();
+  }
+
+  const aov = document.getElementById("aov-tool");
+  if (aov) {
+    const out = document.getElementById("aov-out");
+    const eur = (n) => "€" + nl(Math.round(n));
+    const update = () => {
+      const o = val("aov-orders"), a = val("aov-aov"), g = val("aov-gain") / 100, m = val("aov-margin") / 100;
+      if (!(o > 0 && a > 0 && g >= 0 && m > 0)) { out.textContent = T("Vul alle velden in voor een indicatie.", "Fill in all fields for an indication."); return; }
+      const now = o * a, extra = now * g;
+      out.innerHTML = T(
+        "Je omzet is nu ongeveer <strong>" + eur(now) + "</strong> per maand. Bij " + nl(g * 100) + "% hogere orderwaarde en hetzelfde aantal bestellingen is dat <strong>" + eur(extra) + " extra omzet per maand</strong>, ongeveer <strong>" + eur(extra * m) + " extra brutomarge</strong>, " + eur(extra * m * 12) + " per jaar.<br><small>Indicatief. Gaat uit van een gelijk aantal bestellingen. Zichtbaar prijsvoordeel gaat vaak samen met korting: reken daarom met de marge na korting.</small>",
+        "Your revenue is now about <strong>" + eur(now) + "</strong> per month. With a " + nl(g * 100) + "% higher order value and the same number of orders that is <strong>" + eur(extra) + " extra revenue per month</strong>, roughly <strong>" + eur(extra * m) + " extra gross margin</strong>, " + eur(extra * m * 12) + " per year.<br><small>Indicative. Assumes the same number of orders. Visible price benefits often come with discounts: so use the margin after discount.</small>");
+    };
+    ["aov-orders", "aov-aov", "aov-gain", "aov-margin"].forEach((i) => document.getElementById(i).addEventListener("input", update));
+    update();
+  }
+})();
+
 // 12) Meetpunten voor micro-conversies (alleen als GA4 is geladen, dus na toestemming).
 (function () {
   const ev = (name, params) => { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); };

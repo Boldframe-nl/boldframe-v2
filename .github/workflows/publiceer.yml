@@ -1,0 +1,35 @@
+# Publiceert geplande insights: bouwt de site elke ochtend opnieuw en pusht als er iets is veranderd.
+# Een insight met "publish": "JJJJ-MM-DD" in build.py verschijnt zo vanzelf op die dag (Nederlandse tijd).
+name: Geplande publicaties
+
+on:
+  schedule:
+    - cron: "15 5 * * *"   # 05:15 UTC = 06:15 of 07:15 Nederlandse tijd
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bouw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 build.py
+      - name: Commit en push als er iets is veranderd
+        run: |
+          # de vertaalde xlsx krijgt bij elke build een nieuwe tijdstempel; dat is geen echte wijziging
+          git checkout -- assets/downloads/ 2>/dev/null || true
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Boldframe publicatie"
+            git config user.email "noreply@boldframe.nl"
+            git add -A
+            git commit -m "Geplande publicatie: site opnieuw gebouwd"
+            git push
+          else
+            echo "Niets te publiceren vandaag."
+          fi

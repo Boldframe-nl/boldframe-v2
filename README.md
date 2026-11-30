@@ -98,3 +98,12 @@ Engelse tekst, met dezelfde inline-HTML). Ook de hreflang-links, taalwisselaar
 
 Zonder vertaling valt een segment terug op het Nederlands, dus de site blijft
 werken, maar de Engelse pagina is dan niet af.
+
+## Geplande publicatie van insights
+
+Geef een insight in `INSIGHTS` een `"publish": "JJJJ-MM-DD"` (en dezelfde datum als `"date"`).
+Tot die dag staat hij niet in het overzicht, de sitemap en llms.txt, maar wel als noindex-voorbeeld
+op `/voorbeeld/<slug>/` (Engels: `/en/preview/<slug>/`), zodat je hem kunt nalezen.
+De GitHub Action `.github/workflows/publiceer.yml` bouwt de site elke ochtend (ca. 06:15) opnieuw en
+pusht de wijziging; Netlify deployt dan. Datum aanpassen = `publish` en `date` wijzigen en pushen.
+Lokaal testen met een andere dag: `BUILD_DATE=2026-12-03 python3 build.py`.

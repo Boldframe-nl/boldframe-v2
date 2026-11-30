@@ -8,6 +8,7 @@ generated *.html files directly, or your edits will be overwritten.
 import json
 import re
 import os
+import shutil
 import i18n
 from bs4 import BeautifulSoup
 
@@ -684,6 +685,86 @@ HEAT_QUESTIONS = [
     ("Meerdere bronnen", ["Onderbouw ik hypotheses ook met interviews, reviews, klantenservicevragen of analytics?"]),
 ]
 INSIGHTS = {
+    "segmenten-ab-test-te-weinig-data": {
+        "title": "Mobiel wint, desktop weten we niet: segmenten in een A/B-test",
+        "date": "2026-12-03",
+        "publish": "2026-12-03",
+        "dek": "Bij twee tests won mobiel duidelijk, terwijl desktop een ander beeld gaf op slechts zo’n 60 conversies. Toeval kan dan tientallen procenten verschil veroorzaken. Reken hieronder zelf uit of een segment te geloven is.",
+        "body": [
+            "## Het gemiddelde verbergt het verhaal",
+            "Bij elke analyse kijken we niet alleen naar het totaal, maar ook naar apparaat, nieuwe en terugkerende bezoekers en marketingkanaal. Een gemiddelde over alle bezoekers verbergt bijna altijd het echte verhaal. Bij de meeste webshops zit het merendeel van het verkeer op mobiel, dus dat segment bepaalt grotendeels het totaal.",
+            "Bij twee recente tests zagen we hetzelfde patroon: mobiel liet een duidelijk effect zien, desktop gaf een ander beeld.",
+            "<ul><li><strong>Sticky add-to-cart bij Schuurman:</strong> 15 dagen, 2.817 gebruikers en 287 conversies. Mobiel is 74% van het verkeer en daar is de kans dat de variant beter is 99,60%. Op desktop daalden de conversie (-8,85%) en de omzet per bezoeker (-22,5%).</li><li><strong>Toepassingsgebied bij Ecodor:</strong> op mobiel +22,9% omzet per bezoeker (91,7% kans dat de variant beter is), op desktop -7,1%.</li></ul>",
+            "## Waarom die desktopcijfers niets zeggen",
+            "Het desktopsegment bij Schuurman bevatte 67 conversies, dat bij Ecodor 63. Verdeeld over twee versies zijn dat zo’n dertig conversies per versie. Met zo weinig bestellingen schuift het percentage al flink door een paar bestellingen meer of minder.",
+            "Een rekenvoorbeeld: bij ongeveer 33 conversies en 340 bezoekers per versie ligt het 95%-interval, rond een gemeten verschil van nul, tussen ongeveer -37% en +58%. In dat bereik past ‘de variant werkt niet’, ‘het maakt niets uit’ en ‘de variant werkt ook op desktop’. De cijfers zeggen dus niets over desktop, in beide richtingen.",
+            "## Zoveel segmenten, zoveel kansen op toeval",
+            "Kijk je naar één segment met 95% zekerheid, dan is de kans op een toevallige winnaar 5%. Kijk je naar vijf segmenten, zoals apparaat, nieuw of terugkerend, kanaal, land en productcategorie, dan is de kans dat er minstens één toevallig significant lijkt al zo’n 23%. Daarom bepalen we vooraf welke segmenten we bekijken, en is een uitslag in een klein segment voor ons een hypothese voor een vervolgtest, geen resultaat.",
+            "## Wat wij ermee doen",
+            "<ul><li>We besluiten op de uitslag van het totaal en van het grootste segment. Bij Schuurman en Ecodor is dat mobiel.</li><li>Is een klein segment onzeker, dan zeggen we dat: ‘te beperkt voor een conclusie’. Niet ‘het werkt niet’ en niet ‘het werkt wel’.</li><li>Bij Ecodor hebben we de aanpassing alleen op mobiel doorgevoerd. Bij Schuurman staat de sticky balk op de hele site aan, en nemen we daarmee een berekend risico voor desktop dat we blijven volgen.</li><li>Willen we echt weten of een wijziging op desktop werkt, dan moet dat segment zelf genoeg conversies halen. Dat betekent een langere test of een test speciaal voor desktop.</li></ul>",
+            "Het kan best zijn dat desktopbezoekers anders reageren. Dat is een serieuze mogelijkheid, alleen is het met deze aantallen niet te zeggen. Dat ‘we weten het niet’ het eerlijke antwoord is, vinden we waardevoller dan een percentage dat er mooi uitziet.",
+            "Hoeveel conversies een segment nodig heeft, hangt af van het effect dat je wilt aantonen. Daar rekenen we mee in <a href='/insights/hoeveel-verkeer-om-te-testen/'>Hoeveel verkeer heb je nodig om te testen?</a>",
+            "## Is dit segment te geloven?",
+        ],
+        "steps": [],
+        "tool": "segcheck",
+        "faq": [
+            ("Wat is een segment in een A/B-test?", "Een deel van de bezoekers in de test, bijvoorbeeld alleen mobiel, alleen nieuwe bezoekers of alleen verkeer uit Google Ads."),
+            ("Mag je een A/B-test per apparaat beoordelen?", "Ja, maar alleen als elk segment genoeg conversies heeft. Bij zo’n dertig conversies per versie kan het echte verschil tientallen procenten afwijken van wat je meet. Beslis dan op het totaal en het grootste segment."),
+            ("Waarom is een test vaak op mobiel wel significant en op desktop niet?", "Omdat bij de meeste webshops het merendeel van het verkeer op mobiel zit en dat segment sneller genoeg conversies haalt. Dat zegt niets over of desktop anders reageert: je weet het alleen niet."),
+        ],
+    },
+    "meer-vertrouwen-is-niet-meer-verkopen": {
+        "title": "Meer vertrouwen is niet meer verkopen",
+        "date": "2026-12-17",
+        "publish": "2026-12-17",
+        "dek": "Bij twee webshops voegden we extra social proof toe aan de productpagina, en twee keer leverde dat geen winst op. Dit is wat we zagen, wat we niet weten, en een check of jouw shop dit nodig heeft.",
+        "body": [
+            "Overal lees je dat je meer vertrouwen moet wekken: voeg reviews toe, laat je beoordeling zien, zet er een gezicht bij. Het klinkt logisch. Wij testten het bij twee webshops.",
+            "## Twee shops, dezelfde uitkomst",
+            "<ul><li><strong>Ecodor:</strong> uit onze koopmotieven-survey (95 kopers) bleek dat zelfs kopers nog twijfelen aan de werking van het product. Onder de trust-box, waar al een beoordeling van 4,9 stond, plaatsten we een slider met zes echte klantreviews. Na correctie kwam de omzet per bezoeker op -3 tot -9%. We stopten de test voortijdig.</li><li><strong>Schuurman:</strong> 70% van de productpaginabezoekers voegt niets toe aan de winkelwagen, en er stonden trustsignalen ongebruikt: 235+ beoordelingen met gemiddeld 4,85 en een fysieke winkel met een vaste specialist. We vervingen een lijst met acht USP’s door één compacte trust-sectie. De test liep 28 dagen met 2.617 en 2.673 bezoekers. De add-to-cart rate daalde met 0,6% en de conversie met 3,3% (28% kans op winst). Bezoekers deden wel meer op de pagina (+2,75%), maar bestelden niet vaker.</li></ul>",
+            "## Wat we hieruit niet kunnen concluderen",
+            "Beide tests waren inconclusief. Twee tests bij twee shops is een patroon om op te letten, geen wet. Bovendien telde het testtool in beide tests de omzet verkeerd: bij Schuurman dubbel, bij Ecodor een order in een andere valuta. De cijfers hierboven zijn gecorrigeerd op basis van conversie en orderwaarde. Daarom controleren we naast het dashboard altijd de bestelgegevens uit de webshop zelf.",
+            "## Wat we denken dat er speelt",
+            "Een hypothese, geen bewijs: bij een shop die al vertrouwen uitstraalt, bijvoorbeeld door een hoge beoordeling die al zichtbaar is, voegt extra bewijs niets toe en kan het afleiden. Bij Schuurman kennen veel bezoekers het voer al en willen ze vooral snel bestellen. Meer klikopties geven dan alleen meer redenen om niet te bestellen.",
+            "Er is ook een tegenvoorbeeld. Bij Ecodor wonnen micro-garanties direct onder de winkelwagenknop wel (+2,63% omzet per bezoeker, +7,39% orderwaarde). Onze lezing is dat een concrete geruststelling op het beslismoment iets anders is dan meer algemeen bewijs elders op de pagina. Ook dat is een lezing, geen bewezen verklaring.",
+            "## Wat we nu doen",
+            "<ul><li>Bij Schuurman staat een vereenvoudigde versie live: de reviewscore als gewone tekst en een opgeschoonde lijst van vijf punten, zonder de klikbare elementen. We volgen de add-to-cart rate vier weken voor en na de wijziging.</li><li>Bij Ecodor blijft de pagina zoals hij was.</li><li>‘Meer vertrouwen’ is voor ons niet langer een standaardtest. We kijken eerst of er in het onderzoek een concrete twijfel zit en of die al op de pagina is beantwoord.</li></ul>",
+            "## Heeft jouw shop extra vertrouwen nodig?",
+        ],
+        "steps": [],
+        "tool": "trustcheck",
+        "faq": [
+            ("Helpen klantreviews op een productpagina altijd?", "Nee. Bij Ecodor en Schuurman leverde extra social proof geen winst op. Het hangt ervan af of er al vertrouwen is en of twijfel aan de betrouwbaarheid echt je belangrijkste rem is."),
+            ("Waarom beïnvloeden trustsignalen de conversie soms niet?", "Als bezoekers de winkel of het product al kennen, of er al een sterk signaal zichtbaar is, voegt extra bewijs weinig toe en kan het afleiden van bestellen. Dat is een hypothese uit twee tests, geen vaste regel."),
+        ],
+    },
+    "prijsvoordeel-productkaart-orderwaarde": {
+        "title": "Prijsvoordeel zichtbaar maken verhoogde de orderwaarde, niet de klikken",
+        "date": "2027-01-14",
+        "publish": "2027-01-14",
+        "dek": "Onze primaire metric won niet, en toch zetten we de wijziging voor alle bezoekers aan. Zo hebben we dat afgewogen, en dit is wat een hogere orderwaarde je opbrengt.",
+        "body": [
+            "## Wat we zagen",
+            "In onze koopmotieven-survey bij Schuurman (140 bruikbare antwoorden) noemt 51% prijs als reden om te bestellen, en 64% als aanbiedingen en gratis verzending meetellen. Toch stond er op de categorie- en zoekpagina’s alleen een generiek label ‘Aanbieding’, zonder percentage of bespaard bedrag, en was gratis verzending nergens op de productkaart te zien. Drie kopers noemden de verzendkosten als barrière.",
+            "## Wat we testten",
+            "We lieten het prijsvoordeel al op de productkaart zien, met percentages, het bespaarde bedrag en een label ‘Gratis verzending’. De verwachting: meer doorkliks naar de productpagina en daardoor meer orders. De test liep 31 dagen met ongeveer 1.100 bezoekers per variant.",
+            "## Wat er gebeurde",
+            "De primaire metric, de doorklik naar de productpagina, won niet (-2,4%). Wel zagen we dit:",
+            "<ul><li>Gemiddelde orderwaarde +17,5% (significant), op mobiel +22,5% (99,6% kans).</li><li>Omzet per bezoeker +12,5%, een trend en niet significant.</li><li>Meer toevoegingen aan de winkelwagen (+4,7%) en meer orders (+4,6%, niet significant).</li></ul>",
+            "## Waarom we toch besloten door te voeren",
+            "Een testuitslag is één bewijsstuk, geen besluit. Onze hoofdmetric is omzet per bezoeker, niet het aantal doorkliks. Een primaire metric die niet wint terwijl de hoofdmetric de goede kant op beweegt, is een reden om beter te kijken, niet om automatisch te stoppen. Bezoekers klikten niet vaker door, maar kozen gerichter en vaker een duurder product.",
+            "## Wat we niet zeker weten",
+            "<ul><li>De test was een bundel, dus we weten niet welk onderdeel het effect geeft. Een vervolgtest zet alleen het label ‘Gratis verzending’ tegenover alleen de kortingspercentages.</li><li>Vooral duurdere producten waren afgeprijsd, en november had veel aanbiedingen. Buiten zo’n periode kan het effect kleiner zijn.</li><li>In de eerste weken is omzet dubbel geteld. Het relatieve verschil is bruikbaar, de bedragen uit het testtool niet.</li></ul>",
+            "## Wat is een hogere orderwaarde je waard?",
+        ],
+        "steps": [],
+        "tool": "aov",
+        "faq": [
+            ("Wat doe je als de primaire metric van een A/B-test niet wint?", "Kijk naar de hoofdmetric in je doelboom en naar de rest van de funnel. Beweegt die de goede kant op, dan is de test een reden om beter te kijken en niet om te stoppen. Leg vast waarom je besluit, en controleer of het resultaat niet door toeval of de periode komt."),
+            ("Zorgt prijsvoordeel op de productkaart voor meer bestellingen?", "Bij Schuurman steeg vooral de gemiddelde orderwaarde (+17,5%), terwijl het aantal doorkliks daalde (-2,4%). Het aantal orders nam met 4,6% toe, maar dat was niet significant."),
+        ],
+    },
     "hoeveel-verkeer-om-te-testen": {
         "title": "Hoeveel verkeer heb je nodig om te testen?",
         "date": "2026-10-05",
@@ -1111,7 +1192,35 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["segmenten-ab-test-te-weinig-data", "meer-vertrouwen-is-niet-meer-verkopen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+
+# Geplande publicatie: een insight met "publish": "JJJJ-MM-DD" verschijnt pas vanaf die dag (Nederlandse tijd).
+# Tot die dag staat hij alleen als noindex-voorbeeld op /voorbeeld/<slug>/ (en /en/preview/...).
+# Een dagelijkse GitHub Action (.github/workflows/publiceer.yml) bouwt de site opnieuw en pusht de wijziging.
+from datetime import date, datetime
+try:
+    from zoneinfo import ZoneInfo
+    TODAY = datetime.now(ZoneInfo("Europe/Amsterdam")).date()
+except Exception:
+    TODAY = date.today()
+if os.environ.get("BUILD_DATE"):
+    TODAY = date.fromisoformat(os.environ["BUILD_DATE"])
+
+
+def is_live(slug):
+    return date.fromisoformat(INSIGHTS[slug].get("publish", "1970-01-01")) <= TODAY
+
+
+LIVE_ORDER = [sl for sl in INSIGHT_ORDER if is_live(sl)]
+SCHEDULED = [sl for sl in INSIGHT_ORDER if not is_live(sl)]
+
+TRUST_QUESTIONS = [
+    ("Geen beoordelingen", ["Is er op je productpagina nog geen beoordelingsscore of klantervaring te zien?"]),
+    ("Onbekende winkel", ["Komt het merendeel van je bezoekers voor het eerst op je site, en kennen ze je winkel niet?"]),
+    ("Twijfel genoemd", ["Noemen kopers in je survey of bij de klantenservice twijfel aan de betrouwbaarheid of de werking van het product?"]),
+    ("Duur of risicovol", ["Is je product duur, of moeilijk te beoordelen vóór aankoop?"]),
+    ("Gegevens ontbreken", ["Ontbreken zichtbare gegevens zoals retourbeleid, bedrijfsgegevens of een manier om contact op te nemen?"]),
+]
 
 DIENSTEN_STEPS = [
     ("Onderzoek", "search", "We brengen de customer journey van je webshop in kaart, sporen knelpunten op met heatmaps, sessieopnames en je eigen data, en leren je klanten kennen met reviews, klantvragen en interviews — geen aannames."),
@@ -1432,7 +1541,7 @@ def build_signup():
 <button type="submit" class="btn small">Schrijf me in</button></form><iframe name="su-frame" id="su-frame" title="Inschrijfbevestiging" hidden></iframe></div></section>'''
 
 
-def build_insight(slug, x):
+def build_insight(slug, x, preview=False):
     steps_html = ""
     if x["steps"]:
         steps_html = "<ol>" + "".join(f"<li>{s}</li>" for s in x["steps"]) + "</ol>"
@@ -1485,6 +1594,24 @@ def build_insight(slug, x):
 <label for="be-margin">Brutomarge (%)</label><input type="number" id="be-margin" min="1" max="100" value="35">
 <label for="be-cost">Kosten van het traject per maand (\u20ac)</label><input type="number" id="be-cost" min="0" value="1000">
 <div class="tool-out" id="be-out" aria-live="polite"></div></div>'''
+    elif tool == "trustcheck":
+        items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in TRUST_QUESTIONS)
+        tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat voor jouw webshop geldt." data-hi="Vertrouwen is bij jou waarschijnlijk echt een knelpunt. Test een concrete oplossing, het liefst op het beslismoment." data-mid="Twijfelgeval. Zoek eerst bevestiging in je onderzoek: noemen bezoekers die twijfel zelf, en staat het antwoord al op de pagina?" data-low="Vertrouwen is waarschijnlijk niet je eerste knelpunt. Begin met een wijziging waar meer bezoekers last van hebben."><h4>Check: heeft jouw shop extra vertrouwen nodig?</h4><p class="tdesc">Vink aan wat voor jouw webshop geldt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
+    elif tool == "segcheck":
+        tool_html = '''<div class="tool" id="seg-tool"><h4>Tool: is dit segment te geloven?</h4><p class="tdesc">Vul de cijfers van één segment in, bijvoorbeeld alleen desktop. De voorbeeldcijfers zijn afgerond en geen klantdata.</p>
+<label for="seg-va">Bezoekers in de controle</label><input type="number" id="seg-va" min="1" value="340">
+<label for="seg-ca">Conversies in de controle</label><input type="number" id="seg-ca" min="1" value="35">
+<label for="seg-vb">Bezoekers in de variant</label><input type="number" id="seg-vb" min="1" value="338">
+<label for="seg-cb">Conversies in de variant</label><input type="number" id="seg-cb" min="1" value="32">
+<label for="seg-k">Aantal segmenten dat je bekijkt</label><input type="number" id="seg-k" min="1" max="20" value="5">
+<div class="tool-out" id="seg-out" aria-live="polite"></div></div>'''
+    elif tool == "aov":
+        tool_html = '''<div class="tool" id="aov-tool"><h4>Tool: wat is een hogere orderwaarde waard?</h4><p class="tdesc">Indicatieve rekenhulp. Vul je eigen cijfers in.</p>
+<label for="aov-orders">Bestellingen per maand</label><input type="number" id="aov-orders" min="0" value="400">
+<label for="aov-aov">Gemiddelde orderwaarde (\u20ac)</label><input type="number" id="aov-aov" min="0" value="80">
+<label for="aov-gain">Stijging van de orderwaarde (%)</label><input type="number" id="aov-gain" min="0" max="500" value="10">
+<label for="aov-margin">Brutomarge na korting (%)</label><input type="number" id="aov-margin" min="1" max="100" value="35">
+<div class="tool-out" id="aov-out" aria-live="polite"></div></div>'''
     else:
         tool_html = ""
     faq_html = ""
@@ -1507,18 +1634,19 @@ def build_insight(slug, x):
     if x.get("faq"):
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in x["faq"]]})
     schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n"
+    banner = f'<p style="background:var(--blue);color:var(--onblue);padding:12px 16px;border-radius:8px">Voorbeeld: deze insight verschijnt op {fmt_date(x["publish"])}. Deze pagina is niet vindbaar via zoekmachines of het overzicht.</p>' if preview else ""
     body = f'''<a class="back" href="/insights/">← Alle insights</a>
 <header class="hero" style="padding-top:32px;padding-bottom:24px">{HERO_BG}<span class="meta">{fmt_date(x['date'])} · Door Roy van Hees</span><h1 class="case">{x['title']}</h1><p>{x['dek']}</p></header>
-<section class="art">{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith(("<ul", "<figure")) else f"<p>{p}</p>")) for p in x['body'])}{steps_html}{tool_html}</section>
+<section class="art">{banner}{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith(("<ul", "<figure")) else f"<p>{p}</p>")) for p in x['body'])}{steps_html}{tool_html}</section>
 {faq_html}<section class="art"><div class="byline"><img src="/assets/img/roy.jpg" alt="Roy van Hees" width="72" height="72" loading="lazy"><p><strong>Geschreven door <a href="/over-ons/">Roy van Hees</a></strong>, oprichter van Boldframe. Hij werkt al elf jaar in de e-commerce en doet tegenwoordig vooral onderzoek en A/B-tests voor webshops.</p></div></section>{build_signup()}'''
     desc = x["dek"] if len(x["dek"]) <= 160 else x["dek"][:157].rsplit(" ", 1)[0] + "…"
-    return page(x["title"], desc, f"/insights/{slug}/", body, schema)
+    return page(x["title"], desc, f"/voorbeeld/{slug}/" if preview else f"/insights/{slug}/", body, schema, noindex=preview)
 
 
 def build_insights_index():
     rows = "".join(
         f'<li data-reveal style="--d:{i}"><a class="row" href="/insights/{slug}/"><h3>{INSIGHTS[slug]["title"]}</h3><span>{fmt_date(INSIGHTS[slug]["date"])}</span></a></li>'
-        for i, slug in enumerate(INSIGHT_ORDER)
+        for i, slug in enumerate(LIVE_ORDER)
     )
     body = f'''<header class="hero">{HERO_BG}<h1 style="font-size:clamp(36px,7vw,64px)">Insights.</h1><p>Wat we zien gebeuren in de markt, met steeds een tool erbij die je direct kunt gebruiken.</p></header>
 <section class="art"><ul class="insight-list">{rows}</ul></section>{build_signup()}'''
@@ -1535,7 +1663,7 @@ def build_home():
     )
     insight_rows = "".join(
         f'<li data-reveal style="--d:{i}"><a class="row" href="/insights/{slug}/"><h3>{INSIGHTS[slug]["title"]}</h3><span>{fmt_date(INSIGHTS[slug]["date"])}</span></a></li>'
-        for i, slug in enumerate(INSIGHT_ORDER)
+        for i, slug in enumerate(LIVE_ORDER)
     )
     body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Data-gedreven conversie-optimalisatie met A/B-tests voor webshops die meer omzet willen halen uit bezoekers die ze al hebben.</p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></header>
 {build_logo_wall()}
@@ -1567,7 +1695,7 @@ def build_llms():
              f"- [Onderzoek]({base}/onderzoek/): de onderzoeksmethoden van Boldframe",
              f"- [7E-scan]({base}/onderzoek/7e-scan/): heuristische analyse met concurrentievergelijking, met gratis sjabloon",
              f"- [Over ons]({base}/over-ons/)", "", "## Insights"]
-    for slug in INSIGHT_ORDER:
+    for slug in LIVE_ORDER:
         lines.append(f"- [{INSIGHTS[slug]['title']}]({base}/insights/{slug}/): {re.sub(r'<[^>]+>', '', INSIGHTS[slug]['dek'])}")
     lines += ["", "## Contact", "- E-mail: roy@boldframe.nl", "- Telefoon: +31 6 37617728"]
     # Engelse versie van de site (onder /en/): zelfde inhoud, vertaald via i18n/en.json
@@ -1580,7 +1708,7 @@ def build_llms():
               f"- [Research]({en('/onderzoek/')}): Boldframe’s research methods",
               f"- [7E scan]({en('/onderzoek/7e-scan/')}): heuristic analysis with competitor comparison, with a free template",
               f"- [About us]({en('/over-ons/')})", "", "## Insights"]
-    for slug in INSIGHT_ORDER:
+    for slug in LIVE_ORDER:
         lines.append(f"- [{T(INSIGHTS[slug]['title'])}]({en('/insights/' + slug + '/')}): {T(re.sub(r'<[^>]+>', '', INSIGHTS[slug]['dek']))}")
     lines += ["", "## Contact", "- Email: roy@boldframe.nl", "- Phone: +31 6 37617728"]
     return "\n".join(lines) + "\n"
@@ -1707,7 +1835,7 @@ def build_sitemap():
     base = SITE_URL.rstrip("/")
     paths = ["/", "/cases/", "/diensten/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/"]
     paths += [f"/cases/{slug}/" for slug in CASES]
-    paths += [f"/insights/{slug}/" for slug in INSIGHT_ORDER]
+    paths += [f"/insights/{slug}/" for slug in LIVE_ORDER]
     urls = []
     for pth in paths:
         en = i18n.en_path(pth)
@@ -2063,8 +2191,16 @@ def main():
     for slug, c in CASES.items():
         write(f"/cases/{slug}/", build_case(slug, c))
     write("/insights/", build_insights_index())
-    for slug in INSIGHT_ORDER:
+    for slug in LIVE_ORDER:
         write(f"/insights/{slug}/", build_insight(slug, INSIGHTS[slug]))
+    # voorbeeldpagina's van geplande insights (noindex), zodat je ze kunt nalezen vóór de publicatiedatum
+    for d in ("voorbeeld", os.path.join("en", "preview")):
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+    for slug in SCHEDULED:
+        en_nl = i18n.SLUGS.get(f"/insights/{slug}/")
+        if en_nl:
+            i18n.SLUGS[f"/voorbeeld/{slug}/"] = "/en/preview/" + en_nl.rstrip("/").rsplit("/", 1)[1] + "/"
+        write(f"/voorbeeld/{slug}/", build_insight(slug, INSIGHTS[slug], preview=True))
     write("/diensten/", build_diensten())
     write("/werkwijze/", build_werkwijze())
     write("/onderzoek/", build_onderzoek())
