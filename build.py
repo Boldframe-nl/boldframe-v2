@@ -687,8 +687,8 @@ HEAT_QUESTIONS = [
 INSIGHTS = {
     "koopmotieven-survey-webshop": {
         "title": "Waarom kocht je hier, en waar twijfelde je over?",
-        "date": "2026-12-03",
-        "publish": "2026-12-03",
+        "date": "2026-11-30",
+        "publish": "2026-11-30",
         "dek": "Twee vragen aan kopers leveren ons meer op dan de meeste dashboards: waarom ze hier kochten en waar ze bijna over twijfelden. Zo zetten we de survey op, en zo gebruiken we de antwoorden.",
         "body": [
             "<figure class=\"fig\"><img src=\"/assets/img/insights/koopmotieven-survey.jpg\" alt=\"De vraag ‘Waarom kocht je hier?’ op een blauwe achtergrond met bergen\" width=\"1200\" height=\"630\" loading=\"lazy\"></figure>",
