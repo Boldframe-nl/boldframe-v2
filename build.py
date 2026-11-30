@@ -1842,17 +1842,18 @@ E7_BENCH = [  # afgeronde scores per laag: jouw shop, concurrent A, B, C
 E7_PYR_FILL = ["#d9d5f7", "#b9b1ee", "#968bdf", "#7060cf", "#4a37bf", "#2f1cb5", "#1800ad"]
 
 def e7_pyramid_svg():
-    h, gap, n = 44, 3, 7
-    total = n * h + (n - 1) * gap
-    def half(y): return 12 + (170 - 12) * y / total
-    out = []
+    heights, gap = [100, 44, 44, 44, 44, 44, 44], 3
+    total = sum(heights) + gap * 6
+    def half(y): return 300 * y / total
+    out, y0 = [], 0
     for i, (name, q, em) in enumerate(E7_LAYERS):
-        y0 = i * (h + gap); y1 = y0 + h
-        cx = 180
+        h = heights[i]; y1 = y0 + h; cx = 300
         pts = f"{cx-half(y0):.1f},{y0} {cx+half(y0):.1f},{y0} {cx+half(y1):.1f},{y1} {cx-half(y1):.1f},{y1}"
         col = "#14006e" if i < 3 else "#ffffff"
-        out.append(f'<polygon points="{pts}" fill="{E7_PYR_FILL[i]}"/><text x="{cx}" y="{y0+h/2+5}" text-anchor="middle" font-size="15" font-weight="800" fill="{col}">{i+1}. {name}</text>')
-    return f'<svg viewBox="0 0 360 {total}" role="img" aria-label="De zeven conversielagen als piramide, van relevantie bovenaan tot bevestiging onderaan" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto">{"".join(out)}</svg>'
+        ty = y1 - 14 if i == 0 else y0 + h / 2 + 7
+        out.append(f'<polygon points="{pts}" fill="{E7_PYR_FILL[i]}"/><text x="{cx}" y="{ty:.1f}" text-anchor="middle" font-size="19" font-weight="800" fill="{col}">{i+1}. {name}</text>')
+        y0 = y1 + gap
+    return f'<svg viewBox="0 0 600 {total}" role="img" aria-label="De zeven conversielagen als piramide, van relevantie bovenaan tot bevestiging onderaan" style="max-width:600px;width:100%;height:auto;display:block;margin:0 auto">{"".join(out)}</svg>'
 
 def e7_journey_html():
     cards = "".join(f'<li><span class="j-n">{i+1}</span><strong>{n}</strong><em>{q}</em><span class="j-em">{em}</span></li>' for i, (n, q, em) in enumerate(E7_LAYERS))
@@ -1903,7 +1904,7 @@ def build_7e():
     ]
     schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n"
     body = f'''<a class="back" href="/onderzoek/">← Hoe wij onderzoek doen</a>
-<header class="hero" style="padding-top:32px;padding-bottom:24px">{HERO_BG}<span class="meta">Onderzoeksmethode · Door Roy van Hees</span><h1 class="case">{title}</h1><p>{dek}</p></header>
+<header class="hero" style="padding-top:32px;padding-bottom:24px">{HERO_BG}<span class="meta">Onderzoeksmethode · Door Roy van Hees</span><h1 class="case">{title.replace("concurrentievergelijking", "concurrentie&shy;vergelijking")}</h1><p>{dek}</p></header>
 <section class="art">
 <p><strong>De 7E-scan is onze heuristische analyse met concurrentievergelijking.</strong> Je beantwoordt ruim 40 ja/nee-vragen over je eigen webshop en die van je concurrenten, en ziet per conversielaag waar je achterloopt en waar een eerste hypothese ligt.</p>
 <h2>Waarvoor gebruiken we hem?</h2>
@@ -1921,7 +1922,9 @@ def build_7e():
 <h2>Zo scoor je</h2>
 <p>Je klikt door je eigen webshop en door die van je concurrenten. Bij elke vraag vul je een <strong>1</strong> in als het aanwezig is en goed is uitgevoerd, en een <strong>0</strong> als het ontbreekt, gebrekkig is of frictie geeft. Twijfel je, vul dan een 0 in. De score per laag is het aantal punten gedeeld door het aantal vragen, maal 100%.</p>
 <p>Dit maakt de beoordeling objectiever, maar niet volledig objectief: een vraag als \u2018is de zoekbalk prominent?\u2019 blijft een oordeel. Laat daarom liefst twee mensen onafhankelijk van elkaar scoren en bespreek de verschillen. Let ook op een laag met weinig vragen: bij bevestiging telt één antwoord voor ruim 30 procentpunt.</p>
+<div class="tool"><h4>Scoor direct zelf: download het sjabloon</h4><p class="tdesc">Je hoeft de vragen hieronder niet over te typen. Het Excel-bestand bevat alle vragen, een kolom voor jouw webshop en drie concurrenten, en rekent per laag je score uit. Werk je liever in Google Sheets? Upload het bestand daar, het werkt in beide.</p><p><a class="btn" href="/assets/downloads/boldframe-7e-scan-sjabloon.xlsx" download>Download het sjabloon (Excel of Google Sheets)</a></p></div>
 <p>De vragen zijn niet in steen gebeiteld. Iedereen kan eigen vragen toevoegen of vragen weglaten. Wij werken de lijst zelf ook regelmatig bij en kunnen tot ongeveer 50 vragen groeien, zeker bij bevestiging. Toch houden we hem bewust kort: met ruim 40 vragen krijg je al een goed gevoel bij waar je staat, en een langere lijst kost onnodig veel tijd om in te vullen.</p>
+<p>Dit zijn de vragen uit het sjabloon, zodat je kunt zien wat er gescoord wordt. Je scoort ze in het bestand, niet hier.</p>
 {e7_questions_html()}
 <h2>Welke concurrenten vergelijk je?</h2>
 <p>Webshops die hetzelfde hoofdproduct en dezelfde diensten aanbieden als de webshop die je beoordeelt. Het kan ook slim zijn om aan de klant te vragen welke concurrenten hij het meest relevant vindt en met wie hij zichzelf vergelijkt. Dan sluit de analyse beter aan dan wanneer jij zelf concurrenten uitzoekt.</p>
