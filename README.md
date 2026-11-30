@@ -53,7 +53,7 @@ robots.txt               Blokkeert indexering — dit is de stage-omgeving
    ```
 3. Log in op [Netlify](https://app.netlify.com) → **Add new site → Import an
    existing project** → kies GitHub → selecteer de repository.
-4. Build command: `python3 build.py` (staat al in `netlify.toml`, hoeft niet
+4. Build command: `pip install -r requirements.txt && python3 build.py` (staat al in `netlify.toml`, hoeft niet
    opnieuw ingevuld). Publish directory: `.` (ook al ingesteld).
 5. Onder **Domain settings** → voeg `stage.boldframe.nl` toe als custom
    domain, en maak bij je DNS-beheer de CNAME aan die Netlify aangeeft.
@@ -73,3 +73,28 @@ Elke push naar `main` bouwt en publiceert automatisch opnieuw.
 1. In `build.py`: `SITE_URL = "https://boldframe.nl"`, `LIVE = True` en `GA_ID = "G-..."` (Google Analytics 4).
 2. `python3 build.py` draaien en pushen. Dit verwijdert noindex, zet robots.txt open en genereert sitemap.xml.
 3. Sitemap indienen in Google Search Console.
+
+## Engelse versie (/en/) en vertaalgewoonte
+
+De hele site bestaat ook in het Engels, onder `boldframe.nl/en/`. De Engelse
+pagina's worden niet met de hand gemaakt: `build.py` genereert eerst de
+Nederlandse pagina en `i18n.py` maakt daar de Engelse versie van, door elk
+tekstsegment op te zoeken in `i18n/en.json` (sleutel = Nederlandse tekst, waarde =
+Engelse tekst, met dezelfde inline-HTML). Ook de hreflang-links, taalwisselaar
+(NL/EN rechtsboven), sitemap, JSON-LD, llms.txt en het Engelse Excel-sjabloon
+(`assets/downloads/boldframe-7e-scan-template.xlsx`) komen daaruit.
+
+**Nieuwe of aangepaste content? Vertaal die in dezelfde commit:**
+
+1. Schrijf/pas de Nederlandse tekst aan in `build.py` en draai `python3 build.py`.
+2. De build meldt `EN: N ontbrekende vertalingen` en schrijft ze naar `i18n/todo.json`.
+3. Bekijk ze met `python3 i18n_tool.py show 0`, vertaal ze en voeg ze toe aan
+   `i18n/en.json` (of via een batchbestand en `python3 i18n_tool.py merge batch.json`).
+   Tekst die ongewijzigd moet blijven (merknamen e.d.) krijgt waarde `null`.
+4. Draai `python3 build.py` opnieuw tot er `0 ontbrekende vertalingen` staat en commit alles.
+5. Een nieuwe pagina of insight heeft ook een Engelse URL nodig in `i18n/slugs.json`
+   (Nederlands pad -> Engels pad, bijv. `"/insights/mijn-slug/": "/en/insights/my-slug/"`).
+6. Tekst in `assets/js/site.js` (tools, cookiebanner) staat in beide talen via `T("nl", "en")`.
+
+Zonder vertaling valt een segment terug op het Nederlands, dus de site blijft
+werken, maar de Engelse pagina is dan niet af.

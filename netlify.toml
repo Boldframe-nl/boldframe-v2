@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "python3 build.py"
+  command = "(pip install -q -r requirements.txt || pip install -q --break-system-packages -r requirements.txt) && python3 build.py"
 
 # Netlify serves 404.html automatically for unmatched paths — no redirect rule needed.
 

@@ -28,3 +28,34 @@
 ## Contact
 - E-mail: roy@boldframe.nl
 - Telefoon: +31 6 37617728
+
+# Boldframe (English)
+
+> Boldframe does data-driven conversion optimisation (CRO) with A/B tests for online stores, based in Maassluis, the Netherlands. Founder: Roy van Hees. The English version of this site lives under /en/.
+
+## Pages
+- [Services](https://boldframe.nl/en/services/): the Online Store Growth Programme and frequently asked questions
+- [Process](https://boldframe.nl/en/process/): research, hypothesis, A/B test and implementation
+- [Cases](https://boldframe.nl/en/cases/): results for Ecodor, Bidet.nl, Petite Zara and Schuurman, expressed as multipliers
+- [Research](https://boldframe.nl/en/research/): Boldframe’s research methods
+- [7E scan](https://boldframe.nl/en/research/7e-scan/): heuristic analysis with competitor comparison, with a free template
+- [About us](https://boldframe.nl/en/about/)
+
+## Insights
+- [Heatmaps for online stores: how to use them in a funnel breakdown](https://boldframe.nl/en/insights/heatmaps-ecommerce-funnel-breakdown/): Heatmaps show what visitors do, not why. This is how we use them for online stores: side by side as a customer journey, with themes and as support for hypotheses.
+- [CRO is more than conversion rate: what conversion optimisation is really about](https://boldframe.nl/en/insights/cro-is-more-than-conversion-rate/): The abbreviation CRO sells the profession short. We never focus only on conversion rate, but on revenue, the message to customers and a roadmap with goals and metrics.
+- [Confirmation bias in A/B testing: try to disprove your own idea](https://boldframe.nl/en/insights/confirmation-bias-ab-testing/): We want our ideas to work, and prefer to read data in a way that confirms it. An honest story about the Ecodor test, and how to protect yourself against your own bias.
+- [There is no such thing as best practice: why ticking off a checklist won’t improve your store](https://boldframe.nl/en/insights/no-such-thing-as-best-practice-ecommerce/): Ticking off a list of best practices feels like progress. But what works at one store can cost revenue at another. Why you are better off speaking of good practice, and what you do instead.
+- [Sticky add-to-cart: the same test, two online stores, opposite outcomes](https://boldframe.nl/en/insights/sticky-add-to-cart-test/): A sticky add-to-cart bar looks like a sure winner. At Schuurman revenue per visitor rose by over 10%, at Ecodor it fell by almost 11%. What we saw, what we do not know, and a check for your store.
+- [Black Friday: 8 things to check on your online store now](https://boldframe.nl/en/insights/black-friday-checklist-ecommerce/): This is not about ads or email campaigns, but about your store itself: can visitors find the deals, do they believe the discount and can your shop handle the traffic? Eight checks, with a scoring tool.
+- [What is included in a conversion optimisation audit?](https://boldframe.nl/en/insights/conversion-optimization-audit/): A good audit starts with a baseline measurement and ends with a prioritised list, not with a report full of loose tips. This is what that looks like, and with the checklist you can already score your store’s seven layers yourself.
+- [What is a good conversion rate for an online store?](https://boldframe.nl/en/insights/good-ecommerce-conversion-rate/): As a rule of thumb the conversion rate of an online store is around 2%. The better question is what an extra percentage point is worth for your store. Calculate it below.
+- [Is conversion optimisation worth it? Calculate your break-even](https://boldframe.nl/en/insights/is-conversion-optimization-worth-it/): Conversion optimisation costs money every month and pays for itself when the extra revenue after your margin is higher than the costs. Calculate how much of an increase you need for that.
+- [How much traffic do you need to run tests?](https://boldframe.nl/en/insights/traffic-needed-for-ab-testing/): As a rule of thumb you need at least around 500 measurable conversions per month to be able to test quickly. If you have fewer, there are smart alternatives. Calculate it below for your store.
+- [Measuring AI traffic in GA4](https://boldframe.nl/en/insights/measure-ai-traffic-in-ga4/): AI traffic to websites rose by 527% in 2025, and according to research converts up to 3x faster than other channels. For most sites it is still only 1–2% of the total, but you can already prepare.
+- [Beware: an AI scan of your landing page is not enough](https://boldframe.nl/en/insights/ai-landing-page-scan-not-enough/): An AI scan of your page delivers new insights within two minutes, but the Baymard Institute measures 50–75% accuracy for AI UX evaluations. Without a human eye on it, rolling it out blindly can be harmful.
+- [Multilingual e-commerce: opportunities for Dutch online stores](https://boldframe.nl/en/insights/multilingual-ecommerce-dutch-webshops/): 75% of consumers prefer to buy in their own language, and 96% of companies with automated translation technology see a positive ROI. For online stores international growth is more cost-effective than ever.
+
+## Contact
+- Email: roy@boldframe.nl
+- Phone: +31 6 37617728

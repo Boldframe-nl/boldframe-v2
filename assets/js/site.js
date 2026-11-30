@@ -1,4 +1,8 @@
 // Boldframe site — kleine interactieve onderdelen, geen framework nodig.
+// Taal: de EN-pagina's hebben <html lang="en">. T(nl, en) kiest de juiste tekst; LOC bepaalt getalnotatie.
+const EN = document.documentElement.lang === "en";
+const LOC = EN ? "en-GB" : "nl-NL";
+const T = (nl, en) => (EN ? en : nl);
 
 // 0a) Scroll-reveal: alles met [data-reveal] faded/schuift in zodra het in beeld komt.
 // Dit is de standaard voor nieuwe pagina's/onderdelen — voeg data-reveal toe
@@ -38,7 +42,7 @@ function animateCount(container) {
   const suffix = el.getAttribute("data-suffix") || "";
   const prefix = el.getAttribute("data-prefix") || "";
   if (!isFinite(target)) return;
-  const fmt = (n) => prefix + Math.round(n).toLocaleString("nl-NL") + suffix;
+  const fmt = (n) => prefix + Math.round(n).toLocaleString(LOC) + suffix;
   if (reduceMotion) {
     el.textContent = fmt(target);
     return;
@@ -97,7 +101,7 @@ document.addEventListener("click", (e) => {
   const text = el ? ("value" in el ? el.value : el.textContent) : "";
   const orig = cp.textContent;
   const done = () => {
-    cp.textContent = "Gekopieerd ✓";
+    cp.textContent = T("Gekopieerd ✓", "Copied ✓");
     setTimeout(() => (cp.textContent = orig), 1500);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -129,7 +133,18 @@ if (ga4Extra) {
 
 // 4) Tool: Gouden Prompt generator (insights/ai-scan-landingspagina)
 function goldenPrompt(url) {
-  const u = url && url.trim() ? url.trim() : "{jouw pagina}";
+  const u = url && url.trim() ? url.trim() : T("{jouw pagina}", "{your page}");
+  if (EN) return `Act now as a Senior Conversion Optimisation (CRO) and SEO Expert. Analyse the following page: ${u}.
+
+Give a critical assessment on the following 5 points:
+
+1. The 3-second test: Is it immediately clear what they do, for whom, and what the next step is?
+2. Conversion killers: Do you see distractions, unclear buttons or missing 'social proof' (reviews/logos)?
+3. SEO & Content: Is the H1 logical? Does the page miss important topics a visitor would expect?
+4. User Experience (UX): How do you rate readability and mobile usability based on the text structure?
+5. The 'Golden Advice': What is the #1 change that would directly bring more enquiries/sales?
+
+Present this in a short overview that I can send straight to my client as advice.`;
   return `Handel nu als een Senior Conversie Optimalisatie (CRO) en SEO Expert. Analyseer de volgende pagina: ${u}.
 
 Geef een kritische beoordeling op de volgende 5 punten:
@@ -152,10 +167,11 @@ if (promptUrl) {
 // 5) Tool: indicatieve schatting meertalig omzetpotentieel (insights/meertalige-ecommerce)
 function reachEstimate(rev) {
   const r = parseFloat(rev);
-  if (!r || r <= 0) return "Vul je huidige omzet per maand in voor een indicatie.";
+  if (!r || r <= 0) return T("Vul je huidige omzet per maand in voor een indicatie.", "Enter your current monthly revenue for an indication.");
   const lo = Math.round((r * 0.15) / 50) * 50;
   const hi = Math.round((r * 0.3) / 50) * 50;
-  return `Indicatief extra omzetpotentieel bij succesvolle internationale uitbreiding: €${lo.toLocaleString("nl-NL")} – €${hi.toLocaleString("nl-NL")} per maand. Gebaseerd op sectorgemiddelden (75% koopt liever in eigen taal), geen garantie.`;
+  if (EN) return `Indicative extra revenue potential with successful international expansion: €${lo.toLocaleString(LOC)} – €${hi.toLocaleString(LOC)} per month. Based on industry averages (75% prefer to buy in their own language), not a guarantee.`;
+  return `Indicatief extra omzetpotentieel bij succesvolle internationale uitbreiding: €${lo.toLocaleString(LOC)} – €${hi.toLocaleString(LOC)} per maand. Gebaseerd op sectorgemiddelden (75% koopt liever in eigen taal), geen garantie.`;
 }
 const revInput = document.getElementById("rev-input");
 if (revInput) {
@@ -189,7 +205,8 @@ if (revInput) {
     b.className = "cookie";
     b.setAttribute("role", "dialog");
     b.setAttribute("aria-label", "Cookies");
-    b.innerHTML = '<p>We gebruiken analytische cookies om de site te verbeteren, alleen met jouw toestemming. <a href="/privacy/">Privacyverklaring</a></p><div class="cookie-btns"><button type="button" class="no">Weigeren</button><button type="button" class="yes">Accepteren</button></div>';
+    const ck = EN ? ['We use analytics cookies to improve the site, only with your consent.', "Privacy statement", "Decline", "Accept"] : ["We gebruiken analytische cookies om de site te verbeteren, alleen met jouw toestemming.", "Privacyverklaring", "Weigeren", "Accepteren"];
+    b.innerHTML = "<p>" + ck[0] + ' <a href="' + (EN ? "/en/privacy/" : "/privacy/") + '">' + ck[1] + '</a></p><div class="cookie-btns"><button type="button" class="no">' + ck[2] + '</button><button type="button" class="yes">' + ck[3] + "</button></div>";
     b.querySelector(".yes").addEventListener("click", () => { write("yes"); loadGA(); b.remove(); });
     b.querySelector(".no").addEventListener("click", () => { write("no"); b.remove(); });
     document.body.appendChild(b);
@@ -210,7 +227,7 @@ if (revInput) {
   const set = (open) => {
     menu.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
+    btn.setAttribute("aria-label", open ? T("Menu sluiten", "Close menu") : T("Menu openen", "Open menu"));
   };
   btn.addEventListener("click", () => set(!menu.classList.contains("open")));
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
@@ -234,19 +251,19 @@ function testDuration(visitors, ratePct, mdePct, z, variants) {
   if (!out) return;
   const ids = ["dur-visitors", "dur-rate", "dur-mde", "dur-sig", "dur-var"];
   const el = (i) => document.getElementById(i);
-  const fmt = (n) => n.toLocaleString("nl-NL");
+  const fmt = (n) => n.toLocaleString(LOC);
   function update() {
     const sigPct = { "1.645": 90, "1.96": 95, "2.576": 99 }[el("dur-sig").value];
     const r = testDuration(parseFloat(el("dur-visitors").value), parseFloat(el("dur-rate").value), parseFloat(el("dur-mde").value), parseFloat(el("dur-sig").value), parseInt(el("dur-var").value, 10));
-    if (!r) { out.textContent = "Vul alle velden in voor een indicatie."; return; }
-    const weeks = (r.days / 7).toFixed(1).replace(".", ",");
+    if (!r) { out.textContent = T("Vul alle velden in voor een indicatie.", "Fill in all fields for an indication."); return; }
+    const weeks = (r.days / 7).toFixed(1).replace(".", EN ? "." : ",");
     let verdict;
-    if (r.days <= 21) verdict = "Past in een test van twee tot drie weken.";
-    else if (r.days <= 42) verdict = "Haalbaar, maar langzaam. Een breder effect of een meetwaarde die vaker voorkomt (zoals add-to-carts) maakt de test sneller.";
-    else verdict = "Te lang voor een gewone test. Kies een bredere test, een groter minimaal effect of een meetwaarde die vaker voorkomt, zoals add-to-carts.";
-    const low = r.conv < 500 ? " Je meetwaarde komt per maand minder dan 500 keer voor: weinig voor een snel testprogramma." : "";
+    if (r.days <= 21) verdict = T("Past in een test van twee tot drie weken.", "Fits a test of two to three weeks.");
+    else if (r.days <= 42) verdict = T("Haalbaar, maar langzaam. Een breder effect of een meetwaarde die vaker voorkomt (zoals add-to-carts) maakt de test sneller.", "Feasible, but slow. A broader effect or a metric that occurs more often (such as add-to-carts) makes the test faster.");
+    else verdict = T("Te lang voor een gewone test. Kies een bredere test, een groter minimaal effect of een meetwaarde die vaker voorkomt, zoals add-to-carts.", "Too long for a regular test. Choose a broader test, a larger minimum effect or a metric that occurs more often, such as add-to-carts.");
+    const low = r.conv < 500 ? T(" Je meetwaarde komt per maand minder dan 500 keer voor: weinig voor een snel testprogramma.", " Your metric occurs fewer than 500 times per month: little for a fast testing programme.") : "";
     const risk = 1 / (1 - sigPct / 100);
-    out.innerHTML = "Je meet ongeveer " + fmt(r.conv) + " keer per maand. Je hebt " + fmt(r.nPer) + " bezoekers per versie nodig (" + fmt(r.total) + " in totaal): ongeveer <strong>" + fmt(r.days) + " dagen (" + weeks + " weken)</strong>. " + verdict + low + "<br><small>Bij " + sigPct + "% zekerheid voer je gemiddeld eens in de " + fmt(Math.round(risk)) + " keer een wijziging door zonder wezenlijk effect.</small>";
+    out.innerHTML = EN ? "You measure about " + fmt(r.conv) + " times per month. You need " + fmt(r.nPer) + " visitors per version (" + fmt(r.total) + " in total): about <strong>" + fmt(r.days) + " days (" + weeks + " weeks)</strong>. " + verdict + low + "<br><small>At " + sigPct + "% certainty you roll out a change without a real effect about once in every " + fmt(Math.round(risk)) + " times.</small>" : "Je meet ongeveer " + fmt(r.conv) + " keer per maand. Je hebt " + fmt(r.nPer) + " bezoekers per versie nodig (" + fmt(r.total) + " in totaal): ongeveer <strong>" + fmt(r.days) + " dagen (" + weeks + " weken)</strong>. " + verdict + low + "<br><small>Bij " + sigPct + "% zekerheid voer je gemiddeld eens in de " + fmt(Math.round(risk)) + " keer een wijziging door zonder wezenlijk effect.</small>";
   }
   ids.forEach((i) => el(i).addEventListener("input", update));
   update();
@@ -272,7 +289,7 @@ document.addEventListener("pointermove", (e) => {
 
 // 11) Tools: audit-checklist, conversiewaarde en break-even (insights).
 (function () {
-  const nl = (n, d) => n.toLocaleString("nl-NL", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const nl = (n, d) => n.toLocaleString(LOC, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
   const eur = (n) => "€" + nl(Math.round(n));
   const val = (id) => parseFloat(document.getElementById(id).value);
 
@@ -285,20 +302,20 @@ document.addEventListener("pointermove", (e) => {
       boxes.forEach((b) => { const k = b.dataset.lvl; lv[k] = lv[k] || [0, 0]; lv[k][1]++; if (b.checked) lv[k][0]++; });
       const total = boxes.filter((b) => b.checked).length;
       const weak = Object.keys(lv).filter((k) => lv[k][0] < lv[k][1]).sort((a, b) => lv[a][0] - lv[b][0]);
-      let msg = "Score: <strong>" + total + " van " + boxes.length + "</strong>. ";
+      let msg = T("Score: ", "Score: ") + "<strong>" + total + T(" van ", " of ") + boxes.length + "</strong>. ";
       if (audit.dataset.mode === "fit") {
-        let t = "Score: <strong>" + total + " van " + boxes.length + "</strong>. ";
+        let t = "Score: <strong>" + total + T(" van ", " of ") + boxes.length + "</strong>. ";
         const d = audit.dataset;
-        if (total === 0) t += d.zero || "Vink aan wat voor jouw webshop geldt.";
-        else if (total >= 4) t += d.hi || "Dit past waarschijnlijk goed bij een sticky add-to-cart. Test hem op een deel van je verkeer in plaats van overal tegelijk.";
-        else if (total >= 2) t += d.mid || "Twijfelgeval. Test eerst, en let vooral op wat bezoekers al weten van je product.";
-        else t += d.low || "Waarschijnlijk niet de eerste test die je moet doen. Begin met een wijziging waar meer bezoekers last van hebben.";
+        if (total === 0) t += d.zero || T("Vink aan wat voor jouw webshop geldt.", "Tick what applies to your store.");
+        else if (total >= 4) t += d.hi || T("Dit past waarschijnlijk goed bij een sticky add-to-cart. Test hem op een deel van je verkeer in plaats van overal tegelijk.", "This probably suits a sticky add-to-cart well. Test it on part of your traffic instead of everywhere at once.");
+        else if (total >= 2) t += d.mid || T("Twijfelgeval. Test eerst, en let vooral op wat bezoekers al weten van je product.", "Borderline. Test first, and pay particular attention to what visitors already know about your product.");
+        else t += d.low || T("Waarschijnlijk niet de eerste test die je moet doen. Begin met een wijziging waar meer bezoekers last van hebben.", "Probably not the first test you should run. Start with a change that affects more visitors.");
         out.innerHTML = t;
         return;
       }
-      if (total === 0) msg += "Vink aan waar je webshop aan voldoet.";
-      else if (!weak.length) msg += audit.dataset.done || "Alles aangevinkt. Controleer het bij je bezoekers met heatmaps en sessieopnames, want eigen blindheid is groot.";
-      else msg += "Hier is de meeste winst te halen: <strong>" + weak.slice(0, 3).join(", ") + "</strong>. " + (audit.dataset.hint || "Begin bij het eerste niveau.");
+      if (total === 0) msg += T("Vink aan waar je webshop aan voldoet.", "Tick what your store meets.");
+      else if (!weak.length) msg += audit.dataset.done || T("Alles aangevinkt. Controleer het bij je bezoekers met heatmaps en sessieopnames, want eigen blindheid is groot.", "Everything ticked. Check it with your visitors using heatmaps and session recordings, because our own blind spots are big.");
+      else msg += T("Hier is de meeste winst te halen: ", "The most to gain is here: ") + "<strong>" + weak.slice(0, 3).join(", ") + "</strong>. " + (audit.dataset.hint || T("Begin bij het eerste niveau.", "Start with the first layer."));
       out.innerHTML = msg;
     };
     boxes.forEach((b) => b.addEventListener("change", update));
@@ -310,9 +327,9 @@ document.addEventListener("pointermove", (e) => {
     const out = document.getElementById("up-out");
     const update = () => {
       const v = val("up-visitors"), r = val("up-rate") / 100, a = val("up-aov"), g = val("up-gain") / 100;
-      if (!(v > 0 && r > 0 && a > 0 && g >= 0)) { out.textContent = "Vul alle velden in voor een indicatie."; return; }
+      if (!(v > 0 && r > 0 && a > 0 && g >= 0)) { out.textContent = T("Vul alle velden in voor een indicatie.", "Fill in all fields for an indication."); return; }
       const now = v * r * a, after = now * (1 + g), rpvNow = r * a, rpvAfter = rpvNow * (1 + g);
-      out.innerHTML = "Je omzet is nu ongeveer <strong>" + eur(now) + "</strong> per maand, ofwel \u20ac" + nl(rpvNow, 2) + " per bezoeker. Met " + nl(g * 100) + "% meer conversie wordt dat <strong>" + eur(after) + "</strong> per maand: <strong>" + eur(after - now) + " extra per maand</strong>, " + eur((after - now) * 12) + " per jaar, bij dezelfde advertentiekosten.<br><small>Omzet per bezoeker: \u20ac" + nl(rpvNow, 2) + " \u2192 \u20ac" + nl(rpvAfter, 2) + ". Indicatief: gaat uit van een gelijkblijvende orderwaarde.</small>";
+      out.innerHTML = EN ? "Your revenue is now about <strong>" + eur(now) + "</strong> per month, or \u20ac" + nl(rpvNow, 2) + " per visitor. With " + nl(g * 100) + "% more conversion that becomes <strong>" + eur(after) + "</strong> per month: <strong>" + eur(after - now) + " extra per month</strong>, " + eur((after - now) * 12) + " per year, at the same advertising costs.<br><small>Revenue per visitor: \u20ac" + nl(rpvNow, 2) + " \u2192 \u20ac" + nl(rpvAfter, 2) + ". Indicative: assumes an unchanged order value.</small>" : "Je omzet is nu ongeveer <strong>" + eur(now) + "</strong> per maand, ofwel \u20ac" + nl(rpvNow, 2) + " per bezoeker. Met " + nl(g * 100) + "% meer conversie wordt dat <strong>" + eur(after) + "</strong> per maand: <strong>" + eur(after - now) + " extra per maand</strong>, " + eur((after - now) * 12) + " per jaar, bij dezelfde advertentiekosten.<br><small>Omzet per bezoeker: \u20ac" + nl(rpvNow, 2) + " \u2192 \u20ac" + nl(rpvAfter, 2) + ". Indicatief: gaat uit van een gelijkblijvende orderwaarde.</small>";
     };
     ["up-visitors", "up-rate", "up-aov", "up-gain"].forEach((i) => document.getElementById(i).addEventListener("input", update));
     update();
@@ -323,13 +340,13 @@ document.addEventListener("pointermove", (e) => {
     const out = document.getElementById("be-out");
     const update = () => {
       const rev = val("be-rev"), m = val("be-margin") / 100, c = val("be-cost");
-      if (!(rev > 0 && m > 0 && c >= 0)) { out.textContent = "Vul alle velden in voor een indicatie."; return; }
+      if (!(rev > 0 && m > 0 && c >= 0)) { out.textContent = T("Vul alle velden in voor een indicatie.", "Fill in all fields for an indication."); return; }
       const need = c / m, pct = (need / rev) * 100;
       let verdict;
-      if (pct <= 10) verdict = "Een haalbare stijging: dit traject kan zich snel terugverdienen.";
-      else if (pct <= 20) verdict = "Haalbaar, maar je hebt wel merkbare winst nodig. Controleer eerst waar de grootste afhakers zitten.";
-      else verdict = "Een grote stijging ten opzichte van je omzet. Overweeg een lichter traject, met een nulmeting en gerichte verbeteringen in plaats van een volledig testprogramma.";
-      out.innerHTML = "Je hebt ongeveer <strong>" + eur(need) + " extra omzet per maand</strong> nodig om break-even te draaien, dat is <strong>" + nl(pct, 1) + "%</strong> van je huidige omzet. " + verdict + "<br><small>Gerekend als extra omzet maal brutomarge. Indicatief.</small>";
+      if (pct <= 10) verdict = T("Een haalbare stijging: dit traject kan zich snel terugverdienen.", "An achievable increase: this programme can pay for itself quickly.");
+      else if (pct <= 20) verdict = T("Haalbaar, maar je hebt wel merkbare winst nodig. Controleer eerst waar de grootste afhakers zitten.", "Achievable, but you do need noticeable gains. First check where the biggest drop-offs are.");
+      else verdict = T("Een grote stijging ten opzichte van je omzet. Overweeg een lichter traject, met een nulmeting en gerichte verbeteringen in plaats van een volledig testprogramma.", "A big increase relative to your revenue. Consider a lighter programme, with a baseline and targeted improvements instead of a full testing programme.");
+      out.innerHTML = EN ? "You need about <strong>" + eur(need) + " extra revenue per month</strong> to break even, which is <strong>" + nl(pct, 1) + "%</strong> of your current revenue. " + verdict + "<br><small>Calculated as extra revenue times gross margin. Indicative.</small>" : "Je hebt ongeveer <strong>" + eur(need) + " extra omzet per maand</strong> nodig om break-even te draaien, dat is <strong>" + nl(pct, 1) + "%</strong> van je huidige omzet. " + verdict + "<br><small>Gerekend als extra omzet maal brutomarge. Indicatief.</small>";
     };
     ["be-rev", "be-margin", "be-cost"].forEach((i) => document.getElementById(i).addEventListener("input", update));
     update();
@@ -347,14 +364,14 @@ document.addEventListener("pointermove", (e) => {
     su.addEventListener("submit", () => {
       sent = true;
       const btn = su.querySelector("button[type=submit]");
-      if (btn) { btn.disabled = true; btn.textContent = "Bezig\u2026"; }
+      if (btn) { btn.disabled = true; btn.textContent = T("Bezig\u2026", "Sending\u2026"); }
     });
     if (frame) frame.addEventListener("load", () => {
       if (!sent) return;
       ev("nieuwsbrief_inschrijving");
       const box = document.createElement("div");
       box.className = "tool-out"; box.setAttribute("aria-live", "polite");
-      box.innerHTML = "<strong>Bijna klaar.</strong> We hebben je een e-mail gestuurd. Klik op de bevestigingslink in die mail om je inschrijving af te ronden. Zie je niets, kijk dan in je spam.";
+      box.innerHTML = T("<strong>Bijna klaar.</strong> We hebben je een e-mail gestuurd. Klik op de bevestigingslink in die mail om je inschrijving af te ronden. Zie je niets, kijk dan in je spam.", "<strong>Almost done.</strong> We have sent you an email. Click the confirmation link in that email to complete your subscription. Can’t see it? Check your spam.");
       su.replaceWith(box);
     });
   }

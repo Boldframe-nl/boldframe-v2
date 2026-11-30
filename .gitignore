@@ -1,2 +1,4 @@
 .DS_Store
 node_modules/
+__pycache__/
+i18n/todo.json

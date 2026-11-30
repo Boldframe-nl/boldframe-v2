@@ -396,3 +396,9 @@ figure.bm figcaption{font-size:14px;opacity:.75;margin-top:8px}
 @media(min-width:900px){.j-flow{min-width:0;display:grid;grid-template-columns:repeat(7,1fr)}.j-flow li{width:auto}}
 
 .meth-list .row h3{white-space:normal}.meth-list .row span{white-space:normal;text-align:left;max-width:46ch}@media(min-width:760px){.meth-list .row{flex-wrap:wrap}}
+
+/* Taalwisselaar (NL/EN) */
+nav li.lang a{border:2px solid var(--blue);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:800;letter-spacing:.04em}
+nav li.lang a::after{display:none!important}
+nav li.lang a:hover{background:var(--blue);color:var(--bg)}
+@media (max-width:760px){nav ul li.lang a{border:0;border-radius:0;padding:20px 24px;font-size:26px;letter-spacing:0}nav ul li.lang a:hover{background:none;color:inherit}}

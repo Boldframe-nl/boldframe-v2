@@ -8,6 +8,8 @@ generated *.html files directly, or your edits will be overwritten.
 import json
 import re
 import os
+import i18n
+from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = "https://boldframe.nl"
@@ -1105,6 +1107,10 @@ def page(title, description, path, body, extra_head="", noindex=False):
         current = ' aria-current="page"' if path.startswith(href) and href != "/" else ""
         nav_links.append(f'<li><a href="{href}"{current}>{label}</a></li>')
     nav_html = "".join(nav_links)
+    en_p = i18n.en_path(path)
+    lang_li = f'<li class="lang"><a href="{en_p}" hreflang="en" lang="en" aria-label="English version" data-lang-switch>EN</a></li>' if en_p else ""
+    hreflang = (f'<link rel="alternate" hreflang="nl" href="{SITE_URL.rstrip("/")}{path}">\n<link rel="alternate" hreflang="en" href="{SITE_URL.rstrip("/")}{en_p}">\n'
+                f'<link rel="alternate" hreflang="x-default" href="{SITE_URL.rstrip("/")}{path}">\n') if en_p else ""
     robots_meta = "" if LIVE else '<meta name="robots" content="noindex,nofollow">\n'
     if noindex:
         robots_meta = '<meta name="robots" content="noindex,follow">\n'
@@ -1130,7 +1136,7 @@ def page(title, description, path, body, extra_head="", noindex=False):
 <title>{title} · Boldframe</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical}">
-<meta property="og:type" content="website">
+{hreflang}<meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Boldframe">
 <meta property="og:title" content="{title} · Boldframe">
@@ -1149,7 +1155,7 @@ def page(title, description, path, body, extra_head="", noindex=False):
 <nav aria-label="Hoofdmenu">
 <a class="logo" href="/"><img src="/assets/img/logo-blue.png" alt="Boldframe"></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu openen"><span></span><span></span><span></span></button>
-<ul id="nav-menu">{nav_html}<li><a href="#afspraak"><strong>Contact</strong></a></li></ul>
+<ul id="nav-menu">{nav_html}<li><a href="#afspraak"><strong>Contact</strong></a></li>{lang_li}</ul>
 </nav>
 {body}
 <div class="art-band" aria-hidden="true">{HERO_BAND}</div>
@@ -1506,6 +1512,19 @@ def build_llms():
     for slug in INSIGHT_ORDER:
         lines.append(f"- [{INSIGHTS[slug]['title']}]({base}/insights/{slug}/): {re.sub(r'<[^>]+>', '', INSIGHTS[slug]['dek'])}")
     lines += ["", "## Contact", "- E-mail: roy@boldframe.nl", "- Telefoon: +31 6 37617728"]
+    # Engelse versie van de site (onder /en/): zelfde inhoud, vertaald via i18n/en.json
+    T = lambda x: BeautifulSoup(i18n.tr(x) or x, "html.parser").get_text()
+    en = lambda pth: base + i18n.en_path(pth)
+    lines += ["", "# Boldframe (English)", "", "> Boldframe does data-driven conversion optimisation (CRO) with A/B tests for online stores, based in Maassluis, the Netherlands. Founder: Roy van Hees. The English version of this site lives under /en/.", "", "## Pages",
+              f"- [Services]({en('/diensten/')}): the Online Store Growth Programme and frequently asked questions",
+              f"- [Process]({en('/werkwijze/')}): research, hypothesis, A/B test and implementation",
+              f"- [Cases]({en('/cases/')}): results for Ecodor, Bidet.nl, Petite Zara and Schuurman, expressed as multipliers",
+              f"- [Research]({en('/onderzoek/')}): Boldframe’s research methods",
+              f"- [7E scan]({en('/onderzoek/7e-scan/')}): heuristic analysis with competitor comparison, with a free template",
+              f"- [About us]({en('/over-ons/')})", "", "## Insights"]
+    for slug in INSIGHT_ORDER:
+        lines.append(f"- [{T(INSIGHTS[slug]['title'])}]({en('/insights/' + slug + '/')}): {T(re.sub(r'<[^>]+>', '', INSIGHTS[slug]['dek']))}")
+    lines += ["", "## Contact", "- Email: roy@boldframe.nl", "- Phone: +31 6 37617728"]
     return "\n".join(lines) + "\n"
 
 
@@ -1631,8 +1650,16 @@ def build_sitemap():
     paths = ["/", "/cases/", "/diensten/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/"]
     paths += [f"/cases/{slug}/" for slug in CASES]
     paths += [f"/insights/{slug}/" for slug in INSIGHT_ORDER]
-    urls = "".join(f"<url><loc>{base}{pth}</loc></url>" for pth in paths)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
+    urls = []
+    for pth in paths:
+        en = i18n.en_path(pth)
+        alt = (f'<xhtml:link rel="alternate" hreflang="nl" href="{base}{pth}"/><xhtml:link rel="alternate" hreflang="en" href="{base}{en}"/>'
+               f'<xhtml:link rel="alternate" hreflang="x-default" href="{base}{pth}"/>') if en else ""
+        urls.append(f"<url><loc>{base}{pth}</loc>{alt}</url>")
+        if en:
+            urls.append(f"<url><loc>{base}{en}</loc>{alt}</url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+            + "".join(urls) + "</urlset>\n")
 
 
 def build_robots():
@@ -1959,6 +1986,12 @@ def build_onderzoek():
 
 
 def write(path, content):
+    _write(path, content)
+    if path.startswith("/") and path.endswith("/") and i18n.en_path(path) and content.lstrip().startswith("<!DOCTYPE"):
+        _write(i18n.en_path(path), i18n.to_english(content, path))
+
+
+def _write(path, content):
     full = os.path.join(ROOT, path.lstrip("/"), "index.html") if path.endswith("/") else os.path.join(ROOT, path.lstrip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -1985,6 +2018,11 @@ def main():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(content)
         print("wrote", name)
+
+    en_home_done = True
+    i18n.translate_xlsx(os.path.join(ROOT, "assets/downloads/boldframe-7e-scan-sjabloon.xlsx"), os.path.join(ROOT, "assets/downloads/boldframe-7e-scan-template.xlsx"))
+    keys, paths = i18n.save_missing()
+    print(f"EN: {len(keys)} ontbrekende vertalingen (zie i18n/todo.json)" + (f"; onbekende paden: {paths}" if paths else ""))
 
     # 404
     body = f'<header class="hero">{HERO_BG}<h1 class="case">Pagina niet gevonden</h1><p>Deze pagina bestaat niet (meer). <a href="/">Terug naar de homepage</a>.</p></header>'
