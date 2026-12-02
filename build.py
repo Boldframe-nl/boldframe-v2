@@ -684,6 +684,12 @@ HEAT_QUESTIONS = [
     ("Thema’s", ["Bundel ik die notities in thema’s die over meerdere pagina’s lopen?"]),
     ("Meerdere bronnen", ["Onderbouw ik hypotheses ook met interviews, reviews, klantenservicevragen of analytics?"]),
 ]
+CONV_QUESTIONS = [
+    ("Klanten", ["Weet ik uit de eigen woorden van klanten waarom ze bij mij kopen?", "Weet ik waar kopers bijna over twijfelden?", "Weet ik welke vragen klanten steeds stellen, per mail, chat of telefoon?"]),
+    ("Gedrag", ["Bekijk ik mijn conversieratio per apparaat en verkeersbron?", "Heb ik met heatmaps of sessieopnames gekeken wat bezoekers wel en niet zien?"]),
+    ("Ervaring", ["Heb ik minstens vijf mensen op mijn site laten observeren zonder te helpen?"]),
+    ("Beslissen", ["Leg ik bij elke wijziging vast waarom ik hem doorvoer en hoe ik het effect beoordeel?"]),
+]
 INSIGHTS = {
     "koopmotieven-survey-webshop": {
         "title": "Waarom kocht je hier, en waar twijfelde je over?",
@@ -1143,6 +1149,51 @@ INSIGHTS = {
             ("Wat is het verschil tussen een CRO-audit en een UX-audit?", "Een UX-audit beoordeelt gebruiksgemak. Een CRO-audit gebruikt dat ook, maar voegt een nulmeting, funnel- en gedragsdata en prioritering op omzet-impact toe, zodat duidelijk is wat je als eerste aanpakt."),
         ],
     },
+    "meer-conversie-webshop": {
+        "title": "Meer conversie op je webshop: waar begin je?",
+        "date": "2026-12-02",
+        "dek": "Wie meer conversie wil, krijgt lijstjes met trucs. Wij beginnen met onderzoek. Zo begin je, wat je daarvan kunt verwachten en waarom meer toevoegen vaak niet helpt.",
+        "body": [
+            "Wie meer conversie op zijn webshop wil, krijgt vooral lijstjes: 25 trucs, 10 best practices, 7 psychologische triggers. Ik werk zelf al ruim 11 jaar in e-commerce, eerst als webshopbouwer en nu met onderzoek en A/B-testen, voor allerlei branches en soorten webshops. Iets wat ik in al die jaren heb geleerd: je kunt zo’n lijstje niet zomaar aan je site toevoegen.",
+            "## Meer conversie op je webshop: begin niet met tips",
+            "De site verandert dan al gauw in een kermis van toeters en bellen die allemaal de aandacht van je klanten vragen. Naar onze mening kun je niet beginnen met psychologische trucjes van de plank te halen en die simpelweg op de site te plakken. Sterker nog: shopeigenaren onderschatten vaak dat dit juist negatief kan uitpakken (lees: schadelijk, lees: omzetverlies).",
+            "Wij geloven dat je moet beginnen met gedegen onderzoek en pas dan gaat optimaliseren. Niet op gevoel, en niet omdat de concurrent iets doet of omdat je het ooit ergens zag bij een van de grote jongens. Zo werkt het niet. Wat voor een andere site werkt (als het al goed getest is), betekent niet dat het ook voor jouw site werkt.",
+            "## Begin met begrijpen wie je klanten zijn",
+            "Waar je beter kunt beginnen, is bij het door en door begrijpen wie je klanten zijn, waarom ze je producten kopen, welke motivaties ze hebben en wat ze op dit moment juist tegenhoudt. Die inzichten toets je vervolgens aan hoe je webwinkel nu in elkaar zit. Speel je goed in op die motivaties? Benoem je de voordelen van je producten niet alleen in een specificatielijstje, maar ook in teksten die precies passen bij wat jouw klant wil lezen?",
+            "Dat is makkelijker gezegd dan gedaan. Om er echt achter te komen kun je:",
+            "<ul><li>met je klanten praten;</li><li>enquêtes uitzetten en feedbackformulieren op de juiste plekken op de site zetten, zonder de gebruikservaring te verstoren;</li><li>user testing doen: geef vrienden, familie of medewerkers een opdracht op je site en observeer ze, zonder te helpen. Vijf personen is al genoeg: volgens <a href='https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/'>Jakob Nielsen</a> vind je daarmee ongeveer 85% van de usabilityproblemen, mits je daarna aanpast en opnieuw test;</li><li>klantbeoordelingen analyseren, om te weten wat klanten echt waarderen en wat ze juist dwarszit;</li><li>kijken welke vragen steeds terugkomen in je mail, chat of telefoon.</li></ul>",
+            "In dit onderzoek herken je thema’s. Op basis daarvan optimaliseer je concreet: op wat jouw klanten nodig hebben, en op wat de site-ervaring en informatievoorziening kan verbeteren.",
+            "## Segmenteer je conversieratio",
+            "Op onze site staat een handige <a href='/insights/conversieratio-berekenen/'>rekentool om je conversieratio te bepalen</a>. Vergeet niet om hem zoveel mogelijk te segmenteren, zodat je ziet welke apparaten en marketingkanalen onderpresteren of het juist heel goed doen. Zo houd je per kanaal en apparaat de vinger aan de pols en ontdek je de pijnpunten.",
+            "De ene bezoeker is de andere niet. Een desktopbezoeker die via een Google-advertentie binnenkomt (waarschijnlijk een koper met een concrete zoekopdracht) gedraagt zich anders, en converteert waarschijnlijk sneller, dan een bezoeker die op mobiel via een Meta-advertentie binnenkomt (iemand die aan het browsen is, zonder directe koopintentie).",
+            "## Vraag kopers waarom ze kochten",
+            "Het koopmotieven-formulier direct na de checkout is een van mijn favoriete manieren om te weten wat er speelt onder je klanten. Zet bijvoorbeeld een Tally-formulier op je bedanktpagina, met twee of drie zo objectief mogelijke vragen en zonder sturing in de beschikbare antwoorden.",
+            "Hier ging ik zelf ooit de fout in. Bij een open vraag over wat kopers deed twijfelen gaf ik voorbeeldantwoorden mee: de prijs, de verzendkosten. Wat denk je dat de grote twijfels bleken? Prijs en verzendkosten. Met mijn voorbeelden had ik de antwoorden gestuurd. Wees je formulier daarom zo neutraal mogelijk. Dan krijg je de eerlijkste antwoorden. Hoe we de survey opzetten, lees je in <a href='/insights/koopmotieven-survey-webshop/'>Waarom kocht je hier, en waar twijfelde je over?</a>",
+            "## Heatmaps en sessieopnames",
+            "Heatmaps en sessieopnames zijn prima om te achterhalen waar je klanten op klikken, of ze je add-to-cart-knop above the fold zien, en of ze de belangrijke context van je producten zien, zoals de productoverzichten op de categoriepagina. Zo krijg je een beter idee van hoe klanten de site ervaren en welke elementen ze interessant vinden. Stel dat 50% van de bezoekers van je collectiepagina je bestseller niet ziet. Als mensen het niet zien, kunnen ze het ook niet kopen. Meer daarover in <a href='/insights/heatmaps-webshop-funnel-breakdown/'>heatmaps en funnel breakdown</a>.",
+            "## Een voorbeeld uit de praktijk: Ecodor",
+            "Aan de webshop van <a href='/cases/ecodor/'>Ecodor</a> werken we al heel lang. Door het onderzoek blijven we manieren vinden om meer omzet uit de bezoekers te halen die de site al heeft. Een voorbeeld: in heatmaps zagen we dat tekstlinks in blogberichten regelmatig werden gebruikt, terwijl bezoekers die op een blog landden verhoudingsgewijs weinig omzet opleverden. Dat leidde tot twee tests.",
+            "<ul><li>Dikgedrukte groene links: omzet per bezoeker +12,1%.</li><li>Alleen groene links, in plaats van de gebruikelijke blauwe: omzet per bezoeker -12,6%.</li></ul>",
+            "Dezelfde gedachte, twee tests, tegengestelde uitkomsten. Zonder te meten hadden we niet geweten welke van de twee werkte.",
+            "## Kun je meten of een wijziging werkt?",
+            "Eerlijk: onder de ongeveer 500 conversies per maand kun je niet meten of iets werkt. Dan doe je onderzoek en voer je door. Met gedegen onderzoek is een wijziging een gedegen keuze, maar zeker geen zekerheid dat hij ook iets bijdraagt. Houd het risico klein: voer één wijziging tegelijk door, vergelijk je cijfers van voor en na, en draai terug als iets verslechtert.",
+            "Wees je ervan bewust dat een wijziging, zeker als het losse trucjes zijn, ook een negatieve impact kan hebben of helemaal geen effect, en dus overbodig is. Zonder onderzoek betaal je dan ontwikkelkosten voor niets. Ook bedrijven die uitvoerig testen zien dat de meeste ideeën niet werken. Volgens Ronny Kohavi, een van de bekendste experts op dit gebied, slaagde bij Bing slechts 15% van de uitgerolde experimenten, en rapporteren Google Ads, Netflix en Booking.com gemiddeld ongeveer 10% (<a href='https://amplitude.com/blog/webinar-recap-ronny-kohavi'>bron</a>). De meeste ideeën doen niets of pakken negatief uit. Dat zie je alleen als je meet.",
+            "Bij Ecodor ligt het aandeel winnaars hoger. Dat komt ook doordat wij daar een lagere zekerheidsdrempel hanteren, van ongeveer 90 tot 95%, en bewust kiezen voor snelheid. Meer daarover lees je in de <a href='/cases/ecodor/'>case van Ecodor</a>. Op die manier zeggen we niet dat het zeker werkt, alleen dat het waarschijnlijk werkt.",
+            "## Waarom meer toevoegen vaak niet helpt",
+            "Je kunt met best practices niet zomaar zeggen: zo levert het 5% meer omzet op. Zeker niet als je het niet hebt getest. Je weet niet of het voor jouw shop werkt. Pas daarom op met dingen toevoegen om het toevoegen: meer beoordelingen, meer aftelbalken, meer garanties, meer cross-sell-artikelen op meer plekken, meer urgentie. Dat vraagt allemaal aandacht van je klant en kan een tegenovergesteld effect hebben. In e-commerce geldt vaak: less is more.",
+            "## Doe dit deze week",
+            "<ol><li>Zet een koopmotieven-formulier met twee neutrale vragen op je bedanktpagina.</li><li>Bekijk je conversieratio per apparaat en verkeersbron.</li><li>Laat vijf mensen een opdracht op je site uitvoeren en kijk toe zonder te helpen.</li></ol>",
+            "## Check wat je al weet",
+        ],
+        "steps": [],
+        "tool": "convcheck",
+        "faq": [
+            ("Hoe verhoog je de conversie van je webshop?", "Begin met onderzoek: wie je klanten zijn, waarom ze kopen en wat ze tegenhoudt. Optimaliseer daarna op die inzichten, en niet op losse trucjes of omdat een concurrent het doet."),
+            ("Werken best practices voor webshops?", "Soms, maar je weet niet vooraf of ze voor jouw shop werken. Wat bij de ene site werkt, kan bij een andere omzet kosten. Test het, of baseer het op onderzoek naar je eigen klanten."),
+            ("Hoeveel conversies heb je nodig om een wijziging te testen?", "Ongeveer 500 per maand. Heb je minder, dan kun je niet meten of iets werkt. Dan doe je onderzoek, voer je door en volg je je cijfers voor en na de wijziging."),
+            ("Hoeveel mensen heb je nodig voor een gebruikerstest?", "Vijf is een goed begin: volgens Jakob Nielsen vind je daarmee ongeveer 85% van de usabilityproblemen. Pas daarna aan en test opnieuw met een nieuwe groep."),
+        ],
+    },
     "conversieratio-berekenen": {
         "title": "Conversieratio berekenen: formule, voorbeeld en wat je ermee doet",
         "date": "2026-12-02",
@@ -1161,7 +1212,7 @@ INSIGHTS = {
             "## Wat is een goede conversieratio?",
             "Als vuistregel ligt die voor een webshop rond de 2%, maar dat verschilt per branche, productprijs en apparaat. Lees hoe je dat plaatst in <a href='/insights/goede-conversieratio-webshop/'>Wat is een goede conversieratio voor een webshop?</a>",
             "## Hoe verbeter je de conversieratio?",
-            "Niet door wijzigingen te kopiëren van een andere shop, maar door eerst te onderzoeken waar bezoekers afhaken en waarom. Een korte <a href='/insights/koopmotieven-survey-webshop/'>koopmotieven-survey</a> laat zien waarom kopers kozen en waar ze over twijfelden, en een <a href='/insights/heatmaps-webshop-funnel-breakdown/'>funnel breakdown met heatmaps</a> laat zien waar het misgaat. Wil je een wijziging bewijzen met een A/B-test, dan heb je ongeveer 500 conversies per maand nodig. Kijk in <a href='/insights/hoeveel-verkeer-om-te-testen/'>Hoeveel verkeer heb je nodig om te testen?</a> wat dat voor jouw shop betekent.",
+            "Niet door wijzigingen te kopiëren van een andere shop, maar door eerst te onderzoeken waar bezoekers afhaken en waarom. Hoe je daarmee begint, lees je in <a href='/insights/meer-conversie-webshop/'>Meer conversie op je webshop: waar begin je?</a> Een korte <a href='/insights/koopmotieven-survey-webshop/'>koopmotieven-survey</a> laat zien waarom kopers kozen en waar ze over twijfelden, en een <a href='/insights/heatmaps-webshop-funnel-breakdown/'>funnel breakdown met heatmaps</a> laat zien waar het misgaat. Wil je een wijziging bewijzen met een A/B-test, dan heb je ongeveer 500 conversies per maand nodig. Kijk in <a href='/insights/hoeveel-verkeer-om-te-testen/'>Hoeveel verkeer heb je nodig om te testen?</a> wat dat voor jouw shop betekent.",
             "## Bereken de conversieratio van jouw webshop",
         ],
         "steps": [],
@@ -1290,7 +1341,7 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 # Geplande publicatie: een insight met "publish": "JJJJ-MM-DD" verschijnt pas vanaf die dag (Nederlandse tijd).
 # Tot die dag staat hij alleen als noindex-voorbeeld op /voorbeeld/<slug>/ (en /en/preview/...).
@@ -1674,6 +1725,9 @@ def build_insight(slug, x, preview=False):
     elif tool == "hypocheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in HYPO_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jou al gebeurt." data-hi="Je beschermt jezelf al goed tegen je eigen vooroordeel. Blijf vooral eerlijk kijken naar uitkomsten die tegenvallen." data-mid="Een goed begin. Leg de ontbrekende punten vast voordat je de volgende test start." data-low="Begin met één ding: leg voor de volgende test je primaire metric vast en schrijf op wat je zou overtuigen dat je ongelijk hebt."><h4>Check: hoe goed bescherm je jezelf tegen confirmation bias?</h4><p class="tdesc">Vink aan wat bij jou al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
+    elif tool == "convcheck":
+        items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in CONV_QUESTIONS)
+        tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat je al weet of doet." data-hi="Je hebt een goede basis. Zet je inzichten om in een lijst met wijzigingen, en leg per wijziging vast waarom je hem doorvoert." data-mid="Een goed begin. Vul de ontbrekende stukken aan voordat je iets aan de site verandert." data-low="Begin met één stap: stel twee neutrale vragen aan kopers direct na de bestelling."><h4>Check: wat weet je al over je bezoekers?</h4><p class="tdesc">Vink aan wat je al weet of doet.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
     elif tool == "heatcheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in HEAT_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jou al gebeurt." data-hi="Je gebruikt heatmaps zoals bedoeld: als onderdeel van een breder onderzoek. Vergeet niet om ook bij een test te kijken hoe de variant is ervaren." data-mid="Een goed begin. Zet de ontbrekende stappen in je volgende onderzoeksperiode." data-low="Begin met één funnel breakdown: zet de pagina’s naast elkaar en schrijf per pagina op waar bezoekers tegenaan lijken te lopen."><h4>Check: gebruik je heatmaps slim?</h4><p class="tdesc">Vink aan wat bij jou al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
