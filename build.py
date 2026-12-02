@@ -1143,6 +1143,36 @@ INSIGHTS = {
             ("Wat is het verschil tussen een CRO-audit en een UX-audit?", "Een UX-audit beoordeelt gebruiksgemak. Een CRO-audit gebruikt dat ook, maar voegt een nulmeting, funnel- en gedragsdata en prioritering op omzet-impact toe, zodat duidelijk is wat je als eerste aanpakt."),
         ],
     },
+    "conversieratio-berekenen": {
+        "title": "Conversieratio berekenen: formule, voorbeeld en wat je ermee doet",
+        "date": "2026-12-02",
+        "dek": "De conversieratio van je webshop is het aantal bestellingen gedeeld door het aantal bezoekers. Zo bereken je hem, per apparaat en per verkeersbron, en wat je ermee kunt.",
+        "body": [
+            "## Wat is conversieratio?",
+            "De conversieratio is het percentage bezoekers van je webshop dat iets koopt. De formule: aantal bestellingen gedeeld door aantal bezoeken (sessies), maal 100. Bij 10.000 sessies en 200 bestellingen is de conversieratio 2%.",
+            "## Sessies of gebruikers?",
+            "Je kunt delen door het aantal sessies (bezoeken) of door het aantal gebruikers (personen). Per gebruiker valt de uitkomst iets hoger uit, omdat dezelfde klant meerdere keren kan terugkomen voordat hij koopt. Kies één definitie en houd je eraan. Vergelijk jezelf alleen met cijfers die op dezelfde manier zijn berekend, ook als je naar een benchmark kijkt.",
+            "## Reken ook per apparaat uit",
+            "Het totaalcijfer verbergt verschillen. Mobiel verkeer converteert doorgaans lager dan desktop, terwijl mobiel vaak het grootste deel van de bezoekers is. Een totaal van 2% kan dan bestaan uit 3% op desktop en iets meer dan 1,3% op mobiel. Dat tweede getal is waar vaak de meeste winst zit, omdat zoeken, een maat kiezen en afrekenen op een klein scherm lastiger is.",
+            "## Reken ook per verkeersbron uit",
+            "Wie je shop al kent en je naam intikt, koopt eerder dan iemand die voor het eerst via een advertentie of social media binnenkomt. Een lage conversieratio van een bron hoeft dus niet te betekenen dat er iets misgaat. Het betekent wel dat je het niet in één gemiddelde moet gooien.",
+            "## Van conversieratio naar omzet per bezoeker",
+            "Conversieratio zegt hoeveel bezoekers kopen, niet wat ze uitgeven. Vermenigvuldig je de conversieratio met de gemiddelde orderwaarde, dan krijg je de omzet per bezoeker. Dat is de betere meetwaarde om aanpassingen mee te beoordelen. Een hogere conversieratio met een lagere orderwaarde kan per saldo minder opleveren. Lees er meer over in <a href='/insights/cro-is-meer-dan-conversieratio/'>CRO is meer dan conversieratio</a>.",
+            "## Wat is een goede conversieratio?",
+            "Als vuistregel ligt die voor een webshop rond de 2%, maar dat verschilt per branche, productprijs en apparaat. Lees hoe je dat plaatst in <a href='/insights/goede-conversieratio-webshop/'>Wat is een goede conversieratio voor een webshop?</a>",
+            "## Hoe verbeter je de conversieratio?",
+            "Niet door wijzigingen te kopiëren van een andere shop, maar door eerst te onderzoeken waar bezoekers afhaken en waarom. Een korte <a href='/insights/koopmotieven-survey-webshop/'>koopmotieven-survey</a> laat zien waarom kopers kozen en waar ze over twijfelden, en een <a href='/insights/heatmaps-webshop-funnel-breakdown/'>funnel breakdown met heatmaps</a> laat zien waar het misgaat. Wil je een wijziging bewijzen met een A/B-test, dan heb je ongeveer 500 conversies per maand nodig. Kijk in <a href='/insights/hoeveel-verkeer-om-te-testen/'>Hoeveel verkeer heb je nodig om te testen?</a> wat dat voor jouw shop betekent.",
+            "## Bereken de conversieratio van jouw webshop",
+        ],
+        "steps": [],
+        "tool": "cvr",
+        "faq": [
+            ("Hoe bereken je de conversieratio van een webshop?", "Deel het aantal bestellingen door het aantal sessies in dezelfde periode en vermenigvuldig met 100. Bij 10.000 sessies en 200 bestellingen is de conversieratio 2%."),
+            ("Wat is conversieratio?", "Het percentage bezoekers van je webshop dat een bestelling plaatst. Het is een van de belangrijkste cijfers om te volgen, maar zegt niets over wat bezoekers uitgeven."),
+            ("Wat is het verschil tussen sessies en gebruikers bij de conversieratio?", "Een sessie is één bezoek, een gebruiker is een persoon die meerdere bezoeken kan hebben. Per gebruiker is de conversieratio iets hoger. Kies één definitie en blijf daarbij."),
+            ("Waarom bereken je de conversieratio per apparaat?", "Omdat het totaal verschillen verbergt. Mobiel converteert doorgaans lager dan desktop, terwijl het vaak het grootste deel van het verkeer is. Per apparaat zie je waar de meeste winst zit."),
+        ],
+    },
     "goede-conversieratio-webshop": {
         "title": "Wat is een goede conversieratio voor een webshop?",
         "date": "2026-10-23",
@@ -1151,7 +1181,7 @@ INSIGHTS = {
             "## De vuistregel: rond de 2%",
             "Als vuistregel noemen we voor een webshop een conversieratio van ongeveer 2%. Dat is geen wet: de uitkomst verschilt per branche, productprijs, apparaat en verkeersbron. Duurdere producten en mobiel verkeer converteren doorgaans lager, terwijl terugkerende klanten juist hoger scoren.",
             "## Vergelijk vooral met jezelf",
-            "Een benchmark is een startpunt, geen doel. Belangrijker is hoe jouw conversie zich ontwikkelt, uitgesplitst per apparaat en verkeersbron. Zit je ruim onder de vuistregel, dan is er waarschijnlijk veel te winnen. Zit je erboven, dan zijn er vaak nog steeds kansen in een hogere orderwaarde of herhaalaankopen.",
+            "Een benchmark is een startpunt, geen doel. Belangrijker is hoe jouw conversie zich ontwikkelt, uitgesplitst per apparaat en verkeersbron. Zit je ruim onder de vuistregel, dan is er waarschijnlijk veel te winnen. Zit je erboven, dan zijn er vaak nog steeds kansen in een hogere orderwaarde of herhaalaankopen. Hoe je het uitrekent, ook per apparaat, lees je in <a href='/insights/conversieratio-berekenen/'>Conversieratio berekenen</a>.",
             "## Kijk naar omzet per bezoeker",
             "Conversieratio vertelt maar de helft van het verhaal. Omzet per bezoeker combineert conversie met orderwaarde: conversieratio maal gemiddelde orderwaarde. Bij een van onze tests steeg de conversie aanzienlijk terwijl de gemiddelde orderwaarde daalde. Pas omzet per bezoeker liet zien dat de aanpassing per saldo winst opleverde.",
             "## Hoe verhoog je de conversieratio?",
@@ -1260,7 +1290,7 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 # Geplande publicatie: een insight met "publish": "JJJJ-MM-DD" verschijnt pas vanaf die dag (Nederlandse tijd).
 # Tot die dag staat hij alleen als noindex-voorbeeld op /voorbeeld/<slug>/ (en /en/preview/...).
@@ -1650,6 +1680,14 @@ def build_insight(slug, x, preview=False):
     elif tool == "goalcheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in GOAL_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jouw webshop al gebeurt." data-hi="Je stuurt al op meer dan conversieratio. Leg de doelboom vast, zodat je er ook over een jaar nog op kunt terugvallen." data-mid="Een goed begin. Begin met de ontbrekende punten, vooral je doelboom en je vangnetmetrics." data-low="Begin met één stap: schrijf je hoofddoel op in omzet en splits dat op in verkeer, conversie en orderwaarde."><h4>Check: stuur je op meer dan conversieratio?</h4><p class="tdesc">Vink aan wat bij jouw webshop al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
+    elif tool == "cvr":
+        tool_html = '''<div class="tool" id="cvr-tool"><h4>Tool: bereken je conversieratio per apparaat</h4><p class="tdesc">Vul sessies en bestellingen in over dezelfde periode. De beginwaarden zijn een voorbeeld, geen klantdata.</p>
+<label for="cvr-ds">Sessies op desktop</label><input type="number" id="cvr-ds" min="0" value="4000">
+<label for="cvr-do">Bestellingen op desktop</label><input type="number" id="cvr-do" min="0" value="120">
+<label for="cvr-ms">Sessies op mobiel</label><input type="number" id="cvr-ms" min="0" value="6000">
+<label for="cvr-mo">Bestellingen op mobiel</label><input type="number" id="cvr-mo" min="0" value="80">
+<label for="cvr-aov">Gemiddelde orderwaarde (\u20ac)</label><input type="number" id="cvr-aov" min="0" value="80">
+<div class="tool-out" id="cvr-out" aria-live="polite"></div></div>'''
     elif tool == "uplift":
         tool_html = '''<div class="tool" id="uplift-tool"><h4>Tool: wat is extra conversie waard?</h4><p class="tdesc">Indicatieve rekenhulp. Vul je eigen cijfers in.</p>
 <label for="up-visitors">Bezoekers per maand</label><input type="number" id="up-visitors" min="0" value="20000">

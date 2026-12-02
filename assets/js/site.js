@@ -458,4 +458,28 @@ document.addEventListener("pointermove", (e) => {
     if (h.indexOf("#afspraak") !== -1) ev("scan_klik");
     else if (h.indexOf("calendly.com") !== -1) ev("calendly_klik");
   });
+
+  const cv = document.getElementById("cvr-tool");
+  if (cv) {
+    const out = document.getElementById("cvr-out");
+    const nl = (n, d) => n.toLocaleString(LOC, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+    const val = (id) => parseFloat(document.getElementById(id).value);
+    const eur = (n) => "€" + nl(Math.round(n));
+    const update = () => {
+      const ds = val("cvr-ds"), dor = val("cvr-do"), ms = val("cvr-ms"), mo = val("cvr-mo"), a = val("cvr-aov");
+      if (!(ds > 0 && ms > 0 && dor >= 0 && mo >= 0)) { out.textContent = T("Vul sessies en bestellingen in voor een indicatie.", "Fill in sessions and orders for an indication."); return; }
+      const rd = dor / ds, rm = mo / ms, rt = (dor + mo) / (ds + ms), share = ms / (ds + ms);
+      let msg = T(
+        "Desktop: <strong>" + nl(rd * 100, 2) + "%</strong>. Mobiel: <strong>" + nl(rm * 100, 2) + "%</strong>. Totaal: <strong>" + nl(rt * 100, 2) + "%</strong>.<br>Mobiel is " + nl(share * 100) + "% van je sessies.",
+        "Desktop: <strong>" + nl(rd * 100, 2) + "%</strong>. Mobile: <strong>" + nl(rm * 100, 2) + "%</strong>. Total: <strong>" + nl(rt * 100, 2) + "%</strong>.<br>Mobile is " + nl(share * 100) + "% of your sessions.");
+      if (rd > rm && rd > 0) msg += T(" Mobiel converteert " + nl((1 - rm / rd) * 100) + "% lager dan desktop.", " Mobile converts " + nl((1 - rm / rd) * 100) + "% lower than desktop.");
+      const extra = ms * 0.001;
+      if (a > 0) msg += T(
+        "<br>Een extra 0,1 procentpunt op mobiel is ongeveer <strong>" + nl(extra, 1) + " bestellingen</strong> extra, ongeveer <strong>" + eur(extra * a) + " extra omzet</strong> in deze periode.<br>Omzet per bezoeker totaal: <strong>€" + nl(rt * a, 2) + "</strong>.",
+        "<br>An extra 0.1 percentage point on mobile is about <strong>" + nl(extra, 1) + " orders</strong> extra, roughly <strong>" + eur(extra * a) + " extra revenue</strong> in this period.<br>Revenue per visitor overall: <strong>€" + nl(rt * a, 2) + "</strong>.");
+      out.innerHTML = msg + "<br><small>" + T("Indicatief. Gaat uit van een gelijke orderwaarde op beide apparaten.", "Indicative. Assumes the same order value on both devices.") + "</small>";
+    };
+    ["cvr-ds", "cvr-do", "cvr-ms", "cvr-mo", "cvr-aov"].forEach((i) => document.getElementById(i).addEventListener("input", update));
+    update();
+  }
 })();
