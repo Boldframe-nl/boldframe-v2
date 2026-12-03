@@ -2025,6 +2025,13 @@ def build_prijzen():
 <section><h2 data-reveal>Zo testen wij</h2>
 <p class="lead" data-reveal style="max-width:66ch">Wij optimaliseren je webshop niet met trucjes. Je krijgt van ons geen aftelbalken die niet kloppen, geen “1000+ keer bekeken” en geen “nog maar 1 op voorraad” als dat niet waar is. Echte voorraadinformatie mag natuurlijk wel.</p>
 <p class="lead" data-reveal style="max-width:66ch">Wij geloven dat een prettige ervaring ervoor zorgt dat klanten terugkomen en je aanbevelen. Elke test komt voort uit onderzoek naar jouw klanten, en we sturen niet op een cijfer dat alleen mooi oogt. Een test die misleidt voeren we niet uit, ook niet als je erom vraagt.</p></section>
+<section><h2 data-reveal>En als je niet test?</h2>
+<p class="lead" data-reveal style="max-width:66ch">Niet testen is ook een keuze. Het alternatief ziet er meestal zo uit:</p>
+<ul class="ticks wide" data-reveal><li><strong>Je ontwikkelt niet door.</strong> Je shop blijft zoals hij is, terwijl concurrenten blijven verbeteren en klanten steeds meer verwachten.</li>
+<li><strong>Je laat wijzigingen bouwen zonder te weten wat ze opleveren.</strong> Je betaalt voor aanpassingen en hebt geen idee of ze helpen. Soms schaden ze zelfs.</li>
+<li><strong>Je past zelf widgets toe omdat de concurrent het ook doet, of op onderbuikgevoel.</strong> Een sticky add-to-cart-knop kan bij de ene webshop winnen en bij de andere serieus veel geld kosten. Zonder te testen weet je gewoon niet of het voor jouw shop werkt.</li></ul>
+<p class="lead" data-reveal style="max-width:66ch">Wij geloven dat een sterk experimentenprogramma centraal hoort te staan in de innovatie van je shop, en dat het helpt om beter te presteren dan je directe concurrenten.</p>
+<p data-reveal style="max-width:66ch;color:var(--muted)">Heb je minder dan 500 bestellingen per maand, dan kun je niet betrouwbaar testen. Dan werken we met onderzoek en voeren we direct door, en meten we vooraf en achteraf als indicatie.</p></section>
 <section><h2 data-reveal>Kies je niveau</h2><p class="lead" data-reveal style="max-width:66ch">Het aantal bestellingen per maand bepaalt welk niveau past, omdat dat bepaalt welk effect we betrouwbaar kunnen meten. Alle bedragen zijn exclusief btw.</p>
 <div class="tiers">{tiers}</div></section>
 <section><h2 data-reveal>Voor alle niveaus</h2><ul class="ticks wide" data-reveal>{alle}</ul></section>
