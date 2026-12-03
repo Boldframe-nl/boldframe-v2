@@ -1950,10 +1950,10 @@ PRIJZEN_ALLE = [
     "Testafspraken vooraf: hoe zeker we willen zijn, hoe lang een test loopt en welk effect we met jouw verkeer kunnen meten.",
     "Een steekproefberekening met je eigen cijfers vóór de start.",
     "We rapporteren pas als de data klopt, na een vertrouwenscheck.",
-    "Je testtool en je testgeschiedenis staan op jouw naam.",
+    "Je testtool en je testgeschiedenis staan op jouw naam. De kosten van de tool zitten in je maandbedrag.",
     "Ook de tests zonder winnaar staan in het rapport, met wat we ervan leren.",
     "Ervaring van klanten meten we mee: een Customer Effort Score en NPS in de survey, naast omzet.",
-    "De eerste gevalideerde winnaar komt meestal na 2 tot 4 maanden. In de eerste weken krijg je al klantinzichten en directe verbeteringen uit het onderzoek.",
+    "Na de eerste maand heb je een basisonderzoek met de eerste inzichten en doelen, en draait je eerste test. Binnen 1 tot 2 maanden volgt de eerste testuitslag. Niet elke test wint, maar elke uitslag vertelt ons welk thema we verder uitdiepen.",
 ]
 
 PRIJZEN_TIERS = [
@@ -2002,7 +2002,7 @@ PRIJZEN_FAQ = [
     ("Garanderen jullie een stijging?", "Nee, dat kan niemand eerlijk beloven. Wat we wel garanderen: elke wijziging is gebaseerd op onderzoek en een test, en je weet elke maand waar het geld naartoe ging."),
     ("Wat als een test geen winnaar oplevert?", "Dan weten we iets wat we eerst niet wisten en bouwen we daarop door. Een test zonder winnaar is geen mislukking maar nieuw onderzoek. Hij staat gewoon in het rapport, met wat we ervan leren."),
     ("Waarom minimaal 500 bestellingen per maand?", "Met minder verkeer duurt een test maanden en is de uitkomst onbetrouwbaar. Dan geven we je liever advies zonder tests, en helpen we je groeien naar het punt waarop testen wel zin heeft."),
-    ("Wanneer zie ik de eerste resultaten?", "De eerste weken leveren klantinzichten en directe verbeteringen uit het onderzoek op. De eerste gevalideerde winnaar komt meestal na 2 tot 4 maanden, afhankelijk van je verkeer en de looptijd per test."),
+    ("Wanneer zie ik de eerste resultaten?", "Na de eerste maand heb je een basisonderzoek met de eerste inzichten en doelen, en draait je eerste test. Binnen 1 tot 2 maanden volgt de eerste testuitslag, afhankelijk van je verkeer en de looptijd per test. Die uitslag geeft meestal al aan welk thema we verder kunnen uitdiepen. Niet elke test wint, maar elke test leert ons iets."),
     ("Kan ik maandelijks opzeggen?", "Ja. Stopt de samenwerking, dan dragen we al je onderzoek, inzichten en testresultaten netjes aan je over."),
     ("Wat doen jullie niet?", "We optimaliseren niet met nep-urgentie, nep-schaarste of andere trucjes die het conversieratio kunstmatig laten stijgen. Zie het blok Zo testen wij hierboven."),
 ]
