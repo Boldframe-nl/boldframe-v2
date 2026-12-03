@@ -482,4 +482,43 @@ document.addEventListener("pointermove", (e) => {
     ["cvr-ds", "cvr-do", "cvr-ms", "cvr-mo", "cvr-aov"].forEach((i) => document.getElementById(i).addEventListener("input", update));
     update();
   }
+  const pt = document.getElementById("prijs-tool");
+  if (pt) {
+    const out = document.getElementById("prijs-out");
+    const sel = document.getElementById("prijs-pak");
+    const nl = (n, d) => n.toLocaleString(LOC, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+    const val = (id) => parseFloat(document.getElementById(id).value);
+    const eur = (n) => "€" + nl(Math.round(n));
+    const names = {};
+    Array.prototype.forEach.call(sel.options, (o) => { names[o.value] = o.text.split(" (")[0]; });
+    const opts = Array.prototype.map.call(sel.options, (o) => o.value);
+    let manual = false;
+    const update = () => {
+      const o = val("prijs-ord"), a = val("prijs-aov"), m = val("prijs-marge");
+      if (!(o > 0 && a > 0 && m > 0 && m <= 100)) { out.textContent = T("Vul bestellingen, bestelwaarde en marge in voor een indicatie.", "Fill in orders, order value and margin for an indication."); return; }
+      if (o < 500) {
+        out.innerHTML = T("Onder 500 bestellingen per maand kunnen we niet betrouwbaar testen. We geven je dan liever advies zonder testprogramma en helpen je groeien naar meer bestellingen.",
+          "Below 500 orders per month we cannot test reliably. We would rather give you advice without a testing programme and help you grow towards more orders.");
+        return;
+      }
+      const sug = o >= 5000 ? opts[2] : o >= 1000 ? opts[1] : opts[0];
+      if (!manual) sel.value = sug;
+      const fee = parseFloat(sel.value);
+      const margin = o * a * m / 100;
+      const need = fee / margin * 100;
+      const extraOrders = fee / (a * m / 100);
+      let verdict;
+      if (need <= 5) verdict = T("Dat is een bescheiden verbetering: realistisch zodra een paar wijzigingen werken.", "That is a modest improvement: realistic once a few changes work.");
+      else if (need <= 10) verdict = T("Dat is ambitieus: het programma moet een paar goede wijzigingen opleveren.", "That is ambitious: the programme has to deliver a few good changes.");
+      else verdict = T("Dat is krap. We bespreken graag eerlijk of een lager niveau of eerst meer groei beter past.", "That is tight. We are happy to discuss honestly whether a lower level or growing first is a better fit.");
+      let msg = T(
+        "Je brutomarge is ongeveer <strong>" + eur(margin) + "</strong> per maand. Het niveau <strong>" + names[sel.value] + "</strong> kost <strong>" + eur(fee) + "</strong> per maand. Om dat terug te verdienen heb je ongeveer <strong>" + nl(need, 1) + "% extra marge</strong> nodig, ongeveer <strong>" + nl(extraOrders) + " extra bestellingen</strong> per maand.<br>" + verdict,
+        "Your gross margin is about <strong>" + eur(margin) + "</strong> per month. The <strong>" + names[sel.value] + "</strong> level costs <strong>" + eur(fee) + "</strong> per month. To earn that back you need about <strong>" + nl(need, 1) + "% extra margin</strong>, roughly <strong>" + nl(extraOrders) + " extra orders</strong> per month.<br>" + verdict);
+      if (sel.value !== sug) msg += T("<br>Let op: bij dit aantal bestellingen past <strong>" + names[sug] + "</strong> het best.", "<br>Note: at this number of orders <strong>" + names[sug] + "</strong> fits best.");
+      out.innerHTML = msg + "<br><small>" + T("Indicatief. We beloven geen stijging: een goede wijziging levert vaak enkele procenten op en lang niet elke test wint. Rekent met dezelfde marge op extra omzet.", "Indicative. We do not promise an increase: a good change often delivers a few percent and far from every test wins. Assumes the same margin on extra revenue.") + "</small>";
+    };
+    sel.addEventListener("change", () => { manual = true; update(); });
+    ["prijs-ord", "prijs-aov", "prijs-marge"].forEach((i) => document.getElementById(i).addEventListener("input", update));
+    update();
+  }
 })();

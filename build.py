@@ -79,9 +79,20 @@ HERO_BG = hero_art(11, ridges=8, top=450, bottom=590, amp=(50, 110), sun=(1180, 
 HERO_BAND = hero_art(5, ridges=6, top=430, bottom=600, amp=(40, 80), sun=None, stars=0)
 
 
+# ---- Prijzen: één bron voor de bedragen op /prijzen/, diensten, home en insights ----
+PRIJS = {"start": 850, "groei": 2450, "partner": 6500}
+# insights waar onderaan een rustige verwijzing naar /prijzen/ staat
+PRIJS_CTA = {"hoeveel-verkeer-om-te-testen", "meer-conversie-webshop", "conversieratio-berekenen", "goede-conversieratio-webshop", "loont-conversie-optimalisatie"}
+
+
+def eur_nl(n):
+    return "€" + f"{int(n):,}".replace(",", ".")
+
+
 NAV_ITEMS = [
     ("Cases", "/cases/"),
     ("Diensten", "/diensten/"),
+    ("Prijzen", "/prijzen/"),
     ("Werkwijze", "/werkwijze/"),
     ("Over ons", "/over-ons/"),
     ("Insights", "/insights/"),
@@ -1814,10 +1825,12 @@ def build_insight(slug, x, preview=False):
     if x.get("faq"):
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in x["faq"]]})
     schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n"
+    prijs_cta = (f'<p>Wil je dit structureel laten onderzoeken en testen? <a href="/prijzen/">Bekijk de prijzen</a>: vanaf {eur_nl(PRIJS["start"])} per maand, maandelijks opzegbaar.</p>'
+                 if slug in PRIJS_CTA else "")
     banner = f'<p style="background:var(--blue);color:var(--onblue);padding:12px 16px;border-radius:8px">Voorbeeld: deze insight verschijnt op {fmt_date(x["publish"])}. Deze pagina is niet vindbaar via zoekmachines of het overzicht.</p>' if preview else ""
     body = f'''<a class="back" href="/insights/">← Alle insights</a>
 <header class="hero" style="padding-top:32px;padding-bottom:24px">{HERO_BG}<span class="meta">{fmt_date(x['date'])} · Door Roy van Hees</span><h1 class="case">{x['title']}</h1><p>{x['dek']}</p></header>
-<section class="art">{banner}{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith(("<ul", "<figure")) else f"<p>{p}</p>")) for p in x['body'])}{steps_html}{tool_html}</section>
+<section class="art">{banner}{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith(("<ul", "<figure")) else f"<p>{p}</p>")) for p in x['body'])}{steps_html}{tool_html}{prijs_cta}</section>
 {faq_html}<section class="art"><div class="byline"><img src="/assets/img/roy.jpg" alt="Roy van Hees" width="72" height="72" loading="lazy"><p><strong>Geschreven door <a href="/over-ons/">Roy van Hees</a></strong>, oprichter van Boldframe. Hij werkt al elf jaar in de e-commerce en doet tegenwoordig vooral onderzoek en A/B-tests voor webshops.</p></div></section>{build_signup()}'''
     desc = x["dek"] if len(x["dek"]) <= 160 else x["dek"][:157].rsplit(" ", 1)[0] + "…"
     return page(x["title"], desc, f"/voorbeeld/{slug}/" if preview else f"/insights/{slug}/", body, schema, noindex=preview)
@@ -1850,6 +1863,7 @@ def build_home():
 <section><h2 data-reveal>Cases</h2><p class="lead" data-reveal>Open een case om te zien wat we testten, waarom, en wat het opleverde. <a href="/cases/">Alle cases →</a></p><ul class="list">{case_rows}</ul></section>
 {build_testimonials()}
 {build_branches_section()}
+<section><h2 data-reveal>Prijzen</h2><p class="lead" data-reveal>Een vast bedrag per maand, maandelijks opzegbaar, vanaf {eur_nl(PRIJS["start"])}. <a href="/prijzen/">Bekijk de drie niveaus →</a></p></section>
 <section><h2 data-reveal>Insights</h2><p class="lead" data-reveal>Wat we zien gebeuren in de markt, met een tool om direct mee aan de slag te gaan. <a href="/insights/">Alle insights →</a></p><ul class="insight-list">{insight_rows}</ul></section>{build_signup()}'''
     return page("Van kliks naar klanten", "Data-gedreven conversie-optimalisatie voor MKB-webshops. Boldframe dicht conversie-lekken op basis van A/B-tests, niet op onderbuikgevoel.", "/", body)
 
@@ -1870,6 +1884,7 @@ def build_llms():
     base = SITE_URL.rstrip("/")
     lines = ["# Boldframe", "", "> Boldframe doet data-gedreven conversie-optimalisatie (CRO) met A/B-tests voor webshops, gevestigd in Maassluis. Oprichter: Roy van Hees.", "", "## Pagina's",
              f"- [Diensten]({base}/diensten/): het Webshop Groei-Traject en veelgestelde vragen",
+             f"- [Prijzen]({base}/prijzen/): drie niveaus met een vast maandbedrag, maandelijks opzegbaar",
              f"- [Werkwijze]({base}/werkwijze/): onderzoek, hypothese, A/B-test en implementatie",
              f"- [Cases]({base}/cases/): resultaten van Ecodor, Bidet.nl, Petite Zara en Schuurman, uitgedrukt in multipliers",
              f"- [Onderzoek]({base}/onderzoek/): de onderzoeksmethoden van Boldframe",
@@ -1883,6 +1898,7 @@ def build_llms():
     en = lambda pth: base + i18n.en_path(pth)
     lines += ["", "# Boldframe (English)", "", "> Boldframe does data-driven conversion optimisation (CRO) with A/B tests for online stores, based in Maassluis, the Netherlands. Founder: Roy van Hees. The English version of this site lives under /en/.", "", "## Pages",
               f"- [Services]({en('/diensten/')}): the Online Store Growth Programme and frequently asked questions",
+              f"- [Pricing]({en('/prijzen/')}): three levels with a fixed monthly fee, cancellable monthly",
               f"- [Process]({en('/werkwijze/')}): research, hypothesis, A/B test and implementation",
               f"- [Cases]({en('/cases/')}): results for Ecodor, Bidet.nl, Petite Zara and Schuurman, expressed as multipliers",
               f"- [Research]({en('/onderzoek/')}): Boldframe’s research methods",
@@ -1916,6 +1932,7 @@ def build_diensten():
 {onderzoek_tags_html()}
 <section><h2 data-reveal>Onze werkwijze</h2><p class="lead" data-reveal>Van vermoeden naar bewijs, in vier stappen — dezelfde stappen die je terugziet in elke testtijdlijn bij onze <a href="/cases/">cases</a>. <a href="/werkwijze/">Lees de volledige werkwijze →</a></p>
 <ul class="steps">{steps_html}</ul></section>
+<section><h2 data-reveal>Wat kost het?</h2><p class="lead" data-reveal style="max-width:66ch">Een vast bedrag per maand, maandelijks opzegbaar, vanaf {eur_nl(PRIJS["start"])}. Drie niveaus, afhankelijk van het aantal bestellingen van je webshop. <a href="/prijzen/">Bekijk wat je krijgt →</a></p></section>
 <section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>'''
     return page(
         "Diensten",
@@ -1923,6 +1940,112 @@ def build_diensten():
         "/diensten/",
         body,
         faq_schema(DIENSTEN_FAQ),
+    )
+
+
+PRIJZEN_ALLE = [
+    "Minimaal 500 bestellingen per maand. Daaronder kun je niet betrouwbaar testen. Dan geven we je liever advies zonder tests.",
+    "Maandelijks opzegbaar.",
+    "Een kennismaking waarin we ook kijken of experimenteren bij je past, en hoe je met je eigen klanten omgaat.",
+    "Testafspraken vooraf: hoe zeker we willen zijn, hoe lang een test loopt en welk effect we met jouw verkeer kunnen meten.",
+    "Een steekproefberekening met je eigen cijfers vóór de start.",
+    "We rapporteren pas als de data klopt, na een vertrouwenscheck.",
+    "Je testtool en je testgeschiedenis staan op jouw naam.",
+    "Ook de tests zonder winnaar staan in het rapport, met wat we ervan leren.",
+    "Ervaring van klanten meten we mee: een Customer Effort Score en NPS in de survey, naast omzet.",
+    "De eerste gevalideerde winnaar komt meestal na 2 tot 4 maanden. In de eerste weken krijg je al klantinzichten en directe verbeteringen uit het onderzoek.",
+]
+
+PRIJZEN_TIERS = [
+    {"key": "partner", "name": "Partner", "fit": "Voor grotere shops (richtlijn: vanaf ongeveer 5.000 bestellingen per maand) die experimenteren tot de kern van hun groei willen maken.",
+     "lead": "Alles uit Groei, en daarnaast:", "items": [
+        "4 tot 6 tests per maand, afhankelijk van verkeer.",
+        "Wekelijks een vast overleg van 45 minuten.",
+        "Rechtstreekse lijn: we reageren op werkdagen binnen twee uur.",
+        "Elk kwartaal komen we een dag bij je langs: je team, je magazijn, je klantenservice.",
+        "Tien klantgesprekken per kwartaal en een usability-test waarbij je team live meekijkt.",
+        "Alle inzichten vertalen we naar je marketing, samen met je inhouse marketingteam of in direct overleg met je externe marketingpartner, zodat we samen, mede door de inzichten, tot een beter resultaat komen.",
+        "Gesprekken met ervaren CRO-specialisten (onder meer via GrowthMentor en LinkedIn) die meekijken naar jouw case.",
+        "Een AI-kennisbank die we samen met je opbouwen. Je team stelt er via een chat vragen aan en krijgt antwoord op basis van alle learnings uit onderzoek en tests, voor productontwikkeling, inkoop en marketing. Ontbreekt er informatie of is een antwoord onbevredigend, dan doen we onderzoek zodat we de juiste datapunten hebben.",
+        "Rapportage per rol (eigenaar, marketeer, e-commercemanager, directie), met de uitslag in één zin bovenaan.",
+        "Een kwartaalpresentatie van de resultaten aan je hele team.",
+        "Een jaarlijkse strategiedag voor het komende jaar.",
+        "We bellen je na elke test, ook als er geen winnaar is.",
+        "Beschikbaar voor maximaal twee klanten tegelijk.",
+    ]},
+    {"key": "groei", "name": "Groei", "fit": "Voor webshops met 1.000 bestellingen per maand of meer die doorlopend willen testen en leren.",
+     "lead": "", "items": [
+        "3 tot 4 tests per maand, afhankelijk van verkeer, gericht op de thema’s die in je shop spelen. We zoeken tests met hoge impact die die thema’s direct aanpakken, geen losse trucjes.",
+        "We bepalen samen concrete en realistische doelen voor je webshop en stellen een plan op om ze te halen (een doelenboom), elk jaar opnieuw herijkt.",
+        "Doorlopend onderzoek naar je klanten. We bouwen en implementeren de winnaars.",
+        "We bepalen samen hoeveel risico je wilt nemen, en dus hoeveel kleine, grotere en gedurfde tests we doen.",
+        "Bij elke update één inzicht buiten de site, voor marketing, inkoop of klantenservice.",
+        "Een CRO-dashboard met wat het programma je oplevert, dat we samen met je opbouwen.",
+        "Een workshop experimenteren voor je team in de eerste maand, en een ideeënkanaal waar je team zelf testideeën aandraagt.",
+        "Elk jaar een grotere onderzoeksronde: 5 tot 8 klantgesprekken en een usability-test.",
+        "Tweewekelijks overleg, reactie binnen één werkdag.",
+    ]},
+    {"key": "start", "name": "Start", "fit": "Voor webshops met 500 tot 1.000 bestellingen per maand die met een goed fundament willen beginnen.",
+     "lead": "", "items": [
+        "1 tot 2 tests per maand, afhankelijk van verkeer, elk gebaseerd op onderzoek. Is er te weinig verkeer voor een betrouwbare test, dan kiezen we voor grotere tests en meer onderzoek.",
+        "Een goed fundament in de eerste maand: datacheck, analyse van je site, vergelijking met concurrenten en een eerste doelenboom.",
+        "Klantonderzoek met een koopmotieven-survey en een funnelbreakdown op basis van heatmaps en opnames.",
+        "Kleine verbeteringen die uit het onderzoek volgen voeren we direct door.",
+        "Na elke test een bericht met het resultaat en de learning, elk kwartaal een rapport en maandelijks een kort overleg.",
+        "Een ideeënkanaal waar je team testideeën aandraagt.",
+        "Reactie binnen drie werkdagen.",
+        "Doorgroeien naar Groei kan elke maand, zonder opnieuw te beginnen: onderzoek en testgeschiedenis blijven van jou.",
+    ]},
+]
+
+PRIJZEN_FAQ = [
+    ("Garanderen jullie een stijging?", "Nee, dat kan niemand eerlijk beloven. Wat we wel garanderen: elke wijziging is gebaseerd op onderzoek en een test, en je weet elke maand waar het geld naartoe ging."),
+    ("Wat als een test geen winnaar oplevert?", "Dan weten we iets wat we eerst niet wisten en bouwen we daarop door. Een test zonder winnaar is geen mislukking maar nieuw onderzoek. Hij staat gewoon in het rapport, met wat we ervan leren."),
+    ("Waarom minimaal 500 bestellingen per maand?", "Met minder verkeer duurt een test maanden en is de uitkomst onbetrouwbaar. Dan geven we je liever advies zonder tests, en helpen we je groeien naar het punt waarop testen wel zin heeft."),
+    ("Wanneer zie ik de eerste resultaten?", "De eerste weken leveren klantinzichten en directe verbeteringen uit het onderzoek op. De eerste gevalideerde winnaar komt meestal na 2 tot 4 maanden, afhankelijk van je verkeer en de looptijd per test."),
+    ("Kan ik maandelijks opzeggen?", "Ja. Stopt de samenwerking, dan dragen we al je onderzoek, inzichten en testresultaten netjes aan je over."),
+    ("Wat doen jullie niet?", "We optimaliseren niet met nep-urgentie, nep-schaarste of andere trucjes die het conversieratio kunstmatig laten stijgen. Zie het blok Zo testen wij hierboven."),
+]
+
+
+def prijzen_tier_html(t, i):
+    lis = "".join(f"<li>{x}</li>" for x in t["items"])
+    lead = f'<p class="tkick">{t["lead"]}</p>' if t["lead"] else ""
+    feat = " feat" if t["key"] == "groei" else ""
+    return (f'<div class="tier{feat}" data-reveal style="--d:{i}"><h3>{t["name"]}</h3>'
+            f'<p class="tprice">{eur_nl(PRIJS[t["key"]])} <small>per maand</small></p><p class="tfit">{t["fit"]}</p>{lead}'
+            f'<ul class="ticks">{lis}</ul><a class="btn" href="#afspraak">Plan een kennismaking</a></div>')
+
+
+def build_prijzen():
+    tiers = "".join(prijzen_tier_html(t, i) for i, t in enumerate(PRIJZEN_TIERS))
+    alle = "".join(f"<li>{x}</li>" for x in PRIJZEN_ALLE)
+    faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in PRIJZEN_FAQ)
+    body = f'''<header class="hero">{HERO_BG}<h1 class="case">Vast bedrag, geen verrassingen.</h1><p>Drie niveaus voor webshops die serieus willen experimenteren. Je betaalt een vast bedrag per maand, maandelijks opzegbaar. Daarvoor onderzoeken we je klanten, testen we wat daaruit komt en voeren we de winnaars door.</p><a class="btn" href="#afspraak">Plan een kennismaking</a></header>
+<section><h2 data-reveal>Zo testen wij</h2>
+<p class="lead" data-reveal style="max-width:66ch">Wij optimaliseren je webshop niet met trucjes. Je krijgt van ons geen aftelbalken die niet kloppen, geen “1000+ keer bekeken” en geen “nog maar 1 op voorraad” als dat niet waar is. Echte voorraadinformatie mag natuurlijk wel.</p>
+<p class="lead" data-reveal style="max-width:66ch">Wij geloven dat een prettige ervaring ervoor zorgt dat klanten terugkomen en je aanbevelen. Elke test komt voort uit onderzoek naar jouw klanten, en we sturen niet op een cijfer dat alleen mooi oogt. Een test die misleidt voeren we niet uit, ook niet als je erom vraagt.</p></section>
+<section><h2 data-reveal>Kies je niveau</h2><p class="lead" data-reveal style="max-width:66ch">Het aantal bestellingen per maand bepaalt welk niveau past, omdat dat bepaalt welk effect we betrouwbaar kunnen meten. Alle bedragen zijn exclusief btw.</p>
+<div class="tiers">{tiers}</div></section>
+<section><h2 data-reveal>Voor alle niveaus</h2><ul class="ticks wide" data-reveal>{alle}</ul></section>
+<section><h2 data-reveal>Van jou, ook als we stoppen</h2>
+<p class="lead" data-reveal style="max-width:66ch">Alles wat we voor je ontdekken is en blijft van jou: het onderzoek, de inzichten, de testresultaten en je testgeschiedenis. Stopt de samenwerking, om welke reden dan ook, dan dragen we alles netjes aan je over. Kennis gaat nooit verloren.</p>
+<p data-reveal style="max-width:66ch;color:var(--muted)">Onze eigen werkwijze en templates blijven van Boldframe. Anonieme learnings die niet naar jou herleidbaar zijn mogen we delen, tenzij je dat liever niet wilt.</p></section>
+<section><h2 data-reveal>Verdient het zich terug?</h2><p class="lead" data-reveal style="max-width:66ch">Vul je eigen cijfers in en zie hoeveel extra marge een niveau nodig heeft om zichzelf terug te verdienen. Dat is een rekensom, geen belofte.</p>
+<div class="tool" id="prijs-tool"><h4>Tool: verdient een programma zich terug?</h4><p class="tdesc">De beginwaarden zijn een voorbeeld, geen klantdata.</p>
+<label for="prijs-ord">Bestellingen per maand</label><input type="number" id="prijs-ord" min="0" value="1200">
+<label for="prijs-aov">Gemiddelde bestelwaarde (€)</label><input type="number" id="prijs-aov" min="0" value="80">
+<label for="prijs-marge">Brutomarge (%)</label><input type="number" id="prijs-marge" min="1" max="100" value="40">
+<label for="prijs-pak">Niveau</label><select id="prijs-pak"><option value="{PRIJS["start"]}">Start ({eur_nl(PRIJS["start"])} per maand)</option><option value="{PRIJS["groei"]}" selected>Groei ({eur_nl(PRIJS["groei"])} per maand)</option><option value="{PRIJS["partner"]}">Partner ({eur_nl(PRIJS["partner"])} per maand)</option></select>
+<div class="tool-out" id="prijs-out" aria-live="polite"></div></div></section>
+<section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>
+<section><h2 data-reveal>Past dit bij je webshop?</h2><p class="lead" data-reveal style="max-width:66ch">Plan een kennismaking van 30 minuten. We kijken samen naar je verkeer, je doelen en welk niveau past, en of experimenteren bij je past.</p><p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>'''
+    return page(
+        "Prijzen",
+        f"Vaste maandbedragen voor een onderzoeks- en testprogramma voor je webshop: Start {eur_nl(PRIJS['start'])}, Groei {eur_nl(PRIJS['groei'])} en Partner {eur_nl(PRIJS['partner'])} per maand, maandelijks opzegbaar.",
+        "/prijzen/",
+        body,
+        faq_schema(PRIJZEN_FAQ),
     )
 
 
@@ -2013,7 +2136,7 @@ def build_privacy():
 
 def build_sitemap():
     base = SITE_URL.rstrip("/")
-    paths = ["/", "/cases/", "/diensten/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/"]
+    paths = ["/", "/cases/", "/diensten/", "/prijzen/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/"]
     paths += [f"/cases/{slug}/" for slug in CASES]
     paths += [f"/insights/{slug}/" for slug in LIVE_ORDER]
     urls = []
@@ -2382,6 +2505,7 @@ def main():
             i18n.SLUGS[f"/voorbeeld/{slug}/"] = "/en/preview/" + en_nl.rstrip("/").rsplit("/", 1)[1] + "/"
         write(f"/voorbeeld/{slug}/", build_insight(slug, INSIGHTS[slug], preview=True))
     write("/diensten/", build_diensten())
+    write("/prijzen/", build_prijzen())
     write("/werkwijze/", build_werkwijze())
     write("/onderzoek/", build_onderzoek())
     write("/onderzoek/7e-scan/", build_7e())

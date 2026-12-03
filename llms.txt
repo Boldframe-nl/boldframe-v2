@@ -4,6 +4,7 @@
 
 ## Pagina's
 - [Diensten](https://boldframe.nl/diensten/): het Webshop Groei-Traject en veelgestelde vragen
+- [Prijzen](https://boldframe.nl/prijzen/): drie niveaus met een vast maandbedrag, maandelijks opzegbaar
 - [Werkwijze](https://boldframe.nl/werkwijze/): onderzoek, hypothese, A/B-test en implementatie
 - [Cases](https://boldframe.nl/cases/): resultaten van Ecodor, Bidet.nl, Petite Zara en Schuurman, uitgedrukt in multipliers
 - [Onderzoek](https://boldframe.nl/onderzoek/): de onderzoeksmethoden van Boldframe
@@ -38,6 +39,7 @@
 
 ## Pages
 - [Services](https://boldframe.nl/en/services/): the Online Store Growth Programme and frequently asked questions
+- [Pricing](https://boldframe.nl/en/pricing/): three levels with a fixed monthly fee, cancellable monthly
 - [Process](https://boldframe.nl/en/process/): research, hypothesis, A/B test and implementation
 - [Cases](https://boldframe.nl/en/cases/): results for Ecodor, Bidet.nl, Petite Zara and Schuurman, expressed as multipliers
 - [Research](https://boldframe.nl/en/research/): Boldframe’s research methods
