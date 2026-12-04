@@ -507,15 +507,19 @@ document.addEventListener("pointermove", (e) => {
       const margin = o * a * m / 100;
       const need = fee / margin * 100;
       const extraOrders = fee / (a * m / 100);
+      const w = Math.max(1, Math.ceil(need / 3));
+      const wTxt = T(w + (w === 1 ? " winnaar" : " winnaars"), w + (w === 1 ? " winner" : " winners"));
+      const stack = T(" Een winnaar werkt elke maand door, dus de effecten stapelen zich op.", " A winner keeps paying off every month, so the effects stack up.");
       let verdict;
-      if (need <= 5) verdict = T("Dat is een bescheiden verbetering: realistisch zodra een paar wijzigingen werken.", "That is a modest improvement: realistic once a few changes work.");
-      else if (need <= 10) verdict = T("Dat is ambitieus: het programma moet een paar goede wijzigingen opleveren.", "That is ambitious: the programme has to deliver a few good changes.");
-      else verdict = T("Dat is krap. We bespreken graag eerlijk of een lager niveau of eerst meer groei beter past.", "That is tight. We are happy to discuss honestly whether a lower level or growing first is a better fit.");
+      if (need <= 3) verdict = T("Dat is goed haalbaar: één winnaar van ongeveer +3% is al genoeg." + stack, "That is very achievable: a single winner of about +3% is enough." + stack);
+      else if (need <= 7) verdict = T("Dat is goed haalbaar: ongeveer <strong>" + wTxt + "</strong> van +3% brengen je er." + stack, "That is very achievable: about <strong>" + wTxt + "</strong> of +3% get you there." + stack);
+      else if (need <= 10) verdict = T("Dat is haalbaar, maar vraagt <strong>" + wTxt + "</strong> van +3% of een paar sterkere winnaars." + stack, "That is achievable, but takes <strong>" + wTxt + "</strong> of +3% or a few stronger winners." + stack);
+      else verdict = T("Dat is krap: <strong>" + wTxt + "</strong> van +3%. We bespreken graag eerlijk of een lager niveau of eerst meer groei beter past.", "That is tight: <strong>" + wTxt + "</strong> of +3%. We are happy to discuss honestly whether a lower level or growing first is a better fit.");
       let msg = T(
         "Je brutomarge is ongeveer <strong>" + eur(margin) + "</strong> per maand. Het niveau <strong>" + names[sel.value] + "</strong> kost <strong>" + eur(fee) + "</strong> per maand. Om dat terug te verdienen heb je ongeveer <strong>" + nl(need, 1) + "% extra marge</strong> nodig, ongeveer <strong>" + nl(extraOrders) + " extra bestellingen</strong> per maand.<br>" + verdict,
         "Your gross margin is about <strong>" + eur(margin) + "</strong> per month. The <strong>" + names[sel.value] + "</strong> level costs <strong>" + eur(fee) + "</strong> per month. To earn that back you need about <strong>" + nl(need, 1) + "% extra margin</strong>, roughly <strong>" + nl(extraOrders) + " extra orders</strong> per month.<br>" + verdict);
       if (sel.value !== sug) msg += T("<br>Let op: bij dit aantal bestellingen past <strong>" + names[sug] + "</strong> het best.", "<br>Note: at this number of orders <strong>" + names[sug] + "</strong> fits best.");
-      out.innerHTML = msg + "<br><small>" + T("Indicatief. We beloven geen stijging: een goede wijziging levert vaak enkele procenten op en lang niet elke test wint. Rekent met dezelfde marge op extra omzet.", "Indicative. We do not promise an increase: a good change often delivers a few percent and far from every test wins. Assumes the same margin on extra revenue.") + "</small>";
+      out.innerHTML = msg + "<br><small>" + T("Indicatief, met +3% per winnaar als aanname. We beloven geen stijging: lang niet elke test wint. Rekent met dezelfde marge op extra omzet.", "Indicative, assuming +3% per winner. We do not promise an increase: far from every test wins. Assumes the same margin on extra revenue.") + "</small>";
     };
     sel.addEventListener("change", () => { manual = true; update(); });
     ["prijs-ord", "prijs-aov", "prijs-marge"].forEach((i) => document.getElementById(i).addEventListener("input", update));
