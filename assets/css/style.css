@@ -414,3 +414,19 @@ ul.ticks li{position:relative;padding-left:26px;margin:0 0 10px;font-size:15.5px
 ul.ticks li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:5px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
 ul.ticks.wide{max-width:76ch;margin-top:12px}
 ul.ticks.wide li{font-size:17px}
+
+/* ---- Partner-traject (16 weken) ---- */
+.tj-need{border-left:4px solid var(--blue);padding:4px 0 4px 20px;margin:22px 0 18px;max-width:70ch}
+.tj-need h3{margin:0 0 10px;font-size:18px;font-stretch:108%}
+.tj-need ul.ticks{margin:0}
+ol.traj{list-style:none;margin:26px 0 0;padding:0 0 0 38px;position:relative}
+ol.traj::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:3px;background:var(--blue);opacity:.35}
+.tj{position:relative;padding:0 0 34px;max-width:72ch}
+.tj::before{content:attr(data-n);position:absolute;left:-38px;top:0;width:27px;height:27px;border-radius:50%;background:var(--blue);color:var(--onblue);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.tj-wk{display:block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--blue)}
+.tj h3{margin:2px 0 10px;font-size:clamp(20px,3vw,26px);font-stretch:108%;font-weight:900}
+.tj ul.ticks{margin:0 0 14px}
+.tj-bar{display:flex;height:22px;max-width:420px;border:2px solid var(--blue);border-radius:4px;overflow:hidden;background:var(--bg)}
+.tj-bar .w{display:block;height:100%;background:var(--blue)}
+.tj-role{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.tj-role strong{color:var(--ink)}

@@ -1409,8 +1409,8 @@ DIENSTEN_FAQ = [
 ]
 
 OVER_ONS_STATS = [
-    (20, "+", "Webshops geholpen met data-gedreven conversie-optimalisatie"),
-    (5, "", "Nieuwe shops per maand, bewust — voor diepgang in plaats van volume"),
+    (25, "+", "Webshops geholpen met onderzoek, nieuwbouw en conversie-optimalisatie"),
+    (3, "", "Nieuwe shops per maand, bewust — voor diepgang in plaats van volume"),
 ]
 
 # Uitgebreide versie van de 4 stappen, voor de aparte Werkwijze-pagina.
@@ -1922,7 +1922,7 @@ def build_diensten():
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in DIENSTEN_FAQ)
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Conversie-optimalisatie, geen giswerk.</h1><p>Je advertenties trekken bezoekers, maar als je landingspagina's en checkout ze niet vasthouden, betaal je voor verkeer dat nooit klant wordt. Wij herstellen die correlatie tussen advertentie en landingspagina met data-gedreven A/B-tests.</p></header>
 <section><h2 data-reveal>Het Webshop Groei-Traject</h2><p class="lead" data-reveal>Meer rendement uit de bezoekers die je al hebt. Een hoge klikfrequentie is waardeloos als je checkout de verkoop blokkeert. Daarom onderzoeken we wat bezoekers echt tegenhoudt en meten we het effect van elke aanpassing met A/B-tests.</p>
-<div class="facts"><div data-reveal style="--d:0"><h3>Aanpak</h3><p>Onderzoek, A/B-tests en implementatie in één traject.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>Gratis website scan binnen 48 uur.</p></div><div data-reveal style="--d:2"><h3>Capaciteit</h3><p>Maximaal 5 nieuwe shops per maand, voor diepgang per klant.</p></div></div>
+<div class="facts"><div data-reveal style="--d:0"><h3>Aanpak</h3><p>Onderzoek, A/B-tests en implementatie in één traject.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>Gratis website scan binnen 48 uur.</p></div><div data-reveal style="--d:2"><h3>Capaciteit</h3><p>Maximaal 3 nieuwe shops per maand, voor diepgang per klant.</p></div></div>
 <p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></p></section>
 {build_branches_section(id_attr="")}
 <section><h2 data-reveal>Voor wie dit werkt</h2><p class="lead" data-reveal style="max-width:66ch">Wij werken met een doorlopend testprogramma: geen losse optimalisaties, maar een reeks onderbouwde experimenten die samen een strategie vormen. Dat werkt voor webshops met genoeg verkeer om betrouwbaar te testen, en die bereid zijn te leren van elke uitkomst, ook als een test verliest.</p>
@@ -1960,6 +1960,7 @@ PRIJZEN_TIERS = [
     {"key": "partner", "name": "Partner", "fit": "Voor grotere shops (richtlijn: vanaf ongeveer 5.000 bestellingen per maand) die experimenteren tot de kern van hun groei willen maken.",
      "lead": "Alles uit Groei, en daarnaast:", "items": [
         "4 tot 6 tests per maand, afhankelijk van verkeer.",
+        "In 16 weken bouwen we samen je eigen experimenteersysteem op, zodat je team zelf kan testen. Daarna blijven we meekijken als kwaliteitscontrole. Je ziet de stappen hieronder.",
         "Wekelijks een vast overleg van 45 minuten.",
         "Rechtstreekse lijn: we reageren op werkdagen binnen twee uur.",
         "Elk kwartaal komen we een dag bij je langs: je team, je magazijn, je klantenservice.",
@@ -2008,6 +2009,57 @@ PRIJZEN_FAQ = [
 ]
 
 
+PRIJZEN_TRAJECT_NEED = [
+    "Een vaste interne eigenaar van het programma, als primair contactpersoon, die deze werkwijze volledig omarmt.",
+    "De bereidheid om te leren dat veel tests niet slagen. Slagen ze wel, dan levert dat direct geld op, en ook van tests die falen leren we.",
+    "Ruimte voor meerdere gesprekken en bijsturing. Zo’n omslag in denken landt niet in één sessie.",
+]
+
+# (label, titel, punten, aandeel van het werk door Boldframe in %, rolregel)
+PRIJZEN_TRAJECT = [
+    ("Week 1 tot 4", "Fundament en eerste tests", [
+        "Datacheck, testsetup en doelenboom, met de tooling op jouw naam.",
+        "Meteen een paar eenvoudige tests, om te zien of de opzet klopt, of de uitslagen betrouwbaar zijn en hoe een uitslag eruitziet.",
+        "Een eerste gesprek over omgaan met uitslagen: veel tests slagen niet, en dat is nieuwe kennis.",
+    ], 90, "Wij doen het, jullie kijken mee."),
+    ("Week 5 tot 8", "Wij testen, jullie leren mee", [
+        "Klantonderzoek, thema’s en een geprioriteerde lijst met testideeën.",
+        "Jullie eigenaar schuift aan bij het prioriteren, analyseren en vastleggen van elke test.",
+        "We bespreken de eerste uitslagen samen, ook de verliezers.",
+    ], 70, "Wij bouwen en draaien, jullie denken mee."),
+    ("Week 9 tot 12", "Jullie testen, wij coachen", [
+        "Jullie eigenaar zet tests op en lanceert ze.",
+        "Wij controleren elke uitslag met de vertrouwenscheck voordat je hem gelooft.",
+        "Een workshop voor je team en een ideeënkanaal, zodat meer mensen ideeën aandragen.",
+    ], 35, "Jullie doen het, wij coachen."),
+    ("Week 13 tot 16", "Jullie leiden, wij controleren", [
+        "Jullie leiden het programma: prioriteren, testen, analyseren en rapporteren.",
+        "Wij doen alleen de kwaliteitscontrole.",
+        "De overdracht: testdatabase, testregels, templates, rapportages, inzichten en testgeschiedenis. Alles is van jou.",
+    ], 10, "Jullie leiden, wij kijken mee."),
+    ("Daarna", "Begeleiding als kwaliteitscontrole", [
+        "Elk kwartaal een review van je programma: opzet, uitslagen en besluiten.",
+        "We controleren uitslagen voordat je ze gelooft en sturen bij waar nodig.",
+        "Hoe vaak en onder welke afspraken we dit doen, leggen we vooraf vast.",
+    ], 5, "Jullie draaien het, wij borgen de kwaliteit."),
+]
+
+
+def prijzen_traject_html():
+    need = "".join(f"<li>{x}</li>" for x in PRIJZEN_TRAJECT_NEED)
+    items = ""
+    for i, (wk, t, punten, wij, rol) in enumerate(PRIJZEN_TRAJECT):
+        lis = "".join(f"<li>{x}</li>" for x in punten)
+        items += (f'<li class="tj" data-n="{i + 1}" data-reveal style="--d:{i}"><span class="tj-wk">{wk}</span><h3>{t}</h3><ul class="ticks">{lis}</ul>'
+                  f'<div class="tj-bar" role="img" aria-label="Boldframe doet ongeveer {wij} procent van het werk, jouw team ongeveer {100 - wij} procent"><span class="w" style="width:{wij}%"></span></div>'
+                  f'<p class="tj-role"><strong>{rol}</strong> Wij ongeveer {wij}%, jullie ongeveer {100 - wij}%.</p></li>')
+    return (f'''<section><h2 data-reveal>Partner: in 16 weken naar een eigen experimenteersysteem</h2>
+<p class="lead" data-reveal style="max-width:66ch">Bij Partner zetten we niet alleen experimenten voor je op. We bouwen samen een systeem waarmee je team zelf experimenten opzet, prioriteert, analyseert en vastlegt. Dat is meer dan tooling: het is een andere manier van werken.</p>
+<div class="tj-need" data-reveal><h3>Wat we daarvoor van je vragen</h3><ul class="ticks">{need}</ul></div>
+<p data-reveal style="max-width:66ch;color:var(--muted)">De balk onder elke stap toont wie het meeste werk doet: blauw is Boldframe, wit is jouw team. De percentages zijn indicatief.</p>
+<ol class="traj">{items}</ol></section>''')
+
+
 def prijzen_tier_html(t, i):
     lis = "".join(f"<li>{x}</li>" for x in t["items"])
     lead = f'<p class="tkick">{t["lead"]}</p>' if t["lead"] else ""
@@ -2034,6 +2086,7 @@ def build_prijzen():
 <p data-reveal style="max-width:66ch;color:var(--muted)">Heb je minder dan 500 bestellingen per maand, dan kun je niet betrouwbaar testen. Dan werken we met onderzoek en voeren we direct door, en meten we vooraf en achteraf als indicatie.</p></section>
 <section><h2 data-reveal>Kies je niveau</h2><p class="lead" data-reveal style="max-width:66ch">Het aantal bestellingen per maand bepaalt welk niveau past, omdat dat bepaalt welk effect we betrouwbaar kunnen meten. Alle bedragen zijn exclusief btw.</p>
 <div class="tiers">{tiers}</div></section>
+{prijzen_traject_html()}
 <section><h2 data-reveal>Voor alle niveaus</h2><ul class="ticks wide" data-reveal>{alle}</ul></section>
 <section><h2 data-reveal>Van jou, ook als we stoppen</h2>
 <p class="lead" data-reveal style="max-width:66ch">Alles wat we voor je ontdekken is en blijft van jou: het onderzoek, de inzichten, de testresultaten en je testgeschiedenis. Stopt de samenwerking, om welke reden dan ook, dan dragen we alles netjes aan je over. Kennis gaat nooit verloren.</p>
