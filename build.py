@@ -2094,6 +2094,13 @@ def build_prijzen():
 <section><h2 data-reveal>Van jou, ook als we stoppen</h2>
 <p class="lead" data-reveal style="max-width:66ch">Alles wat we voor je ontdekken is en blijft van jou: het onderzoek, de inzichten, de testresultaten en je testgeschiedenis. Stopt de samenwerking, om welke reden dan ook, dan dragen we alles netjes aan je over. Kennis gaat nooit verloren.</p>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Onze eigen werkwijze en templates blijven van Boldframe. Anonieme learnings die niet naar jou herleidbaar zijn mogen we delen, tenzij je dat liever niet wilt.</p></section>
+<section><h2 data-reveal>Wat onze tests tot nu toe opleverden</h2><p class="lead" data-reveal style="max-width:66ch">De rekenhulp hieronder is een rekensom. Dit zijn de uitslagen die we zelf hebben gepubliceerd, bij een webshop voor huisdierproducten en een webshop voor dierenvoeding.</p>
+<div class="facts proof" data-reveal>
+<div><h3>+10,5%</h3><p>Mediaan van de omzet per bezoeker bij onze zeven gepubliceerde winnaars. Het bereik loopt van +2,6% tot +49,9%.</p></div>
+<div><h3>3 van de 5</h3><p>Afgeronde tests bij de webshop voor dierenvoeding werden een winnaar. Bij de huisdiershop is de winrate over 20 tests 45%, waarvan een deel nog loopt.</p></div>
+<div><h3>-10,9% tot -27%</h3><p>Omzet per bezoeker bij drie verliezers: een sticky add-to-cart-balk, een opgeschoonde categoriepagina en groene tekstlinks. Dankzij de test gingen ze niet live.</p></div>
+</div>
+<p data-reveal style="max-width:66ch;color:var(--muted)">Lees dit voorzichtig. Het zijn uitslagen binnen de test, vaak met een zekerheid van 90 tot 95%, en het effect van een winnaar kan in de praktijk lager uitvallen. Een winnaar bij de ene shop kan bij de andere verliezen. Daarom gaat de rekenhulp uit van slechts +3% per winnaar, en beloven we geen stijging. <a href="/cases/ecodor/">Bekijk alle uitslagen in de Ecodor-case</a>.</p></section>
 <section><h2 data-reveal>Verdient het zich terug?</h2><p class="lead" data-reveal style="max-width:66ch">Vul je eigen cijfers in en zie hoeveel extra marge een niveau nodig heeft om zichzelf terug te verdienen. Dat is een rekensom, geen belofte.</p>
 <div class="tool" id="prijs-tool"><h4>Tool: verdient een programma zich terug?</h4><p class="tdesc">De beginwaarden zijn een voorbeeld, geen klantdata.</p>
 <label for="prijs-ord">Bestellingen per maand</label><input type="number" id="prijs-ord" min="0" value="1200">
