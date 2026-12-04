@@ -1961,6 +1961,7 @@ PRIJZEN_TIERS = [
      "lead": "Alles uit Groei, en daarnaast:", "items": [
         "4 tot 6 tests per maand, afhankelijk van verkeer.",
         "In 16 weken bouwen we samen je eigen experimenteersysteem op, zodat je team zelf kan testen. Daarna blijven we meekijken als kwaliteitscontrole. Je ziet de stappen hieronder.",
+        "Dit traject duurt vier maanden en kost in totaal €26.000 (vier maandelijkse termijnen van €6.500). Daarna kun je door voor €1.250 per maand.",
         "Wekelijks een vast overleg van 45 minuten.",
         "Rechtstreekse lijn: we reageren op werkdagen binnen twee uur.",
         "Elk kwartaal komen we een dag bij je langs: je team, je magazijn, je klantenservice.",
@@ -2000,6 +2001,7 @@ PRIJZEN_TIERS = [
 ]
 
 PRIJZEN_FAQ = [
+    ("Waarom betaal ik bij Partner hetzelfde als jullie minder zelf doen?", "Het bedrag blijft gelijk omdat onze begeleiding intensief blijft. Het werk verschuift, het resultaat niet: er worden nog steeds 4 tot 6 tests per maand gedraaid, jullie eigenaar voert ze uit en wij sturen bij, controleren elke uitslag en bouwen de kennisbank op. Je betaalt voor een volwaardig programma dat na 16 weken van jullie is."),
     ("Garanderen jullie een stijging?", "Nee, dat kan niemand eerlijk beloven. Wat we wel garanderen: elke wijziging is gebaseerd op onderzoek en een test, en je weet elke maand waar het geld naartoe ging."),
     ("Wat als een test geen winnaar oplevert?", "Dan weten we iets wat we eerst niet wisten en bouwen we daarop door. Een test zonder winnaar is geen mislukking maar nieuw onderzoek. Hij staat gewoon in het rapport, met wat we ervan leren."),
     ("Waarom minimaal 500 bestellingen per maand?", "Met minder verkeer duurt een test maanden en is de uitkomst onbetrouwbaar. Dan geven we je liever advies zonder tests, en helpen we je groeien naar het punt waarop testen wel zin heeft."),
@@ -2030,6 +2032,7 @@ PRIJZEN_TRAJECT = [
     ("Week 9 tot 12", "Jullie testen, wij coachen", [
         "Jullie eigenaar zet tests op en lanceert ze.",
         "Wij controleren elke uitslag met de vertrouwenscheck voordat je hem gelooft.",
+        "Je team leert de AI-kennisbank gebruiken, zodat de learnings uit onderzoek en tests ook buiten het programma bruikbaar zijn.",
         "Een workshop voor je team en een ideeënkanaal, zodat meer mensen ideeën aandragen.",
     ], 35, "Jullie doen het, wij coachen."),
     ("Week 13 tot 16", "Jullie leiden, wij controleren", [
@@ -2040,7 +2043,7 @@ PRIJZEN_TRAJECT = [
     ("Daarna", "Begeleiding als kwaliteitscontrole", [
         "Elk kwartaal een review van je programma: opzet, uitslagen en besluiten.",
         "We controleren uitslagen voordat je ze gelooft en sturen bij waar nodig.",
-        "Hoe vaak en onder welke afspraken we dit doen, leggen we vooraf vast.",
+        "Dit doen we voor €1.250 per maand, maandelijks opzegbaar: elke maand controleren we je uitslagen, we houden de kennisbank actueel en we sparren één keer per maand met je eigenaar. Extra hulp reken je af per uur. Wil je dat wij weer zelf testen, dan stap je terug naar Groei.",
     ], 5, "Jullie draaien het, wij borgen de kwaliteit."),
 ]
 
