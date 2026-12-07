@@ -1263,6 +1263,42 @@ INSIGHTS = {
             ("Waarom converteert mobiel verkeer vaak lager?", "Kleinere schermen maken zoeken, filteren, maat kiezen en afrekenen lastiger. Daarom levert het wegnemen van frictie op mobiel vaak het meeste op."),
         ],
     },
+    "wat-kost-conversie-optimalisatie": {
+        "title": "Wat kost conversie-optimalisatie voor een webshop?",
+        "date": "2026-12-07",
+        "dek": "De kosten van conversie-optimalisatie hangen vooral af van je aantal bestellingen. In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 per maand. Bij Boldframe begint het vanaf \u20ac850 per maand.",
+        "body": [
+            "## Wat kost conversie-optimalisatie?",
+            "De kosten voor conversie-optimalisatie lopen behoorlijk uiteen en hangen af van een aantal factoren, namelijk hoeveel bestellingen je binnenkrijgt, het aantal bezoekers en meer. Laat je het doen door een goed gespecialiseerd bureau, dan start het in onze ervaring meestal vanaf zo\u2019n \u20ac1.500 tot \u20ac2.000 per maand. Andere partijen noemen hogere bedragen: <a href='https://searchlab.nl/kosten/wat-kost-conversie-optimalisatie' rel='noopener nofollow'>Searchlab</a> rekent voor CRO-bureaus op \u20ac2.500 tot \u20ac10.000+ per maand.",
+            "Hiervoor wordt onderzoek uitgevoerd, worden hypotheses opgebouwd en wordt er ondersteund bij het maken van concrete doelen voor een website. Uiteraard worden er ook A/B-tests geprioriteerd, uitgevoerd, geanalyseerd, gedocumenteerd en opgeslagen als learning voor opvolgende tests.",
+            "## Wat bepaalt de prijs?",
+            "De prijs hangt af van het aantal tests dat uitgevoerd mag worden. Voor grotere shops, met laten we zeggen 1.000+ bestellingen per maand, kunnen er meerdere tests parallel lopen om te onderzoeken welke wijzigingen het gedrag van bezoekers be\u00efnvloeden. Ook kunnen er kleinere tests gedaan worden, omdat je de impact beter kunt meten.",
+            "Heb je een kleinere shop (ongeveer 500 bestellingen per maand), dan moet je grote, risicovollere tests uitvoeren met veel impact. Anders kun je de impact onvoldoende statistisch significant meten, of kun je met minder zekerheid bepalen of iets echt de resultaten van een test positief beïnvloedt. <a href='/insights/hoeveel-verkeer-om-te-testen/'>Lees hoeveel verkeer je nodig hebt om te testen</a>.",
+            "## Retainer of uurtarief?",
+            "De meeste CRO-bureaus werken op basis van een retainer. Hierbij spreek je maandelijks een vast aantal onderzoeksuren, een aantal tests en dergelijke af. Het voordeel is dat je elke maand weet wat het testprogramma kost.",
+            "Een ander model komt vaak voor bij freelancers, waarbij een CRO-specialist een uurtarief rekent voor advies, onderzoek en dergelijke. Het nadeel is dat de maandelijkse kosten onverwacht hoog kunnen uitvallen als er geen maximaal aantal uren is afgesproken. Ook weet je maandelijks mogelijk niet precies wat het heeft opgeleverd of gaat opleveren. De kosten en de oplevering zijn mogelijk minder strak afgesproken.",
+            "## Wat is het alternatief als je niet test?",
+            "Dit is een behoorlijke investering. Maar wat is nou eigenlijk het alternatief?",
+            "<strong>1. Niet testen.</strong> Wanneer je niet test, weet je nooit precies wat voor impact een wijziging op je website heeft. Je leert niets over wat jouw klanten belangrijk vinden en op welke manier je het gedrag van je bezoekers kunt be\u00efnvloeden. Je maakt ontwikkelingskosten, maar hebt geen idee wat dit oplevert, of het misschien zelfs geld kost. Bij een van onze klanten kostte het opschonen van een categoriepagina (filter en sortering weghalen) in de test 27% omzet per bezoeker. Doordat het getest werd, ging het niet live.",
+            "Een ander scenario is dat je niet meer durft te innoveren en bang bent voor grote wijzigingen. Je site loopt prima, dus je wilt er niet te veel aan sleutelen uit angst dat je ergens in de klantreis iets aantast waardoor je bestellingen dalen. Een redelijke gedachte, maar voorkomelijk door te testen wat je precies doet en wat voor impact het maakt.",
+            "<strong>2. Een inhouse experimentprogramma.</strong> Op zich een prima gedachte, zeker voor grotere e-commerceteams die de capaciteit hebben om hier tijd in te investeren. Belangrijk is dat het geen bijtaakje wordt van de e-commercemanager. Die heeft waarschijnlijk al meer dan genoeg operationele taken, en het goed uitvoeren van CRO kost naar alle waarschijnlijkheid te veel tijd.",
+            "Het resultaat is dat hij zich onvoldoende kan verdiepen in wat er getest moet worden, waardoor er te weinig onderzoek gedaan wordt en iets ontstaat wat we spaghetti-testen noemen. Je gooit wat spaghetti (tests) tegen de muur en kijkt wat er blijft hangen (winnaars). Dat levert een duur programma op dat zijn volle potentieel niet haalt, omdat de hypotheses en testideeën onvoldoende door onderzoek worden ondersteund. CRO is een specialisme, geen skill die je er zomaar even bij doet, naar mijn mening in ieder geval.",
+            "<strong>3. Verkeer blijven kopen.</strong> Als je niet test, blijf je steeds duurder wordend verkeer kopen via Meta, Google Ads of andere kanalen. Op een gegeven moment loop je met je shop achter bij de concurrentie en kun je de bedragen voor advertentieverkeer niet meer opbrengen.",
+            "## Wat betaal je bij Boldframe?",
+            "Bij Boldframe betaal je een vast bedrag per maand, afhankelijk van je aantal bestellingen. Start (\u20ac850 per maand) is voor shops met 500 tot 1.000 bestellingen per maand, Groei (\u20ac2.450 per maand) voor shops vanaf 1.000 bestellingen en Partner (\u20ac6.500 per maand) vanaf ongeveer 5.000 bestellingen. Alle bedragen zijn exclusief btw. Start en Groei zijn maandelijks opzegbaar. Heb je minder dan 500 bestellingen per maand, dan geven we je liever advies zonder testprogramma. <a href='/prijzen/'>Bekijk wat er per niveau bij zit</a>.",
+            "## Verdient het zich terug?",
+            "Op onze <a href='/prijzen/'>prijzenpagina</a> staat een rekentool waarmee je uitrekent of het programma loont voor jouw webshop. De tool houdt rekening met onze eigen prijzen en geeft een indicatie van het niveau dat bij je webshop past.",
+        ],
+        "steps": [],
+        "tool": "",
+        "faq": [
+            ("Wat kost conversie-optimalisatie per maand?", "In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 tot \u20ac2.000 per maand. Bij Boldframe begint een testprogramma vanaf \u20ac850 per maand voor shops met 500 tot 1.000 bestellingen per maand."),
+            ("Wat kost een CRO-audit?", "Dat hangt af van de omvang van je webshop en de hoeveelheid data die er al is. Je kunt starten met een gratis website scan; daarna bepalen we samen welke diepgang past."),
+            ("Is conversie-optimalisatie maandelijks opzegbaar?", "Bij Boldframe zijn Start en Groei maandelijks opzegbaar. Het Partner-traject duurt vier maanden."),
+            ("Hoeveel bestellingen heb ik nodig?", "Voor een betrouwbaar testprogramma raden we minimaal 500 bestellingen per maand aan. Heb je er minder, dan geven we je liever advies zonder tests en helpen we je groeien naar het punt waarop testen zin heeft."),
+            ("Wat kost een freelance CRO-specialist?", "<a href='https://searchlab.nl/kosten/wat-kost-conversie-optimalisatie' rel='noopener nofollow'>Searchlab</a> noemt \u20ac1.000 tot \u20ac4.000 per maand. Bij een uurtarief zonder maximum kunnen de kosten onverwacht hoog uitvallen, dus spreek vooraf een maximaal aantal uren af."),
+        ],
+    },
     "loont-conversie-optimalisatie": {
         "title": "Loont conversie-optimalisatie? Reken je break-even uit",
         "date": "2026-10-23",
@@ -1357,7 +1393,7 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["wat-kost-conversie-optimalisatie", "meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 # Geplande publicatie: een insight met "publish": "JJJJ-MM-DD" verschijnt pas vanaf die dag (Nederlandse tijd).
 # Tot die dag staat hij alleen als noindex-voorbeeld op /voorbeeld/<slug>/ (en /en/preview/...).

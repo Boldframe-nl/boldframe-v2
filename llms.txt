@@ -12,6 +12,7 @@
 - [Over ons](https://boldframe.nl/over-ons/)
 
 ## Insights
+- [Wat kost conversie-optimalisatie voor een webshop?](https://boldframe.nl/insights/wat-kost-conversie-optimalisatie/): De kosten van conversie-optimalisatie hangen vooral af van je aantal bestellingen. In onze ervaring start een gespecialiseerd bureau vanaf zo’n €1.500 per maand. Bij Boldframe begint het vanaf €850 per maand.
 - [Meer conversie op je webshop: waar begin je?](https://boldframe.nl/insights/meer-conversie-webshop/): Wie meer conversie wil, krijgt lijstjes met trucs. Wij beginnen met onderzoek. Zo begin je, wat je daarvan kunt verwachten en waarom meer toevoegen vaak niet helpt.
 - [Conversieratio berekenen: formule, voorbeeld en wat je ermee doet](https://boldframe.nl/insights/conversieratio-berekenen/): De conversieratio van je webshop is het aantal bestellingen gedeeld door het aantal bezoekers. Zo bereken je hem, per apparaat en per verkeersbron, en wat je ermee kunt.
 - [Waarom kocht je hier, en waar twijfelde je over?](https://boldframe.nl/insights/koopmotieven-survey-webshop/): Twee vragen aan kopers leveren ons meer op dan de meeste dashboards: waarom ze hier kochten en waar ze bijna over twijfelden. Zo zetten we de survey op, en zo gebruiken we de antwoorden.
@@ -47,6 +48,7 @@
 - [About us](https://boldframe.nl/en/about/)
 
 ## Insights
+- [What does conversion optimisation cost for an online store?](https://boldframe.nl/en/insights/what-does-conversion-optimisation-cost/): The cost of conversion optimisation depends mostly on your number of orders. In our experience, a specialised agency starts from around €1,500 per month. At Boldframe it starts from €850 per month.
 - [More conversion on your webshop: where do you start?](https://boldframe.nl/en/insights/more-conversion-webshop-where-to-start/): Anyone who wants more conversion gets lists of tricks. We start with research. Here is how to begin, what to expect from it, and why adding more often does not help.
 - [Calculating conversion rate: formula, example and what to do with it](https://boldframe.nl/en/insights/calculate-conversion-rate/): The conversion rate of your webshop is the number of orders divided by the number of visitors. Here is how to calculate it, by device and by traffic source, and what you can do with it.
 - [Why did you buy here, and what made you hesitate?](https://boldframe.nl/en/insights/purchase-motives-survey-online-store/): Two questions to buyers give us more than most dashboards: why they bought here and what they almost hesitated over. This is how we set up the survey, and how we use the answers.
