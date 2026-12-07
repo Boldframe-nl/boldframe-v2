@@ -526,3 +526,29 @@ document.addEventListener("pointermove", (e) => {
     update();
   }
 })();
+
+// 14) Tool: afhaakpercentage winkelwagen (insight checkout-optimaliseren).
+(function () {
+  const ab = document.getElementById("ab-tool");
+  if (!ab) return;
+  const nl = (n, d) => n.toLocaleString(LOC, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const val = (id) => parseFloat(document.getElementById(id).value);
+  const eur = (n) => "\u20ac" + nl(Math.round(n));
+  const out = document.getElementById("ab-out");
+  const update = () => {
+    const c = val("ab-carts"), o = val("ab-orders"), a = val("ab-aov"), m = val("ab-marge") / 100, imp = val("ab-impr") / 100;
+    if (!(c > 0 && o >= 0 && a > 0 && m > 0 && imp >= 0)) { out.textContent = T("Vul alle velden in voor een indicatie.", "Fill in all fields for an indication."); return; }
+    if (o > c) { out.textContent = T("Je hebt meer bestellingen dan winkelwagens ingevuld. Controleer of je cijfers uit dezelfde periode komen en dezelfde definitie gebruiken.", "You entered more orders than carts. Check that your figures come from the same period and use the same definition."); return; }
+    const aband = (1 - o / c) * 100;
+    const extraOrders = o * imp, extraMargin = extraOrders * a * m;
+    let cmp;
+    if (aband < 60) cmp = T("Dat ligt onder het gemiddelde van ongeveer 70% dat het Baymard Institute noemt.", "That is below the average of about 70% reported by the Baymard Institute.");
+    else if (aband <= 80) cmp = T("Dat ligt rond het gemiddelde van ongeveer 70% dat het Baymard Institute noemt.", "That is around the average of about 70% reported by the Baymard Institute.");
+    else cmp = T("Dat ligt boven het gemiddelde van ongeveer 70% dat het Baymard Institute noemt. Controleer eerst of je winkelwagens correct worden geteld.", "That is above the average of about 70% reported by the Baymard Institute. First check that your carts are counted correctly.");
+    out.innerHTML = T(
+      "Van je winkelwagens haakt ongeveer <strong>" + nl(aband, 1) + "%</strong> af. " + cmp + " Worden er <strong>" + nl(imp * 100, 1) + "% meer</strong> winkelwagens een bestelling (relatief), dan zijn dat ongeveer <strong>" + nl(extraOrders, 1) + " extra bestellingen</strong> en <strong>" + eur(extraMargin) + " extra brutomarge</strong> per maand.<br><small>Indicatief. Een deel van de afhakers is alleen aan het rondkijken en komt nooit terug. Dit is geen belofte van een stijging.</small>",
+      "About <strong>" + nl(aband, 1) + "%</strong> of your carts are abandoned. " + cmp + " If <strong>" + nl(imp * 100, 1) + "% more</strong> carts become an order (relative), that is roughly <strong>" + nl(extraOrders, 1) + " extra orders</strong> and <strong>" + eur(extraMargin) + " extra gross margin</strong> per month.<br><small>Indicative. Some abandoners are just browsing and will never come back. This is not a promise of an increase.</small>");
+  };
+  ["ab-carts", "ab-orders", "ab-aov", "ab-marge", "ab-impr"].forEach((i) => document.getElementById(i).addEventListener("input", update));
+  update();
+})();

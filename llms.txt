@@ -12,6 +12,7 @@
 - [Over ons](https://boldframe.nl/over-ons/)
 
 ## Insights
+- [Checkout optimaliseren: waarom haken bezoekers af in de winkelwagen?](https://boldframe.nl/insights/checkout-optimaliseren-winkelwagen-afhakers/): Ongeveer 70% van de winkelwagens wordt verlaten, maar een groot deel daarvan is onvermijdelijk. Zo ontdek je wat jouw bezoekers tegenhoudt bij de kassa, en wat je ermee kunt testen.
 - [Wat kost conversie-optimalisatie voor een webshop?](https://boldframe.nl/insights/wat-kost-conversie-optimalisatie/): De kosten van conversie-optimalisatie hangen vooral af van je aantal bestellingen. In onze ervaring start een gespecialiseerd bureau vanaf zo’n €1.500 per maand. Bij Boldframe begint het vanaf €850 per maand.
 - [Meer conversie op je webshop: waar begin je?](https://boldframe.nl/insights/meer-conversie-webshop/): Wie meer conversie wil, krijgt lijstjes met trucs. Wij beginnen met onderzoek. Zo begin je, wat je daarvan kunt verwachten en waarom meer toevoegen vaak niet helpt.
 - [Conversieratio berekenen: formule, voorbeeld en wat je ermee doet](https://boldframe.nl/insights/conversieratio-berekenen/): De conversieratio van je webshop is het aantal bestellingen gedeeld door het aantal bezoekers. Zo bereken je hem, per apparaat en per verkeersbron, en wat je ermee kunt.
@@ -48,6 +49,7 @@
 - [About us](https://boldframe.nl/en/about/)
 
 ## Insights
+- [Optimising your checkout: why do visitors abandon their cart?](https://boldframe.nl/en/insights/checkout-optimisation-cart-abandonment/): Around 70% of carts are abandoned, but a large share of that is unavoidable. Here is how to find out what stops your visitors at the checkout, and what you can test.
 - [What does conversion optimisation cost for an online store?](https://boldframe.nl/en/insights/what-does-conversion-optimisation-cost/): The cost of conversion optimisation depends mostly on your number of orders. In our experience, a specialised agency starts from around €1,500 per month. At Boldframe it starts from €850 per month.
 - [More conversion on your webshop: where do you start?](https://boldframe.nl/en/insights/more-conversion-webshop-where-to-start/): Anyone who wants more conversion gets lists of tricks. We start with research. Here is how to begin, what to expect from it, and why adding more often does not help.
 - [Calculating conversion rate: formula, example and what to do with it](https://boldframe.nl/en/insights/calculate-conversion-rate/): The conversion rate of your webshop is the number of orders divided by the number of visitors. Here is how to calculate it, by device and by traffic source, and what you can do with it.

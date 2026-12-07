@@ -1263,6 +1263,40 @@ INSIGHTS = {
             ("Waarom converteert mobiel verkeer vaak lager?", "Kleinere schermen maken zoeken, filteren, maat kiezen en afrekenen lastiger. Daarom levert het wegnemen van frictie op mobiel vaak het meeste op."),
         ],
     },
+    "checkout-optimaliseren-winkelwagen-afhakers": {
+        "title": "Checkout optimaliseren: waarom haken bezoekers af in de winkelwagen?",
+        "date": "2026-12-07",
+        "dek": "Ongeveer 70% van de winkelwagens wordt verlaten, maar een groot deel daarvan is onvermijdelijk. Zo ontdek je wat jouw bezoekers tegenhoudt bij de kassa, en wat je ermee kunt testen.",
+        "body": [
+            "## Waarom haken bezoekers bij de kassa af?",
+            "Het is een grote frustratie voor webshopeigenaren, met een hoop vraagtekens. Iemand komt op je webshop terecht, bekijkt meerdere producten, kiest er één uit, voegt het toe aan de winkelmand, staat op het punt af te rekenen en poef. Ze verlaten de website zonder te betalen. Waarom? Wat is er gebeurd? Is er dan toch een groot frictiepunt? Waren de verzendkosten onduidelijk? Het kan van alles zijn, het kan ook niks zijn: misschien waren de mensen nooit van plan om op dat moment echt te kopen.",
+            "Wel is het een feit dat winkelwagen- en afrekenpagina\u2019s goede, hoogimpactvolle pagina\u2019s zijn om mee te beginnen met optimaliseren. Iedere websitebezoeker die daadwerkelijk iets wil kopen, moet tenslotte langs deze digitale kassa.",
+            "## Hoeveel mensen haken af?",
+            "Gemiddeld wordt ongeveer 70% van de online winkelwagens verlaten. Het <a href='https://baymard.com/blog/cart-abandonment-rate' rel='noopener nofollow'>Baymard Institute</a> komt op 70,22%, als gemiddelde van 50 studies, met een bereik van 55% tot 84%.",
+            "Een groot deel daarvan is onvermijdelijk. Volgens hetzelfde onderzoek heeft 42% van de Amerikaanse online shoppers weleens een winkelwagen verlaten omdat ze alleen aan het rondkijken waren of nog niet klaar waren om te kopen. Dat is heel normaal: mensen moeten er even over nadenken, komen later in een nieuwe sessie terug en gaan dan pas over tot een aankoop. Vraag het jezelf eens: koop jij bij een webshop vaak in één keer, of gaan er meerdere bezoeken overheen voor je overstag gaat?",
+            "## Waarom haken mensen af?",
+            "Dit zijn de redenen die Amerikaanse shoppers noemen in het onderzoek van Baymard (meerdere antwoorden mogelijk, dus de percentages tellen op tot meer dan 100%):",
+            "<ul><li>Extra kosten te hoog (verzending, belasting, toeslagen): 40%*</li><li>Levering te langzaam: 20%*</li><li>Geen vertrouwen om kaartgegevens achter te laten: 19%</li><li>Moest een account aanmaken: 18%</li><li>Te lang of ingewikkeld afrekenen: 17%</li><li>Fouten of een site die vastliep: 17%</li><li>Retourbeleid onvoldoende: 13%</li><li>Totaalbedrag niet vooraf te zien of te berekenen: 12%</li><li>Betaling geweigerd: 10%</li><li>Te weinig betaalmethoden: 9%</li></ul>",
+            "<small>*Overgenomen uit <a href='https://www.envy-creative.com/articles/reduce-cart-abandonment-checkout' rel='noopener nofollow'>Envy Creative</a>, die Baymard citeert. Dit is een Amerikaans onderzoek, de verdeling in Nederland kan afwijken.</small>",
+            "Anders dan bij rondkijken zijn veel van deze redenen op te lossen, vaak alleen met ontwerpwijzigingen. Baymard schat dat een gemiddelde grote webshop de conversie met ruim 35% kan verhogen met een beter afrekenproces. Dat is een gemiddelde voor grote sites en geen belofte voor jouw shop.",
+            "## Wat kun je zelf controleren?",
+            "<ul><li><strong>Totaalprijs en verzendkosten.</strong> Zijn die vroeg zichtbaar, vóór de laatste stap?</li><li><strong>Account.</strong> Kan iemand bestellen zonder een account aan te maken?</li><li><strong>Aantal velden.</strong> Baymard telt gemiddeld 23,48 formulierelementen in een Amerikaanse checkout, terwijl 12 tot 14 genoeg kan zijn.</li><li><strong>Vertrouwen en betaalmethoden.</strong> Zie je als bezoeker waarom je deze webshop kunt vertrouwen, en staat jouw betaalmethode erbij?</li><li><strong>Fouten.</strong> Werkt het formulier op mobiel zonder foutmeldingen?</li></ul>",
+            "Weet je niet welke van deze op jouw shop speelt? Vraag het aan kopers: <a href='/insights/koopmotieven-survey-webshop/'>met twee vragen na de aankoop</a> hoor je waar ze over twijfelden. Kijk ook waar bezoekers stoppen in <a href='/insights/heatmaps-webshop-funnel-breakdown/'>een funnel breakdown met heatmaps</a>.",
+            "## Wat we zagen in onze eigen tests",
+            "Bij een webshop voor huisdierproducten testten we een geïsoleerde checkout, zonder afleidende elementen zoals het menu. In de test steeg de omzet per bezoeker met 13,9%. Dat is één shop en één test. Wat bij de ene webshop werkt, kan bij de andere schaden. Zie <a href='/insights/sticky-add-to-cart-test/'>dezelfde test bij twee webshops met een tegengestelde uitkomst</a>. Daarom testen we het eerst, en bekijk je <a href='/cases/ecodor/'>de uitslagen in de case</a>.",
+            "## Reken je afhaakpercentage uit",
+            "Gebruik de rekenhulp hieronder om te zien hoeveel van je winkelwagens in een bestelling eindigen, en wat een betere verhouding je kan opleveren.",
+        ],
+        "steps": [],
+        "tool": "afhaak",
+        "faq": [
+            ("Wat is een normaal afhaakpercentage voor winkelwagens?", "Het Baymard Institute komt op gemiddeld ongeveer 70% (70,22%, gemiddelde van 50 studies, bereik 55% tot 84%). Definities verschillen per studie, dus vergelijk je eigen cijfer vooral met je eigen cijfers over tijd."),
+            ("Hoe bereken je het afhaakpercentage van je winkelwagen?", "Deel het aantal bestellingen door het aantal winkelwagens (bijvoorbeeld sessies met een product in de winkelwagen) en trek dat percentage van 100% af. Heb je 1.000 winkelwagens en 300 bestellingen, dan haakt 70% af."),
+            ("Waarom haken mensen af bij de checkout?", "De redenen die het vaakst worden genoemd zijn te hoge extra kosten, een te trage levering, geen vertrouwen in de webshop, een verplicht account en een te lange of ingewikkelde checkout. Ook veel bezoekers zijn alleen aan het rondkijken."),
+            ("Moet ik elke afhaker terugwinnen?", "Nee. Volgens Baymard heeft 42% van de Amerikaanse online shoppers weleens een winkelwagen verlaten omdat ze alleen aan het rondkijken waren. Veel mensen komen later terug in een nieuwe sessie. Richt je op de afhakers met een oplosbare reden."),
+            ("Waar begin ik met het optimaliseren van mijn checkout?", "Begin met onderzoek: kijk in je data waar bezoekers stoppen en vraag kopers waar ze over twijfelden. Test daarna wijzigingen met veel impact, zodat je weet of ze werken."),
+        ],
+    },
     "wat-kost-conversie-optimalisatie": {
         "title": "Wat kost conversie-optimalisatie voor een webshop?",
         "date": "2026-12-07",
@@ -1393,7 +1427,7 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["wat-kost-conversie-optimalisatie", "meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["checkout-optimaliseren-winkelwagen-afhakers", "wat-kost-conversie-optimalisatie", "meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 # Geplande publicatie: een insight met "publish": "JJJJ-MM-DD" verschijnt pas vanaf die dag (Nederlandse tijd).
 # Tot die dag staat hij alleen als noindex-voorbeeld op /voorbeeld/<slug>/ (en /en/preview/...).
@@ -1807,6 +1841,14 @@ def build_insight(slug, x, preview=False):
 <label for="be-margin">Brutomarge (%)</label><input type="number" id="be-margin" min="1" max="100" value="35">
 <label for="be-cost">Kosten van het traject per maand (\u20ac)</label><input type="number" id="be-cost" min="0" value="1000">
 <div class="tool-out" id="be-out" aria-live="polite"></div></div>'''
+    elif tool == "afhaak":
+        tool_html = '''<div class="tool" id="ab-tool"><h4>Tool: hoeveel winkelwagens worden een bestelling?</h4><p class="tdesc">Indicatieve rekenhulp. Gebruik cijfers van dezelfde periode, bijvoorbeeld de afgelopen 30 dagen.</p>
+<label for="ab-carts">Sessies met een product in de winkelwagen</label><input type="number" id="ab-carts" min="0" value="1000">
+<label for="ab-orders">Bestellingen</label><input type="number" id="ab-orders" min="0" value="300">
+<label for="ab-aov">Gemiddelde bestelwaarde (\u20ac)</label><input type="number" id="ab-aov" min="0" value="80">
+<label for="ab-marge">Brutomarge (%)</label><input type="number" id="ab-marge" min="1" max="100" value="40">
+<label for="ab-impr">Stel dat er relatief meer winkelwagens een bestelling worden (%)</label><input type="number" id="ab-impr" min="0" max="100" value="5">
+<div class="tool-out" id="ab-out" aria-live="polite"></div></div>'''
     elif tool == "surveygen":
         always = ["Waarom kocht je bij ons?", "Wat deed je bijna twijfelen?"]
         extra = ["Hoe kwam je bij ons terecht?", "Zocht je nog iets dat je niet kon vinden?", "Bestel je weleens bij een andere webshop voor dit soort producten?", "Hoe makkelijk was het om je bestelling te plaatsen? (1 = heel moeilijk, 7 = heel makkelijk)", "Hoe waarschijnlijk is het dat je ons aanbeveelt? (0 tot 10)", "Mogen we je bellen voor een kort gesprek? Laat dan je e-mailadres of telefoonnummer achter."]
