@@ -1962,13 +1962,61 @@ def build_insight(slug, x, preview=False):
     return page(x["title"], desc, f"/voorbeeld/{slug}/" if preview else f"/insights/{slug}/", body, schema, noindex=preview)
 
 
+THEMAS = [("beginnen", "Beginnen en kiezen"), ("onderzoek", "Klantonderzoek"), ("spelregels", "Spelregels voor testen"), ("cijfers", "Cijfers en meten"), ("praktijk", "Testresultaten en praktijk")]
+THEMA_LABEL = dict(THEMAS)
+# slug -> (hoofdthema, extra thema's). Elke nieuwe insight krijgt hier een hoofdthema.
+INSIGHT_THEMA = {
+    "checkout-optimaliseren-winkelwagen-afhakers": ("cijfers", ["onderzoek"]),
+    "wat-kost-conversie-optimalisatie": ("beginnen", []),
+    "testen-met-weinig-verkeer": ("spelregels", ["onderzoek"]),
+    "meer-conversie-webshop": ("beginnen", []),
+    "conversieratio-berekenen": ("cijfers", []),
+    "koopmotieven-survey-webshop": ("onderzoek", []),
+    "testduur-vooraf-bepalen": ("spelregels", []),
+    "prijsvoordeel-productkaart-orderwaarde": ("praktijk", []),
+    "heatmaps-webshop-funnel-breakdown": ("onderzoek", ["cijfers"]),
+    "cro-is-meer-dan-conversieratio": ("beginnen", []),
+    "confirmation-bias-ab-testen": ("spelregels", []),
+    "geen-best-practices-webshop": ("spelregels", ["praktijk"]),
+    "sticky-add-to-cart-test": ("praktijk", []),
+    "black-friday-checklist-webshop": ("praktijk", []),
+    "conversie-optimalisatie-audit": ("beginnen", ["onderzoek"]),
+    "goede-conversieratio-webshop": ("cijfers", []),
+    "loont-conversie-optimalisatie": ("beginnen", []),
+    "hoeveel-verkeer-om-te-testen": ("spelregels", []),
+    "ai-verkeer-meten-in-ga4": ("cijfers", []),
+    "ai-scan-landingspagina": ("onderzoek", []),
+    "meertalige-ecommerce": ("praktijk", []),
+}
+BEGIN_HIER = ["wat-kost-conversie-optimalisatie", "meer-conversie-webshop", "testen-met-weinig-verkeer"]
+
+
+def tool_label(tool):
+    tool = tool or ""
+    if tool == "prioriteren":
+        return "Rekentool en download"
+    if tool in ("surveygen", "prompt"):
+        return "Generator"
+    if tool == "checklist" or tool.endswith("check"):
+        return "Checklist"
+    return "Rekentool"
+
+
 def build_insights_index():
-    rows = "".join(
-        f'<li data-reveal style="--d:{i}"><a class="row" href="/insights/{slug}/"><h3>{INSIGHTS[slug]["title"]}</h3><span>{fmt_date(INSIGHTS[slug]["date"])}</span></a></li>'
-        for i, slug in enumerate(LIVE_ORDER)
-    )
+    def row(i, slug):
+        x = INSIGHTS[slug]
+        main, extra = INSIGHT_THEMA.get(slug, ("praktijk", []))
+        keys = " ".join([main] + extra)
+        badges = "".join(f'<em class="badge{" badge-main" if k == main else ""}">{THEMA_LABEL[k]}</em>' for k in [main] + extra)
+        badges += f'<em class="badge badge-tool">{tool_label(x.get("tool", ""))}</em>'
+        return f'<li data-reveal style="--d:{i}" data-thema="{keys}"><a class="row" href="/insights/{slug}/"><div class="rt"><h3>{x["title"]}</h3><div class="badges">{badges}</div></div><span>{fmt_date(x["date"])}</span></a></li>'
+    rows = "".join(row(i, slug) for i, slug in enumerate(LIVE_ORDER))
+    used = {k for slug in LIVE_ORDER for k in [INSIGHT_THEMA.get(slug, ("praktijk", []))[0]] + INSIGHT_THEMA.get(slug, ("praktijk", []))[1]}
+    chips = '<button type="button" class="chip is-on" data-f="all">Alles</button>' + "".join(f'<button type="button" class="chip" data-f="{k}">{v}</button>' for k, v in THEMAS if k in used)
+    start = " · ".join(f'<a href="/insights/{s}/">{INSIGHTS[s]["title"]}</a>' for s in BEGIN_HIER if s in LIVE_ORDER)
+    start_html = f'<p class="startline"><strong>Begin hier:</strong> {start}</p>' if start else ""
     body = f'''<header class="hero">{HERO_BG}<h1 style="font-size:clamp(36px,7vw,64px)">Insights.</h1><p>Wat we zien gebeuren in de markt, met steeds een tool erbij die je direct kunt gebruiken.</p></header>
-<section class="art"><ul class="insight-list">{rows}</ul></section>{build_signup()}'''
+<section class="art">{start_html}<nav class="filters" id="insight-filters" aria-label="Filter op thema">{chips}</nav><ul class="insight-list" id="insight-list">{rows}</ul></section>{build_signup()}'''
     return page("Insights", "Wat Boldframe ziet gebeuren in de markt, met een tool om direct mee aan de slag te gaan.", "/insights/", body)
 
 

@@ -607,3 +607,17 @@ document.addEventListener("pointermove", (e) => {
   pr.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
   update();
 })();
+
+/* 17) Insights: filter op thema (URL-hash, werkt zonder JS als alles zichtbaar) */
+(() => {
+  const nav = document.getElementById("insight-filters"), list = document.getElementById("insight-list");
+  if (!nav || !list) return;
+  const chips = [...nav.querySelectorAll(".chip")], items = [...list.children];
+  const apply = (f) => {
+    if (!chips.some((c) => c.dataset.f === f)) f = "all";
+    chips.forEach((c) => { const on = c.dataset.f === f; c.classList.toggle("is-on", on); c.setAttribute("aria-pressed", on); });
+    items.forEach((li) => { li.hidden = !(f === "all" || li.dataset.thema.split(" ").includes(f)); });
+  };
+  chips.forEach((c) => c.addEventListener("click", () => { apply(c.dataset.f); history.replaceState(null, "", c.dataset.f === "all" ? location.pathname : "#" + c.dataset.f); }));
+  apply(location.hash.slice(1) || "all");
+})();
