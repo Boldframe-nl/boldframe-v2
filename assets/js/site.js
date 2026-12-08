@@ -552,3 +552,58 @@ document.addEventListener("pointermove", (e) => {
   ["ab-carts", "ab-orders", "ab-aov", "ab-marge", "ab-impr"].forEach((i) => document.getElementById(i).addEventListener("input", update));
   update();
 })();
+
+/* 15) Tool: welk effect kun je meten met jouw volume (insight Testen met weinig verkeer) */
+(() => {
+  const mq = document.getElementById("mq-tool");
+  if (!mq) return;
+  const out = document.getElementById("mq-out");
+  const el = (i) => document.getElementById(i);
+  const nl = (n, d) => n.toLocaleString(LOC, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const pct = (x) => nl(x * 100, x < 0.1 ? 1 : 0) + "%";
+  const update = () => {
+    const o = parseFloat(el("mq-orders").value), v = parseInt(el("mq-var").value, 10);
+    if (!(o > 0)) { out.textContent = T("Vul het aantal bestellingen per maand in.", "Fill in the number of orders per month."); return; }
+    const mde = (w) => Math.sqrt(9 / ((o * (w / 4)) / v));
+    const rows = [4, 8, 12, 26].map((w) => T("Na " + w + " weken", "After " + w + " weeks") + ": " + T("kleinste meetbare effect ongeveer ", "smallest measurable effect about ") + pct(mde(w)));
+    const m8 = mde(8);
+    let verdict;
+    if (m8 <= 0.1) verdict = T("Met dit volume kun je binnen acht weken effecten vanaf ongeveer " + pct(m8) + " meten. Dat is genoeg voor veel tests.", "With this volume you can measure effects from about " + pct(m8) + " within eight weeks. That is enough for many tests.");
+    else if (m8 <= 0.2) verdict = T("Binnen acht weken meet je alleen effecten vanaf ongeveer " + pct(m8) + ". Dat lukt alleen met grotere wijzigingen, die je goed moet onderbouwen met onderzoek.", "Within eight weeks you only measure effects from about " + pct(m8) + ". That only works with bigger changes, which you should back up with research.");
+    else if (m8 <= 0.4) verdict = T("Binnen acht weken meet je alleen effecten vanaf ongeveer " + pct(m8) + ". Denk aan zeer grote wijzigingen: site-brede tests, een productlancering of een grote checkouttest.", "Within eight weeks you only measure effects from about " + pct(m8) + ". Think of very big changes: site-wide tests, a product launch or a major checkout test.");
+    else verdict = T("Met dit volume meet je binnen acht weken pas effecten vanaf ongeveer " + pct(m8) + ". Testen werkt hier niet. Begin met onderzoek en een voor- en nameting met logboek.", "With this volume you only measure effects from about " + pct(m8) + " within eight weeks. Testing does not work here. Start with research and a before-and-after comparison with a log.");
+    out.innerHTML = rows.join("<br>") + "<br><br>" + verdict + "<br><small>" + T("Vuistregel voor het effect op bestellingen (conversie). Voor omzet per bezoeker ligt het ruwweg 1,3 tot 1,5 keer hoger. Langer dan acht weken testen kan door seizoenen en campagnes meer verstoren dan het oplevert.", "Rule of thumb for the effect on orders (conversion). For revenue per visitor it is roughly 1.3 to 1.5 times higher. Testing longer than eight weeks can distort more than it gains because of seasons and campaigns.") + "</small>";
+  };
+  ["mq-orders", "mq-var"].forEach((i) => el(i).addEventListener("input", update));
+  update();
+})();
+
+/* 16) Tool: prioriteringsscore */
+(() => {
+  const pr = document.getElementById("pr-tool");
+  if (!pr) return;
+  const out = document.getElementById("pr-out");
+  const el = (i) => document.getElementById(i);
+  const nl = (n) => n.toLocaleString(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  if (EN) {
+    const ex = ["Show shipping costs earlier", "Reviews on the product page", "Explain the product specifications"];
+    ex.forEach((v, i) => { el("pr-n" + i).value = v; });
+    for (let i = 0; i < 6; i++) { el("pr-n" + i).placeholder = "Idea or problem"; el("pr-n" + i).setAttribute("aria-label", "Idea or problem"); el("pr-i" + i).setAttribute("aria-label", "Impact"); el("pr-z" + i).setAttribute("aria-label", "Confidence"); el("pr-e" + i).setAttribute("aria-label", "Effort"); }
+  }
+  const update = () => {
+    const items = [];
+    for (let i = 0; i < 6; i++) {
+      const name = el("pr-n" + i).value.trim(), a = parseFloat(el("pr-i" + i).value), z = parseFloat(el("pr-z" + i).value), e = parseFloat(el("pr-e" + i).value);
+      if (name && a >= 1 && a <= 5 && z >= 1 && z <= 5 && e >= 1 && e <= 5) items.push({ name, a, z, e, s: (a * z) / e });
+    }
+    if (!items.length) { out.textContent = T("Vul een idee in met scores van 1 tot 5.", "Fill in an idea with scores from 1 to 5."); return; }
+    items.sort((x, y) => y.s - x.s);
+    let html = "<ol>" + items.map((x) => "<li><strong>" + esc(x.name) + "</strong>: " + nl(x.s) + "</li>").join("") + "</ol>";
+    if (items[0].z <= 2) html += T("Let op: je hoogste score heeft een zekerheid van " + items[0].z + ". Doe eerst onderzoek, anders blijft het een gok.", "Note: your top score has a confidence of " + items[0].z + ". Do research first, otherwise it remains a guess.");
+    else html += T("Begin bij nummer 1, en schrijf de wijziging op in je logboek.", "Start with number 1, and write the change down in your log.");
+    out.innerHTML = html;
+  };
+  pr.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
+  update();
+})();

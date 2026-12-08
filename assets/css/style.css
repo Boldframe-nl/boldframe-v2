@@ -433,3 +433,4 @@ ol.traj::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:
 
 .facts.proof h3{font-size:clamp(26px,4vw,36px);font-weight:900;display:block;margin-bottom:8px}
 .art figure.cartoon{margin:32px 0}.art figure.cartoon img{max-height:none;width:100%;border:0;border-radius:10px;background:#f6f4f0}
+.pr-row{display:grid;grid-template-columns:1fr 62px 72px 82px;gap:6px;margin:6px 0;align-items:center}.pr-row input{width:100%;min-width:0;padding:8px 6px;font-size:14px}.pr-row input[type=number]{text-align:center}.pr-head{font-size:12px;font-weight:700;opacity:.7;margin-top:12px}.pr-head span:not(:first-child){text-align:center}@media(max-width:480px){.pr-row{grid-template-columns:1fr 52px 62px 70px;gap:4px}.pr-head{font-size:11px}}
