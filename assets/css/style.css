@@ -443,3 +443,13 @@ ol.traj::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:
 .insight-list li[hidden]{display:none}
 @media(min-width:721px){.insight-list .row .rt h3{white-space:normal}}
 .art .filters{justify-content:flex-start;padding:0;margin:0 0 20px;max-width:none;gap:8px}.art .filters .chip{margin:0}
+
+.tier.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 44px;align-items:start}
+.tier.wide .tw-main{display:flex;flex-direction:column;min-width:0}
+.tier.wide .tw-main .btn{margin-top:18px;align-self:flex-start}
+.tier.wide .tw-traj{min-width:0;border-left:1px solid var(--line);padding-left:40px}
+.tier.wide .tw-h{margin:0 0 10px;font-size:clamp(20px,2.4vw,26px);font-stretch:108%;font-weight:900}
+.tier.wide .tj-need{margin:16px 0 14px}
+.tier.wide ol.traj{margin-top:18px}
+.tier.wide .tj{max-width:none}
+@media (max-width:900px){.tier.wide{grid-template-columns:minmax(0,1fr)}.tier.wide .tw-traj{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}
