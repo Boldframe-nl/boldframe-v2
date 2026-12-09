@@ -2160,8 +2160,8 @@ PRIJZEN_TIERS = [
         "Een traject van vier maanden, in totaal €2.400 (vier maandelijkse termijnen van €600). Het heeft een vaste einddatum en is geen doorlopend abonnement.",
         "Onderzoek vooraf: datacheck, analyse van je site, vergelijking met concurrenten, een koopmotieven-survey, je reviews en klantvragen en wat klanten elders over jou en je concurrenten zeggen.",
         "De eerste duidelijke verbeteringen voeren we al in de eerste maand door.",
-        "Daarna voeren we elke maand één gebundeld thema door, dat uit het onderzoek volgt, en dat we samen met je kiezen.",
         "We meten vooraf en achteraf als indicatie. Zonder A/B-test bewijzen we geen effect, en we beloven geen stijging van je omzet.",
+        "Daarna voeren we elke maand één gebundeld thema door, dat uit het onderzoek volgt, en dat we samen met je kiezen.",
         "Een logboek met elke wijziging en elke bevinding. Alles is van jou.",
         "Maandelijks een kort overleg, reactie binnen drie werkdagen.",
         "In het kennismakingsgesprek bespreken we wat je na vier maanden verwacht, zodat we dat vooraf op één lijn hebben.",
@@ -2248,13 +2248,26 @@ def prijzen_traject_html():
 <p class="lead" data-reveal style="max-width:66ch">Bij Partner zetten we niet alleen experimenten voor je op. We bouwen samen een systeem waarmee je team zelf experimenten opzet, prioriteert, analyseert en vastlegt. Dat is meer dan tooling: het is een andere manier van werken.</p>
 <div class="tj-need" data-reveal><h3>Wat we daarvoor van je vragen</h3><ul class="ticks">{need}</ul></div>
 <p data-reveal style="max-width:66ch;color:var(--muted)">De balk onder elke stap toont wie het meeste werk doet: blauw is Boldframe, wit is jouw team. De percentages zijn indicatief.</p>
-<ol class="traj">{items}</ol></div>''')
+<details class="more traj-more"><summary><span class="c">Bekijk het traject week voor week</span><span class="o">Traject inklappen</span></summary><ol class="traj">{items}</ol></details></div>''')
+
+
+TIER_SHOW = {"groei": 3, "start": 3, "kickstart": 4, "partner": 5}
+
+
+def tier_list_html(t):
+    n = TIER_SHOW.get(t["key"], 99)
+    first = "".join(f"<li>{x}</li>" for x in t["items"][:n])
+    rest = "".join(f"<li>{x}</li>" for x in t["items"][n:])
+    out = f'<ul class="ticks">{first}</ul>'
+    if rest:
+        out += f'<details class="more"><summary><span class="c">Bekijk alle punten</span><span class="o">Minder tonen</span></summary><ul class="ticks">{rest}</ul></details>'
+    return out
 
 
 def prijzen_tier_html(t, i):
     if t["key"] == "partner":
         return prijzen_partner_html(t, i)
-    lis = "".join(f"<li>{x}</li>" for x in t["items"])
+    lis = tier_list_html(t)
     lead = f'<p class="tkick">{t["lead"]}</p>' if t["lead"] else ""
     feat = " feat" if t["key"] == "groei" else ""
     price = t.get("price") or eur_nl(PRIJS[t["key"]])
@@ -2265,14 +2278,14 @@ def prijzen_tier_html(t, i):
         quote = f'<figure class="tquote"><blockquote>{q}</blockquote><figcaption><b>{n}</b>, {r}</figcaption></figure>'
     return (f'<div class="tier{feat}" data-reveal style="--d:{i}"><h3>{t["name"]}</h3>'
             f'<p class="tprice">{price} <small>{unit}</small></p><p class="tfit">{t["fit"]}</p>{lead}'
-            f'<ul class="ticks">{lis}</ul>{quote}<a class="btn" href="#afspraak">Plan een kennismaking</a></div>')
+            f'{lis}{quote}<a class="btn" href="#afspraak">Plan een kennismaking</a></div>')
 
 
 def prijzen_partner_html(t, i):
-    lis = "".join(f"<li>{x}</li>" for x in t["items"])
+    lis = tier_list_html(t)
     return (f'<div class="tier wide" data-reveal style="--d:{i}"><div class="tw-main"><h3>{t["name"]}</h3>'
             f'<p class="tprice">{t["price"]} <small>{t["unit"]}</small></p><p class="tfit">{t["fit"]}</p><p class="tkick">{t["lead"]}</p>'
-            f'<ul class="ticks">{lis}</ul><a class="btn" href="#afspraak">Plan een kennismaking</a></div>{prijzen_traject_html()}</div>')
+            f'{lis}<a class="btn" href="#afspraak">Plan een kennismaking</a></div>{prijzen_traject_html()}</div>')
 
 
 def build_prijzen():

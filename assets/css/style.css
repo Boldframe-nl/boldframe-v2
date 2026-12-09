@@ -453,3 +453,13 @@ ol.traj::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:
 .tier.wide ol.traj{margin-top:18px}
 .tier.wide .tj{max-width:none}
 @media (max-width:900px){.tier.wide{grid-template-columns:minmax(0,1fr)}.tier.wide .tw-traj{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}
+
+details.more{margin:2px 0 18px}
+details.more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--blue);padding:8px 0}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"\2193";font-weight:900}
+details.more[open]>summary::after{content:"\2191"}
+details.more>summary .o,details.more[open]>summary .c{display:none}
+details.more[open]>summary .o{display:inline}
+details.more>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+details.more[open]>ul.ticks{margin-top:4px}
