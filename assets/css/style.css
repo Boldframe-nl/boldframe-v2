@@ -409,6 +409,9 @@ nav li.lang a:hover{background:var(--blue);color:var(--bg)}
 .tier .tfit{margin:10px 0 14px;color:var(--muted);font-size:15px}
 .tier .tkick{margin:0 0 10px;font-weight:800}
 .tier .btn{margin-top:auto;text-align:center}
+.tier .tquote{margin:6px 0 18px;padding:12px 14px;border-left:3px solid var(--blue);background:rgba(24,0,173,.05)}
+.tier .tquote blockquote{margin:0;font-size:14px}
+.tier .tquote figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
 ul.ticks{list-style:none;margin:0 0 20px;padding:0}
 ul.ticks li{position:relative;padding-left:26px;margin:0 0 10px;font-size:15.5px}
 ul.ticks li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:5px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}

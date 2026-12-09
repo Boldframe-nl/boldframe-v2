@@ -80,7 +80,7 @@ HERO_BAND = hero_art(5, ridges=6, top=430, bottom=600, amp=(40, 80), sun=None, s
 
 
 # ---- Prijzen: één bron voor de bedragen op /prijzen/, diensten, home en insights ----
-PRIJS = {"start": 850, "groei": 2450, "partner": 6500}
+PRIJS = {"kickstart": 600, "start": 850, "groei": 2450, "partner": 6500}
 # insights waar onderaan een rustige verwijzing naar /prijzen/ staat
 PRIJS_CTA = {"testen-met-weinig-verkeer", "hoeveel-verkeer-om-te-testen", "meer-conversie-webshop", "conversieratio-berekenen", "goede-conversieratio-webshop", "loont-conversie-optimalisatie"}
 
@@ -1363,7 +1363,7 @@ INSIGHTS = {
             "Het resultaat is dat hij zich onvoldoende kan verdiepen in wat er getest moet worden, waardoor er te weinig onderzoek gedaan wordt en iets ontstaat wat we spaghetti-testen noemen. Je gooit wat spaghetti (tests) tegen de muur en kijkt wat er blijft hangen (winnaars). Dat levert een duur programma op dat zijn volle potentieel niet haalt, omdat de hypotheses en testideeën onvoldoende door onderzoek worden ondersteund. CRO is een specialisme, geen skill die je er zomaar even bij doet, naar mijn mening in ieder geval.",
             "<strong>3. Verkeer blijven kopen.</strong> Als je niet test, blijf je steeds duurder wordend verkeer kopen via Meta, Google Ads of andere kanalen. Op een gegeven moment loop je met je shop achter bij de concurrentie en kun je de bedragen voor advertentieverkeer niet meer opbrengen.",
             "## Wat betaal je bij Boldframe?",
-            "Bij Boldframe betaal je een vast bedrag per maand, afhankelijk van je aantal bestellingen. Start (\u20ac850 per maand) is voor shops met 500 tot 1.000 bestellingen per maand, Groei (\u20ac2.450 per maand) voor shops vanaf 1.000 bestellingen en Partner (\u20ac6.500 per maand) vanaf ongeveer 5.000 bestellingen. Alle bedragen zijn exclusief btw. Start en Groei zijn maandelijks opzegbaar. Heb je minder dan 500 bestellingen per maand, dan geven we je liever advies zonder testprogramma. <a href='/prijzen/'>Bekijk wat er per niveau bij zit</a>.",
+            "Bij Boldframe betaal je een vast bedrag per maand, afhankelijk van je aantal bestellingen. Start (\u20ac850 per maand) is voor shops met 500 tot 1.000 bestellingen per maand, Groei (\u20ac2.450 per maand) voor shops vanaf 1.000 bestellingen en Partner (\u20ac6.500 per maand) vanaf ongeveer 5.000 bestellingen. Alle bedragen zijn exclusief btw. Start en Groei zijn maandelijks opzegbaar. Heb je minder dan 500 bestellingen per maand, dan is er de CRO Kickstart: vier maanden onderzoek en verbeteringen voor €600 per maand, zonder A/B-tests. <a href='/prijzen/'>Bekijk wat er per niveau bij zit</a>.",
             "## Verdient het zich terug?",
             "Op onze <a href='/prijzen/'>prijzenpagina</a> staat een rekentool waarmee je uitrekent of het programma loont voor jouw webshop. De tool houdt rekening met onze eigen prijzen en geeft een indicatie van het niveau dat bij je webshop past.",
         ],
@@ -1373,7 +1373,7 @@ INSIGHTS = {
             ("Wat kost conversie-optimalisatie per maand?", "In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 tot \u20ac2.000 per maand. Bij Boldframe begint een testprogramma vanaf \u20ac850 per maand voor shops met 500 tot 1.000 bestellingen per maand."),
             ("Wat kost een CRO-audit?", "Dat hangt af van de omvang van je webshop en de hoeveelheid data die er al is. Je kunt starten met een gratis website scan; daarna bepalen we samen welke diepgang past."),
             ("Is conversie-optimalisatie maandelijks opzegbaar?", "Bij Boldframe zijn Start en Groei maandelijks opzegbaar. Het Partner-traject duurt vier maanden."),
-            ("Hoeveel bestellingen heb ik nodig?", "Voor een betrouwbaar testprogramma raden we minimaal 500 bestellingen per maand aan. Heb je er minder, dan geven we je liever advies zonder tests en helpen we je groeien naar het punt waarop testen zin heeft."),
+            ("Hoeveel bestellingen heb ik nodig?", "Voor een betrouwbaar testprogramma raden we minimaal 500 bestellingen per maand aan. Heb je er minder, dan werken we met de CRO Kickstart: onderzoek en verbeteringen zonder tests, en we helpen je groeien naar het punt waarop testen zin heeft."),
             ("Wat kost een freelance CRO-specialist?", "<a href='https://searchlab.nl/kosten/wat-kost-conversie-optimalisatie' rel='noopener nofollow'>Searchlab</a> noemt \u20ac1.000 tot \u20ac4.000 per maand. Bij een uurtarief zonder maximum kunnen de kosten onverwacht hoog uitvallen, dus spreek vooraf een maximaal aantal uren af."),
         ],
     },
@@ -2118,8 +2118,8 @@ def build_diensten():
 
 
 PRIJZEN_ALLE = [
-    "Minimaal 500 bestellingen per maand. Daaronder kun je niet betrouwbaar testen. Dan geven we je liever advies zonder tests.",
-    "Maandelijks opzegbaar.",
+    "Voor Start, Groei en Partner: minimaal 500 bestellingen per maand. Daaronder meet je met een A/B-test alleen heel grote effecten. Dan werken we met onderzoek en de CRO Kickstart.",
+    "Start en Groei zijn maandelijks opzegbaar.",
     "Een kennismaking waarin we ook kijken of experimenteren bij je past, en hoe je met je eigen klanten omgaat.",
     "Testafspraken vooraf: hoe zeker we willen zijn, hoe lang een test loopt en welk effect we met jouw verkeer kunnen meten.",
     "Een steekproefberekening met je eigen cijfers vóór de start.",
@@ -2131,23 +2131,29 @@ PRIJZEN_ALLE = [
 ]
 
 PRIJZEN_TIERS = [
-    {"key": "partner", "name": "Partner", "fit": "Voor grotere shops (richtlijn: vanaf ongeveer 5.000 bestellingen per maand) die experimenteren tot de kern van hun groei willen maken.",
-     "lead": "Alles uit Groei, en daarnaast:", "items": [
-        "4 tot 6 tests per maand, afhankelijk van verkeer.",
-        "In 16 weken bouwen we samen je eigen experimenteersysteem op, zodat je team zelf kan testen. Daarna blijven we meekijken als kwaliteitscontrole. Je ziet de stappen hieronder.",
-        "Dit traject duurt vier maanden en kost in totaal €26.000 (vier maandelijkse termijnen van €6.500). Daarna kun je door voor €1.250 per maand.",
-        "Wekelijks een vast overleg van 45 minuten.",
-        "Rechtstreekse lijn: we reageren op werkdagen binnen twee uur.",
-        "Elk kwartaal komen we een dag bij je langs: je team, je magazijn, je klantenservice.",
-        "Tien klantgesprekken per kwartaal en een usability-test waarbij je team live meekijkt.",
-        "Alle inzichten vertalen we naar je marketing, samen met je inhouse marketingteam of in direct overleg met je externe marketingpartner, zodat we samen, mede door de inzichten, tot een beter resultaat komen.",
-        "Gesprekken met ervaren CRO-specialisten (onder meer via GrowthMentor en LinkedIn) die meekijken naar jouw case.",
-        "Een AI-kennisbank die we samen met je opbouwen. Je team stelt er via een chat vragen aan en krijgt antwoord op basis van alle learnings uit onderzoek en tests, voor productontwikkeling, inkoop en marketing. Ontbreekt er informatie of is een antwoord onbevredigend, dan doen we onderzoek zodat we de juiste datapunten hebben.",
-        "Rapportage per rol (eigenaar, marketeer, e-commercemanager, directie), met de uitslag in één zin bovenaan.",
-        "Een kwartaalpresentatie van de resultaten aan je hele team.",
-        "Een jaarlijkse strategiedag voor het komende jaar.",
-        "We bellen je na elke test, ook als er geen winnaar is.",
-        "Beschikbaar voor maximaal twee klanten tegelijk.",
+    {"key": "kickstart", "name": "CRO Kickstart", "unit": "per maand, vier maanden lang",
+     "fit": "Voor webshops met minder dan 500 bestellingen per maand. Daar kun je niet betrouwbaar testen, dus werken we met onderzoek en voeren we direct door.",
+     "lead": "", "items": [
+        "Een traject van vier maanden, in totaal €2.400 (vier maandelijkse termijnen van €600). Het heeft een vaste einddatum en is geen doorlopend abonnement.",
+        "Onderzoek vooraf: datacheck, analyse van je site, vergelijking met concurrenten, een koopmotieven-survey, je reviews en klantvragen en wat klanten elders over jou en je concurrenten zeggen.",
+        "De eerste duidelijke verbeteringen voeren we al in de eerste maand door.",
+        "Daarna voeren we elke maand één gebundeld thema door, dat uit het onderzoek volgt, en dat we samen met je kiezen.",
+        "We meten vooraf en achteraf als indicatie. Zonder A/B-test bewijzen we geen effect, en we beloven geen stijging van je omzet.",
+        "Een logboek met elke wijziging en elke bevinding. Alles is van jou.",
+        "Maandelijks een kort overleg, reactie binnen drie werkdagen.",
+        "In het kennismakingsgesprek bespreken we wat je na vier maanden verwacht, zodat we dat vooraf op één lijn hebben.",
+        "Na vier maanden kun je stoppen, doorgaan met doorvoeren voor een maandbedrag of uurtarief dat we in een voorstel afspreken, of doorgroeien naar Start.",
+    ], "quote": ("Hij denkt mee, schakelt snel en weet technische wensen perfect te vertalen naar een gebruiksvriendelijke website.", "Robin Kanters", "Ecodor, over het bouwen van hun webshop")},
+    {"key": "start", "name": "Start", "fit": "Voor webshops met 500 tot 1.000 bestellingen per maand die met een goed fundament willen beginnen.",
+     "lead": "", "items": [
+        "Gemiddeld één test per maand, afhankelijk van je verkeer: bij rond 500 bestellingen is dat meestal één grotere test per vier tot acht weken, aangevuld met micro-conversies. Elke test is gebaseerd op onderzoek. Is er te weinig verkeer voor een betrouwbare test, dan kiezen we voor grotere tests en meer onderzoek.",
+        "Een goed fundament in de eerste maand: datacheck, analyse van je site, vergelijking met concurrenten en een eerste doelenboom.",
+        "Klantonderzoek met een koopmotieven-survey en een funnelbreakdown op basis van heatmaps en opnames.",
+        "Kleine verbeteringen die uit het onderzoek volgen voeren we direct door.",
+        "Na elke test een bericht met het resultaat en de learning, elk kwartaal een rapport en maandelijks een kort overleg.",
+        "Een ideeënkanaal waar je team testideeën aandraagt.",
+        "Reactie binnen drie werkdagen.",
+        "Doorgroeien naar Groei kan elke maand, zonder opnieuw te beginnen: onderzoek en testgeschiedenis blijven van jou.",
     ]},
     {"key": "groei", "name": "Groei", "fit": "Voor webshops met 1.000 bestellingen per maand of meer die doorlopend willen testen en leren.",
      "lead": "", "items": [
@@ -2161,16 +2167,23 @@ PRIJZEN_TIERS = [
         "Elk jaar een grotere onderzoeksronde: 5 tot 8 klantgesprekken en een usability-test.",
         "Tweewekelijks overleg, reactie binnen één werkdag.",
     ]},
-    {"key": "start", "name": "Start", "fit": "Voor webshops met 500 tot 1.000 bestellingen per maand die met een goed fundament willen beginnen.",
-     "lead": "", "items": [
-        "1 tot 2 tests per maand, afhankelijk van verkeer, elk gebaseerd op onderzoek. Is er te weinig verkeer voor een betrouwbare test, dan kiezen we voor grotere tests en meer onderzoek.",
-        "Een goed fundament in de eerste maand: datacheck, analyse van je site, vergelijking met concurrenten en een eerste doelenboom.",
-        "Klantonderzoek met een koopmotieven-survey en een funnelbreakdown op basis van heatmaps en opnames.",
-        "Kleine verbeteringen die uit het onderzoek volgen voeren we direct door.",
-        "Na elke test een bericht met het resultaat en de learning, elk kwartaal een rapport en maandelijks een kort overleg.",
-        "Een ideeënkanaal waar je team testideeën aandraagt.",
-        "Reactie binnen drie werkdagen.",
-        "Doorgroeien naar Groei kan elke maand, zonder opnieuw te beginnen: onderzoek en testgeschiedenis blijven van jou.",
+    {"key": "partner", "name": "Partner", "price": "€26.000", "unit": "eenmalig traject van vier maanden, in vier termijnen", "fit": "Voor grotere shops (richtlijn: vanaf ongeveer 5.000 bestellingen per maand) die experimenteren tot de kern van hun groei willen maken.",
+     "lead": "Alles uit Groei, en daarnaast:", "items": [
+        "4 tot 6 tests per maand, afhankelijk van verkeer.",
+        "In 16 weken bouwen we samen je eigen experimenteersysteem op, zodat je team zelf kan testen. Daarna blijven we meekijken als kwaliteitscontrole. Je ziet de stappen hieronder.",
+        "Dit is een traject met een begin en een eind: vier maanden, voor een vast bedrag van €26.000, in vier termijnen van €6.500. Daarna kun je door voor €1.250 per maand.",
+        "Wekelijks een vast overleg van 45 minuten.",
+        "Rechtstreekse lijn: we reageren op werkdagen binnen twee uur.",
+        "Elk kwartaal komen we een dag bij je langs: je team, je magazijn, je klantenservice.",
+        "Tien klantgesprekken per kwartaal en een usability-test waarbij je team live meekijkt.",
+        "Alle inzichten vertalen we naar je marketing, samen met je inhouse marketingteam of in direct overleg met je externe marketingpartner, zodat we samen, mede door de inzichten, tot een beter resultaat komen.",
+        "Gesprekken met ervaren CRO-specialisten (onder meer via GrowthMentor en LinkedIn) die meekijken naar jouw case.",
+        "Een AI-kennisbank die we samen met je opbouwen. Je team stelt er via een chat vragen aan en krijgt antwoord op basis van alle learnings uit onderzoek en tests, voor productontwikkeling, inkoop en marketing. Ontbreekt er informatie of is een antwoord onbevredigend, dan doen we onderzoek zodat we de juiste datapunten hebben.",
+        "Rapportage per rol (eigenaar, marketeer, e-commercemanager, directie), met de uitslag in één zin bovenaan.",
+        "Een kwartaalpresentatie van de resultaten aan je hele team.",
+        "Een jaarlijkse strategiedag voor het komende jaar.",
+        "We bellen je na elke test, ook als er geen winnaar is.",
+        "Beschikbaar voor maximaal twee klanten tegelijk.",
     ]},
 ]
 
@@ -2178,9 +2191,10 @@ PRIJZEN_FAQ = [
     ("Waarom betaal ik bij Partner hetzelfde als jullie minder zelf doen?", "Het bedrag blijft gelijk omdat onze begeleiding intensief blijft. Het werk verschuift, het resultaat niet: er worden nog steeds 4 tot 6 tests per maand gedraaid, jullie eigenaar voert ze uit en wij sturen bij, controleren elke uitslag en bouwen de kennisbank op. Je betaalt voor een volwaardig programma dat na 16 weken van jullie is."),
     ("Garanderen jullie een stijging?", "Nee, dat kan niemand eerlijk beloven. Wat we wel garanderen: elke wijziging is gebaseerd op onderzoek en een test, en je weet elke maand waar het geld naartoe ging."),
     ("Wat als een test geen winnaar oplevert?", "Dan weten we iets wat we eerst niet wisten en bouwen we daarop door. Een test zonder winnaar is geen mislukking maar nieuw onderzoek. Hij staat gewoon in het rapport, met wat we ervan leren."),
-    ("Waarom minimaal 500 bestellingen per maand?", "Met minder verkeer duurt een test maanden en is de uitkomst onbetrouwbaar. Dan geven we je liever advies zonder tests, en helpen we je groeien naar het punt waarop testen wel zin heeft."),
+    ("Waarom minimaal 500 bestellingen per maand?", "Met minder verkeer meet je in acht weken alleen nog heel grote effecten, en een test duurt maanden. Daarom werken we onder die grens niet met A/B-tests, maar met onderzoek en wijzigingen die we direct doorvoeren. Dat is de CRO Kickstart."),
+    ("Wat is de CRO Kickstart?", "Een traject van vier maanden voor webshops met minder dan 500 bestellingen per maand, voor €600 per maand. We doen onderzoek naar je klanten, voeren de eerste verbeteringen direct door, bundelen daarna elke maand één thema en meten vooraf en achteraf als indicatie. We beloven geen stijging van je omzet: zonder A/B-test kunnen we het effect niet bewijzen."),
     ("Wanneer zie ik de eerste resultaten?", "Na de eerste maand heb je een basisonderzoek met de eerste inzichten en doelen, en draait je eerste test. Binnen 1 tot 2 maanden volgt de eerste testuitslag, afhankelijk van je verkeer en de looptijd per test. Die uitslag geeft meestal al aan welk thema we verder kunnen uitdiepen. Niet elke test wint, maar elke test leert ons iets."),
-    ("Kan ik maandelijks opzeggen?", "Ja. Stopt de samenwerking, dan dragen we al je onderzoek, inzichten en testresultaten netjes aan je over."),
+    ("Kan ik maandelijks opzeggen?", "Start en Groei zijn maandelijks opzegbaar. De CRO Kickstart is een traject van vier maanden en Partner een traject van vier maanden met een vast bedrag. Stopt de samenwerking, dan dragen we al je onderzoek, inzichten en testresultaten netjes aan je over."),
     ("Wat doen jullie niet?", "We optimaliseren niet met nep-urgentie, nep-schaarste of andere trucjes die het conversieratio kunstmatig laten stijgen. Zie het blok Zo testen wij hierboven."),
 ]
 
@@ -2241,16 +2255,22 @@ def prijzen_tier_html(t, i):
     lis = "".join(f"<li>{x}</li>" for x in t["items"])
     lead = f'<p class="tkick">{t["lead"]}</p>' if t["lead"] else ""
     feat = " feat" if t["key"] == "groei" else ""
+    price = t.get("price") or eur_nl(PRIJS[t["key"]])
+    unit = t.get("unit", "per maand")
+    quote = ""
+    if t.get("quote"):
+        q, n, r = t["quote"]
+        quote = f'<figure class="tquote"><blockquote>{q}</blockquote><figcaption><b>{n}</b>, {r}</figcaption></figure>'
     return (f'<div class="tier{feat}" data-reveal style="--d:{i}"><h3>{t["name"]}</h3>'
-            f'<p class="tprice">{eur_nl(PRIJS[t["key"]])} <small>per maand</small></p><p class="tfit">{t["fit"]}</p>{lead}'
-            f'<ul class="ticks">{lis}</ul><a class="btn" href="#afspraak">Plan een kennismaking</a></div>')
+            f'<p class="tprice">{price} <small>{unit}</small></p><p class="tfit">{t["fit"]}</p>{lead}'
+            f'<ul class="ticks">{lis}</ul>{quote}<a class="btn" href="#afspraak">Plan een kennismaking</a></div>')
 
 
 def build_prijzen():
     tiers = "".join(prijzen_tier_html(t, i) for i, t in enumerate(PRIJZEN_TIERS))
     alle = "".join(f"<li>{x}</li>" for x in PRIJZEN_ALLE)
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in PRIJZEN_FAQ)
-    body = f'''<header class="hero">{HERO_BG}<h1 class="case">Vast bedrag, geen verrassingen.</h1><p>Drie niveaus voor webshops die serieus willen experimenteren. Je betaalt een vast bedrag per maand, maandelijks opzegbaar. Daarvoor onderzoeken we je klanten, testen we wat daaruit komt en voeren we de winnaars door.</p><a class="btn" href="#afspraak">Plan een kennismaking</a></header>
+    body = f'''<header class="hero">{HERO_BG}<h1 class="case">Vast bedrag, geen verrassingen.</h1><p>Vier niveaus voor webshops die serieus willen verbeteren, van een eerste onderzoekstraject tot een volledig testprogramma. Je betaalt een vast bedrag. Start en Groei zijn maandelijks opzegbaar. Daarvoor onderzoeken we je klanten, testen we wat daaruit komt en voeren we de winnaars door.</p><a class="btn" href="#afspraak">Plan een kennismaking</a></header>
 <section><h2 data-reveal>Zo testen wij</h2>
 <p class="lead" data-reveal style="max-width:66ch">Wij optimaliseren je webshop niet met trucjes. Je krijgt van ons geen aftelbalken die niet kloppen, geen “1000+ keer bekeken” en geen “nog maar 1 op voorraad” als dat niet waar is. Echte voorraadinformatie mag natuurlijk wel.</p>
 <p class="lead" data-reveal style="max-width:66ch">Wij geloven dat een prettige ervaring ervoor zorgt dat klanten terugkomen en je aanbevelen. Elke test komt voort uit onderzoek naar jouw klanten, en we sturen niet op een cijfer dat alleen mooi oogt. Een test die misleidt voeren we niet uit, ook niet als je erom vraagt.</p></section>
@@ -2260,11 +2280,11 @@ def build_prijzen():
 <li><strong>Je laat wijzigingen bouwen zonder te weten wat ze opleveren.</strong> Je betaalt voor aanpassingen en hebt geen idee of ze helpen. Soms schaden ze zelfs.</li>
 <li><strong>Je past zelf widgets toe omdat de concurrent het ook doet, of op onderbuikgevoel.</strong> Een sticky add-to-cart-knop kan bij de ene webshop winnen en bij de andere serieus veel geld kosten. Zonder te testen weet je gewoon niet of het voor jouw shop werkt.</li></ul>
 <p class="lead" data-reveal style="max-width:66ch">Wij geloven dat een sterk experimentenprogramma centraal hoort te staan in de innovatie van je shop, en dat het helpt om beter te presteren dan je directe concurrenten.</p>
-<p data-reveal style="max-width:66ch;color:var(--muted)">Heb je minder dan 500 bestellingen per maand, dan kun je niet betrouwbaar testen. Dan werken we met onderzoek en voeren we direct door, en meten we vooraf en achteraf als indicatie.</p></section>
-<section><h2 data-reveal>Kies je niveau</h2><p class="lead" data-reveal style="max-width:66ch">Het aantal bestellingen per maand bepaalt welk niveau past, omdat dat bepaalt welk effect we betrouwbaar kunnen meten. Alle bedragen zijn exclusief btw.</p>
+<p data-reveal style="max-width:66ch;color:var(--muted)">Heb je minder dan 500 bestellingen per maand, dan meet je met een A/B-test alleen nog heel grote effecten. Dan werken we met onderzoek en voeren we direct door, en meten we vooraf en achteraf als indicatie. Dat is de CRO Kickstart.</p></section>
+<section><h2 data-reveal>Kies je niveau</h2><p class="lead" data-reveal style="max-width:66ch">Het aantal bestellingen per maand bepaalt welk niveau past, omdat dat bepaalt welk effect we betrouwbaar kunnen meten. Onder 500 bestellingen kies je de CRO Kickstart. Alle bedragen zijn exclusief btw.</p>
 <div class="tiers">{tiers}</div></section>
 {prijzen_traject_html()}
-<section><h2 data-reveal>Voor alle niveaus</h2><ul class="ticks wide" data-reveal>{alle}</ul></section>
+<section><h2 data-reveal>Voor Start, Groei en Partner</h2><ul class="ticks wide" data-reveal>{alle}</ul></section>
 <section><h2 data-reveal>Van jou, ook als we stoppen</h2>
 <p class="lead" data-reveal style="max-width:66ch">Alles wat we voor je ontdekken is en blijft van jou: het onderzoek, de inzichten, de testresultaten en je testgeschiedenis. Stopt de samenwerking, om welke reden dan ook, dan dragen we alles netjes aan je over. Kennis gaat nooit verloren.</p>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Onze eigen werkwijze en templates blijven van Boldframe. Anonieme learnings die niet naar jou herleidbaar zijn mogen we delen, tenzij je dat liever niet wilt.</p></section>
@@ -2280,13 +2300,13 @@ def build_prijzen():
 <label for="prijs-ord">Bestellingen per maand</label><input type="number" id="prijs-ord" min="0" value="1200">
 <label for="prijs-aov">Gemiddelde bestelwaarde (€)</label><input type="number" id="prijs-aov" min="0" value="80">
 <label for="prijs-marge">Brutomarge (%)</label><input type="number" id="prijs-marge" min="1" max="100" value="40">
-<label for="prijs-pak">Niveau</label><select id="prijs-pak"><option value="{PRIJS["start"]}">Start ({eur_nl(PRIJS["start"])} per maand)</option><option value="{PRIJS["groei"]}" selected>Groei ({eur_nl(PRIJS["groei"])} per maand)</option><option value="{PRIJS["partner"]}">Partner ({eur_nl(PRIJS["partner"])} per maand)</option></select>
+<label for="prijs-pak">Niveau</label><select id="prijs-pak"><option value="{PRIJS["start"]}">Start ({eur_nl(PRIJS["start"])} per maand)</option><option value="{PRIJS["groei"]}" selected>Groei ({eur_nl(PRIJS["groei"])} per maand)</option><option value="{PRIJS["partner"]}">Partner ({eur_nl(PRIJS["partner"])} per maand, vier maanden)</option></select>
 <div class="tool-out" id="prijs-out" aria-live="polite"></div></div></section>
 <section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>
 <section><h2 data-reveal>Past dit bij je webshop?</h2><p class="lead" data-reveal style="max-width:66ch">Plan een kennismaking van 30 minuten. We kijken samen naar je verkeer, je doelen en welk niveau past, en of experimenteren bij je past.</p><p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>'''
     return page(
         "Prijzen",
-        f"Vaste maandbedragen voor een onderzoeks- en testprogramma voor je webshop: Start {eur_nl(PRIJS['start'])}, Groei {eur_nl(PRIJS['groei'])} en Partner {eur_nl(PRIJS['partner'])} per maand, maandelijks opzegbaar.",
+        f"Vaste bedragen voor onderzoek en testen voor je webshop: CRO Kickstart {eur_nl(PRIJS['kickstart'])} per maand (vier maanden), Start {eur_nl(PRIJS['start'])}, Groei {eur_nl(PRIJS['groei'])} per maand en Partner eenmalig {eur_nl(PRIJS['partner']*4)} in vier termijnen.",
         "/prijzen/",
         body,
         faq_schema(PRIJZEN_FAQ),

@@ -497,8 +497,8 @@ document.addEventListener("pointermove", (e) => {
       const o = val("prijs-ord"), a = val("prijs-aov"), m = val("prijs-marge");
       if (!(o > 0 && a > 0 && m > 0 && m <= 100)) { out.textContent = T("Vul bestellingen, bestelwaarde en marge in voor een indicatie.", "Fill in orders, order value and margin for an indication."); return; }
       if (o < 500) {
-        out.innerHTML = T("Onder 500 bestellingen per maand kunnen we niet betrouwbaar testen. We geven je dan liever advies zonder testprogramma en helpen je groeien naar meer bestellingen.",
-          "Below 500 orders per month we cannot test reliably. We would rather give you advice without a testing programme and help you grow towards more orders.");
+        out.innerHTML = T("Onder 500 bestellingen per maand meet een A/B-test alleen heel grote effecten. Daarom is er de CRO Kickstart: vier maanden onderzoek en verbeteringen voor €600 per maand, zonder A/B-tests.",
+          "Below 500 orders per month an A/B test only measures very large effects. That is why there is the CRO Kickstart: four months of research and improvements for €600 per month, without A/B tests.");
         return;
       }
       const sug = o >= 5000 ? opts[2] : o >= 1000 ? opts[1] : opts[0];
