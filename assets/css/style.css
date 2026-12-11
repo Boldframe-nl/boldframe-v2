@@ -470,3 +470,11 @@ details.more[open]>ul.ticks{margin-top:4px}
 .art .tbl th,.art .tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
 .art .tbl td{text-align:right;font-weight:800;white-space:nowrap}
 .art .tbl .src{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+.art .tbl.prio{max-width:none;overflow-x:auto}
+.art .tbl.prio table{min-width:640px;font-size:16px}
+.art .tbl.prio th,.art .tbl.prio td{vertical-align:top}
+.art .tbl.prio thead th{font-size:14px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--line)}
+.art .tbl.prio tbody th{font-weight:400}
+.art .tbl.prio td{text-align:left;font-weight:400;white-space:normal}
+.art .tbl.prio td.n{text-align:center;font-weight:800;white-space:nowrap}

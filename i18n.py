@@ -203,7 +203,7 @@ def to_english(html, nl_path):
             f["action"] = rewrite_href(f["action"])
     for td in soup.select(".tbl td"):
         t = td.get_text()
-        if re.fullmatch(r"\d+,\d+%", t):
+        if re.fullmatch(r"\d+,\d+%?", t):
             td.string = t.replace(",", ".")
     html_tag = soup.find("html")
     html_tag["lang"] = "en"
