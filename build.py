@@ -186,7 +186,7 @@ CASES = {
             {"text": "5,6×", "label": "omzet in 2026 t/m 5 oktober, ten opzichte van 2024 op jaarbasis"},
             {"text": "≈ 8×", "label": "prognose voor heel 2026, ten opzichte van 2024 op jaarbasis"},
             {"text": "79–82%", "label": "van de omzet komt via mobiel"},
-            {"count": 36, "suffix": "%", "label": "winrate over 25 tests, waarvan er één nog loopt"},
+            {"count": 25, "suffix": "", "label": "tests gedraaid sinds april 2026, waarvan er één nog loopt"},
         ],
         "blocks": [
             {"type": "text", "h2": "Het uitgangspunt", "paras": [
@@ -229,7 +229,7 @@ CASES = {
             {"type": "cards", "h2": "Hoe we testen, en wat dat betekent", "lead": "Cijfers zijn pas bruikbaar als je weet hoe ze tot stand kwamen.",
              "items": [
                  ("Indicatief, niet absoluut", "flask", "Onze uitslagen komen vaak uit op een chance to beat van ongeveer 90 tot 95%. Dat is sterk genoeg om op te sturen, maar geen wetenschappelijk bewijs. Bij Ecodor kiezen we daar bewust voor: een hoge testsnelheid en snel winsten boeken weegt zwaarder dan 100% zekerheid."),
-                 ("Niet elke test wint", "cross", "Over 25 tests, waarvan er één nog loopt, is de winrate op dit moment 36%; de rest was negatief of onbeslist. Dat is precies waarom we testen: een verliezer gaat niet live, dus de shop wordt niet slechter. Een negatieve uitslag stuurt bovendien de volgende hypothese."),
+                 ("Niet elke test wint", "cross", "Van de 25 tests, waarvan er één nog loopt, won het merendeel niet: ze waren negatief, onbeslist of hadden te weinig data om iets te bewijzen. Dat is precies waarom we testen: een verliezer gaat niet live, dus de shop wordt niet slechter. Een negatieve uitslag stuurt bovendien de volgende hypothese."),
                  ("Dit is een selectie", "search", "Hier staan vooral de tests met aanzienlijke winst, aangevuld met recente verliezers en onbeslist gebleven tests. Het zijn niet alle tests die we hebben gedraaid."),
              ]},
             {"type": "text", "h2": "Wat het heeft opgeleverd", "paras": [
@@ -247,7 +247,7 @@ CASES = {
                 "hyp": "Als we de introtekst vervangen door vier scanbare bullets die de grootste twijfels beantwoorden (werkt het echt, werkt het op mijn materiaal, komt mijn huisdier terug, is het veilig), stijgt de omzet per bezoeker, omdat bezoekers direct boven de knop in één oogopslag het bewijs zien.",
                 "metrics": [("-7,5%", "Omzet per bezoeker", "90%-interval -26% tot +17%"), ("+4,3%", "Add-to-cart", "73% kans"), ("-5,5%", "Conversieratio", "31% kans"), ("Gelijk", "Gemiddelde orderwaarde", "€36,31 tegen €36,38")],
                 "note": "De test liep 29 dagen met 1.240 bezoekers en 245 orders, alleen op mobiel geanalyseerd. De besluitregel was: duidelijk hogere omzet per bezoeker, of inconclusief en niet negatief, betekent doorvoeren. Dat is niet gehaald, dus de huidige teksten blijven staan.",
-                "learn": "Een tekstwijziging op één productlijn is bij Ecodor te klein om te meten: bij ongeveer 250 orders per maand zie je pas een effect van zo’n 20%. Meer mensen in de winkelwagen betekent ook hier niet meer omzet. Een eerdere test in dezelfde richting leek +42% op slechts 35 orders, en met zeven keer zoveel orders verdween dat effect. Daarom testen we bij Ecodor voortaan alleen nog grote, sitebrede ingrepen, zoals aanbod, verzendkosten en garantie. Kleine tekst- en UX-verbeteringen voeren we op basis van onderzoek direct door, of we laten ze.",
+                "learn": "Een tekstwijziging op één productlijn is bij Ecodor te klein om te meten: bij ongeveer 250 orders per maand zie je pas een effect van zo’n 20%. Meer mensen in de winkelwagen betekent ook hier niet meer omzet. Daarom testen we bij Ecodor voortaan alleen nog grote, sitebrede ingrepen, zoals aanbod, verzendkosten en garantie. Kleine tekst- en UX-verbeteringen voeren we op basis van onderzoek direct door, of we laten ze.",
                 "pinned": False,
             },
             {
@@ -2376,7 +2376,7 @@ def build_prijzen():
 <section><h2 data-reveal>Wat onze tests tot nu toe opleverden</h2><p class="lead" data-reveal style="max-width:66ch">De rekenhulp hieronder is een rekensom. Dit zijn de uitslagen die we zelf hebben gepubliceerd, bij een webshop voor huisdierproducten en een webshop voor dierenvoeding.</p>
 <div class="facts proof" data-reveal>
 <div><h3>+10,5%</h3><p>Mediaan van de omzet per bezoeker bij onze zeven gepubliceerde winnaars. Het bereik loopt van +2,6% tot +49,9%.</p></div>
-<div><h3>3 van de 5</h3><p>Afgeronde tests bij de webshop voor dierenvoeding werden een winnaar. Bij de huisdiershop is de winrate over 25 tests 36%, waarvan er één nog loopt.</p></div>
+<div><h3>3 van de 5</h3><p>Afgeronde tests bij de webshop voor dierenvoeding werden een winnaar. Bij de huisdiershop draaiden we 25 tests, waarvan het merendeel niet won.</p></div>
 <div><h3>-10,9% tot -27%</h3><p>Omzet per bezoeker bij drie verliezers: een sticky add-to-cart-balk, een opgeschoonde categoriepagina en groene tekstlinks. Dankzij de test gingen ze niet live.</p></div>
 </div>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Lees dit voorzichtig. Het zijn uitslagen binnen de test, vaak met een zekerheid van 90 tot 95%, en het effect van een winnaar kan in de praktijk lager uitvallen. Een winnaar bij de ene shop kan bij de andere verliezen. Daarom gaat de rekenhulp uit van slechts +3% per winnaar, en beloven we geen stijging. <a href="/cases/ecodor/">Bekijk alle uitslagen in de Ecodor-case</a>.</p></section>
