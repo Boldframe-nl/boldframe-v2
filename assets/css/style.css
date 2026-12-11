@@ -478,3 +478,7 @@ details.more[open]>ul.ticks{margin-top:4px}
 .art .tbl.prio tbody th{font-weight:400}
 .art .tbl.prio td{text-align:left;font-weight:400;white-space:normal}
 .art .tbl.prio td.n{text-align:center;font-weight:800;white-space:nowrap}
+.hero-sub{margin-top:14px;font-size:16px}
+.hero-sub a{color:inherit;text-decoration:underline}
+ul.check{margin:8px 0 18px;padding-left:22px;max-width:66ch}
+ul.check li{margin:6px 0}

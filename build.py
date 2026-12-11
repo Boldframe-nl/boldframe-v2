@@ -1564,7 +1564,7 @@ DIENSTEN_FAQ = [
 
 OVER_ONS_STATS = [
     (25, "+", "Webshops geholpen met onderzoek, nieuwbouw en conversie-optimalisatie"),
-    (3, "", "Nieuwe shops per maand, bewust — voor diepgang in plaats van volume"),
+    (3, "", "Nieuwe shops per maand, bewust, voor diepgang in plaats van volume"),
 ]
 
 # Uitgebreide versie van de 4 stappen, voor de aparte Werkwijze-pagina.
@@ -2072,14 +2072,16 @@ def build_home():
         f'<li data-reveal style="--d:{i}"><a class="row" href="/insights/{slug}/"><h3>{INSIGHTS[slug]["title"]}</h3><span>{fmt_date(INSIGHTS[slug]["date"])}</span></a></li>'
         for i, slug in enumerate(LIVE_ORDER)
     )
-    body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Data-gedreven conversie-optimalisatie met A/B-tests voor webshops die meer omzet willen halen uit bezoekers die ze al hebben.</p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></header>
+    body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Ik help webshops die direct aan consumenten verkopen, vooral op Shopify en WooCommerce, aan meer omzet uit de bezoekers die ze al hebben. Eerst onderzoek naar jouw klanten, dan verbeteringen die ik doorvoer en, waar je genoeg bestellingen hebt, toets met A/B-tests.</p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a><p class="hero-sub"><a href="/werkwijze/#voorbeeldtraject">Bekijk hoe een traject eruitziet →</a></p></header>
 {build_logo_wall()}
+<section class="who"><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Wie werkt er aan jouw webshop?</h2>
+<p class="lead" data-reveal style="max-width:66ch">Ik, Roy. Geen bureau waar jouw project bij iemand anders terechtkomt. Ik werk al elf jaar in e-commerce, begon als webshopbouwer en richt me nu volledig op onderzoek en conversie-optimalisatie. Ik neem maximaal drie nieuwe webshops per maand aan, zodat er altijd tijd is voor jouw project. Alle inzichten en testresultaten blijven van jou. <a href="/over-ons/">Meer over mij →</a></p></div></div></section>
 <section><h2 data-reveal>Cases</h2><p class="lead" data-reveal>Open een case om te zien wat we testten, waarom, en wat het opleverde. <a href="/cases/">Alle cases →</a></p><ul class="list">{case_rows}</ul></section>
 {build_testimonials()}
 {build_branches_section()}
 <section><h2 data-reveal>Prijzen</h2><p class="lead" data-reveal>Een vast bedrag per maand, maandelijks opzegbaar, vanaf {eur_nl(PRIJS["start"])}. <a href="/prijzen/">Bekijk de drie niveaus →</a></p></section>
 <section><h2 data-reveal>Insights</h2><p class="lead" data-reveal>Wat we zien gebeuren in de markt, met een tool om direct mee aan de slag te gaan. <a href="/insights/">Alle insights →</a></p><ul class="insight-list">{insight_rows}</ul></section>{build_signup()}'''
-    return page("Van kliks naar klanten", "Data-gedreven conversie-optimalisatie voor MKB-webshops. Boldframe dicht conversie-lekken op basis van A/B-tests, niet op onderbuikgevoel.", "/", body)
+    return page("Van kliks naar klanten", "Conversie-optimalisatie voor DTC- en B2C-webshops, vooral Shopify en WooCommerce. Eerst onderzoek naar je klanten, dan verbeteringen en A/B-tests, geen onderbuikgevoel.", "/", body)
 
 
 def build_stub(title, path):
@@ -2186,6 +2188,7 @@ PRIJZEN_TIERS = [
     {"key": "start", "name": "Start", "fit": "Voor webshops met 500 tot 1.000 bestellingen per maand die met een goed fundament willen beginnen.",
      "lead": "", "items": [
         "Gemiddeld één test per maand, afhankelijk van je verkeer: bij rond 500 bestellingen is dat meestal één grotere test per vier tot acht weken, aangevuld met micro-conversies. Elke test is gebaseerd op onderzoek. Is er te weinig verkeer voor een betrouwbare test, dan kiezen we voor grotere tests en meer onderzoek.",
+        "Ons werk voor jou: ongeveer 8 tot 10 uur per maand.",
         "Een goed fundament in de eerste maand: datacheck, analyse van je site, vergelijking met concurrenten en een eerste doelenboom.",
         "Klantonderzoek met een koopmotieven-survey en een funnelbreakdown op basis van heatmaps en opnames.",
         "Kleine verbeteringen die uit het onderzoek volgen voeren we direct door.",
@@ -2198,6 +2201,7 @@ PRIJZEN_TIERS = [
      "fit": "Voor webshops met minder dan 500 bestellingen per maand. Daar kun je niet betrouwbaar testen, dus werken we met onderzoek en voeren we direct door.",
      "lead": "", "items": [
         "Een traject van vier maanden, in totaal €2.400 (vier maandelijkse termijnen van €600). Het heeft een vaste einddatum en is geen doorlopend abonnement.",
+        "Ons werk voor jou: ongeveer 30 tot 40 uur, verdeeld over de vier maanden.",
         "Onderzoek vooraf: datacheck, analyse van je site, vergelijking met concurrenten, een koopmotieven-survey, je reviews en klantvragen en wat klanten elders over jou en je concurrenten zeggen.",
         "De eerste duidelijke verbeteringen voeren we al in de eerste maand door.",
         "We meten vooraf en achteraf als indicatie. Zonder A/B-test bewijzen we geen effect, en we beloven geen stijging van je omzet.",
@@ -2390,6 +2394,24 @@ def build_werkwijze():
         for i, (t, k, d) in enumerate(WERKWIJZE_KLANT)
     )
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Van vermoeden naar bewijs.</h1><p>Dit is hoe een traject bij Boldframe er in de praktijk uitziet — dezelfde vier fases bij elke webshop, van het eerste onderzoek tot de doorgevoerde winnaar.</p></header>
+<section id="voorbeeldtraject"><h2 data-reveal>Een voorbeeldtraject: de CRO Kickstart</h2><p class="lead" data-reveal style="max-width:66ch">Zo ziet een traject van vier maanden eruit voor een webshop met minder dan 500 bestellingen per maand. Het is een voorbeeld van de opzet: wat er elke maand precies gebeurt, bepaalt het onderzoek.</p>
+<div class="facts">
+<div data-reveal><h3>Maand 1: onderzoek en nulmeting</h3><p>Toegang tot je data, een nulmeting en onderzoek naar je branche, je klanten, je reviews en klantvragen. Verbeteringen die voor de hand liggen voeren we direct door.</p></div>
+<div data-reveal style="--d:1"><h3>Maand 2: lijst en eerste thema</h3><p>Uit het onderzoek volgt een geprioriteerde lijst. Samen kiezen we het eerste thema en voeren we dat gebundeld door.</p></div>
+<div data-reveal style="--d:2"><h3>Maand 3: tweede thema</h3><p>Het volgende thema uit de lijst, met een meting vooraf en achteraf als indicatie van wat er verandert.</p></div>
+<div data-reveal style="--d:3"><h3>Maand 4: afronden en overdragen</h3><p>Zo was het toen we begonnen, zo is het nu, en dit hebben we geleerd. Je krijgt een plan voor de komende maanden en alle inzichten netjes overgedragen.</p></div>
+</div>
+<h3 data-reveal style="margin-top:32px">Wat je elke maand ziet</h3>
+<ul class="check" data-reveal>
+<li>Een bijgewerkte geprioriteerde lijst: wat we hebben gedaan, wat er nu aan de beurt is en waarom.</li>
+<li>Een logboek met elke wijziging, elke bevinding en de bronnen waarop die zijn gebaseerd.</li>
+<li>Een kort overleg per maand en een reactie binnen drie werkdagen.</li>
+<li>De belangrijkste meetwaarde en hoe die zich beweegt.</li>
+</ul>
+<p class="lead" data-reveal style="max-width:66ch">Een voorbeeld van zo’n lijst zie je in <a href="/insights/conversie-optimalisatie-audit/">Wat zit er in een conversie-optimalisatie audit?</a>.</p>
+<h3 data-reveal style="margin-top:32px">Wat je kunt verwachten, eerlijk</h3>
+<p class="lead" data-reveal style="max-width:66ch">Niet elk idee werkt, en ook wat niet werkt levert een learning op. Zonder A/B-test bewijzen we geen effect, en we beloven geen stijging van je omzet. Wat je wel krijgt: onderzoek dat laat zien waarom je klanten twijfelen, verbeteringen die daarop aansluiten en inzichten die je ook buiten je webshop kunt gebruiken. Alles is van jou, ook als we stoppen. De kosten en voorwaarden staan op de <a href="/prijzen/">prijzenpagina</a>.</p>
+<p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>
 <section><h2 data-reveal>De vier fases</h2><p class="lead" data-reveal>Elke fase levert een concreet resultaat op voordat de volgende begint.</p>
 <ul class="steps-detail">{steps_html}</ul></section>
 <section><h2 data-reveal>Zo leren we jouw klanten kennen</h2><p class="lead" data-reveal style="max-width:66ch">Data laat zien wat bezoekers doen, maar niet waarom. Daarom onderzoeken we ook de mensen achter de cijfers. Dit is het begin van elke hypothese. Welke methoden we inzetten hangt af van je shop, je verkeer en wat er al bekend is.</p>
@@ -2412,20 +2434,20 @@ def build_over_ons():
         f'<div data-reveal style="--d:{i}"><b data-count="{v}" data-suffix="{s}">{v}{s}</b><span>{l}</span></div>'
         for i, (v, s, l) in enumerate(OVER_ONS_STATS)
     )
-    body = f'''<header class="hero">{HERO_BG}<h1 class="case">50% techniek, 50% gedrag.</h1><p>Conversie-optimalisatie zit precies tussen die twee in. Bij Boldframe combineren we ontwikkelaars die een test technisch correct bouwen met een strateeg die weet waaróm een bezoeker afhaakt.</p></header>
-<section><h2 data-reveal>Onze visie</h2><p class="lead" data-reveal style="max-width:66ch">We geloven niet in giswerk of onderbuikgevoel. Elke aanpassing die we voorstellen is eerst een hypothese, dan een A/B-test tegen de huidige situatie, en pas daarna een implementatie — met een concreet omzet-effect als uitkomst. Precies zoals je in onze <a href="/cases/">testtijdlijnen</a> kunt teruglezen: ook de tests die niet werkten laten we zien, want ook dat is bewijs.</p>
+    body = f'''<header class="hero">{HERO_BG}<h1 class="case">Ik werk zelf aan je webshop.</h1><p>Boldframe is Roy van Hees. Je praat dus met degene die ook het werk doet: onderzoek, analyse en het doorvoeren van de verbeteringen.</p></header>
+<section><h2 data-reveal>Hoe ik werk</h2><p class="lead" data-reveal style="max-width:66ch">Ik geloof niet in giswerk of onderbuikgevoel. Elke aanpassing is eerst een hypothese die ik onderbouw met onderzoek naar jouw klanten. Heb je genoeg bestellingen, dan toets ik hem met een A/B-test tegen de huidige situatie. Heb je die niet, dan voer ik hem door op basis van het onderzoek en meet ik vooraf en achteraf. Ook de tests die niet werkten laat ik zien in de <a href="/cases/">testtijdlijnen</a>, want ook dat is bewijs.</p>
 <div class="stats">{stats_html}</div></section>
 <section><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Roy van Hees</h2>
-<p class="lead" data-reveal style="max-width:66ch">Roy werkt al elf jaar in de e-commerce. Hij begon met het bouwen van webshops en richt zich inmiddels volledig op experimenttrajecten en conversie-optimalisatie met A/B-tests.</p>
-<p class="lead" data-reveal style="max-width:66ch">Hij is gek op het uitpluizen van data en op het maken van meetbare impact voor webshops. Door de jaren heen bouwde hij een stevige basis: hij weet wat wel en niet werkt, en weet welke aanpassingen daadwerkelijk bijdragen aan meer omzet en meer winst.</p>
-<p class="lead" data-reveal style="max-width:66ch">Roy is ervan overtuigd dat je met snel testen de concurrentie voorblijft. Zeker nu advertentiekosten stijgen en concurrenten zelf ook slimmer werken, is dat de enige manier.</p>
-<p class="lead" data-reveal style="max-width:66ch">Roy is 28 en woont met zijn vrouw en twee zoontjes in Maassluis. <a href="mailto:roy@boldframe.nl">roy@boldframe.nl</a></p></div></div></section>
+<p class="lead" data-reveal style="max-width:66ch">Ik werk al elf jaar in de e-commerce. Ik begon met het bouwen van webshops, vooral in WooCommerce en Shopify, en richt me inmiddels volledig op onderzoek en conversie-optimalisatie. Dat bouwen komt nog steeds van pas: ik weet wat er technisch kan en wat een aanpassing kost.</p>
+<p class="lead" data-reveal style="max-width:66ch">Ik ben gek op het uitpluizen van data en van wat klanten zeggen, en op het maken van meetbare impact voor webshops. Ik werk alleen en neem maximaal drie nieuwe webshops per maand aan. Zo houd ik tijd voor jouw project en laat ik niets liggen.</p>
+<p class="lead" data-reveal style="max-width:66ch">Wat ik niet doe: een uplift beloven, of een losse lijst opleveren die je daarna zelf moet uitvoeren. Ik werk in een samenwerking waarin ik het onderzoek doe, de audit uitvoer en de verbeteringen doorvoer.</p>
+<p class="lead" data-reveal style="max-width:66ch">Ik ben 28 en woon met mijn vrouw en twee zoontjes in Maassluis. <a href="mailto:roy@boldframe.nl">roy@boldframe.nl</a></p></div></div></section>
 {build_testimonials()}
-<section><h2 data-reveal>Hoe we werken</h2><p class="lead" data-reveal style="max-width:66ch">Onderzoek, hypothese, A/B-test, implementatie — dezelfde vier stappen bij elke shop. Lees meer over onze <a href="/diensten/">werkwijze</a> of bekijk direct wat het heeft opgeleverd in onze <a href="/cases/">cases</a>.</p>
+<section><h2 data-reveal>Hoe het traject eruitziet</h2><p class="lead" data-reveal style="max-width:66ch">Onderzoek, hypothese, test of doorvoeren, learning: dezelfde stappen bij elke shop. Bekijk een <a href="/werkwijze/#voorbeeldtraject">voorbeeldtraject</a> of kijk wat het heeft opgeleverd in de <a href="/cases/">cases</a>.</p>
 <p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>'''
     return page(
         "Over ons",
-        "Boldframe: conversie-optimalisatie op basis van data, niet onderbuikgevoel. 50% techniek, 50% gedrag.",
+        "Boldframe is Roy van Hees: conversie-optimalisatie voor webshops op basis van onderzoek en data, niet onderbuikgevoel. Ik werk zelf aan je webshop.",
         "/over-ons/",
         body,
     )
