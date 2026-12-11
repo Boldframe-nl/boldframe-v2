@@ -201,6 +201,10 @@ def to_english(html, nl_path):
     for f in soup.find_all("form"):
         if f.get("action"):
             f["action"] = rewrite_href(f["action"])
+    for td in soup.select(".tbl td"):
+        t = td.get_text()
+        if re.fullmatch(r"\d+,\d+%", t):
+            td.string = t.replace(",", ".")
     html_tag = soup.find("html")
     html_tag["lang"] = "en"
     can = soup.find("link", rel="canonical")

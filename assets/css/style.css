@@ -463,3 +463,10 @@ details.more>summary .o,details.more[open]>summary .c{display:none}
 details.more[open]>summary .o{display:inline}
 details.more>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
 details.more[open]>ul.ticks{margin-top:4px}
+
+.art .tbl{margin:8px 0 22px;max-width:620px}
+.art .tbl table{width:100%;border-collapse:collapse;font-size:17px}
+.art .tbl caption{text-align:left;font-weight:800;padding:0 0 8px}
+.art .tbl th,.art .tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.art .tbl td{text-align:right;font-weight:800;white-space:nowrap}
+.art .tbl .src{margin:8px 0 0;font-size:14px;color:var(--muted)}
