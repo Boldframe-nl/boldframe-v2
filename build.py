@@ -186,7 +186,7 @@ CASES = {
             {"text": "5,6×", "label": "omzet in 2026 t/m 5 oktober, ten opzichte van 2024 op jaarbasis"},
             {"text": "≈ 8×", "label": "prognose voor heel 2026, ten opzichte van 2024 op jaarbasis"},
             {"text": "79–82%", "label": "van de omzet komt via mobiel"},
-            {"count": 45, "suffix": "%", "label": "winrate over 20 tests, waarvan een deel nog loopt"},
+            {"count": 36, "suffix": "%", "label": "winrate over 25 tests, waarvan er één nog loopt"},
         ],
         "blocks": [
             {"type": "text", "h2": "Het uitgangspunt", "paras": [
@@ -225,11 +225,11 @@ CASES = {
                  ["In heatmaps werden tekstlinks in blogs vaak gebruikt, maar bezoekers die op een blogbericht landen brachten verhoudingsgewijs weinig omzet op.", "Opvallendere tekstlinks"],
                  ["Interne zoekopdrachten, Google Ads en Search Console lieten zien dat ‘enzymatische reiniger’ een sleutelterm is, en AI-chatbots noemen dit type product vaak als oplossing voor kattengeur. Ook bleek er een breed scala aan toepassingen.", "Toepassingsgebied bij de productomschrijving"],
              ]},
-            {"type": "tests", "h2": "Wat we testten", "lead": "Een selectie van de 20 tests die we draaiden, met hypothese, uitkomst en learning. Nieuwste bovenaan, winnaars in het blauw."},
+            {"type": "tests", "h2": "Wat we testten", "lead": "Een selectie van de 25 tests die we draaiden, met hypothese, uitkomst en learning. Nieuwste bovenaan, winnaars in het blauw."},
             {"type": "cards", "h2": "Hoe we testen, en wat dat betekent", "lead": "Cijfers zijn pas bruikbaar als je weet hoe ze tot stand kwamen.",
              "items": [
                  ("Indicatief, niet absoluut", "flask", "Onze uitslagen komen vaak uit op een chance to beat van ongeveer 90 tot 95%. Dat is sterk genoeg om op te sturen, maar geen wetenschappelijk bewijs. Bij Ecodor kiezen we daar bewust voor: een hoge testsnelheid en snel winsten boeken weegt zwaarder dan 100% zekerheid."),
-                 ("Niet elke test wint", "cross", "Over 20 tests, waarvan een deel nog loopt, is de winrate op dit moment 45%; de rest was negatief of onbeslist. Dat is precies waarom we testen: een verliezer gaat niet live, dus de shop wordt niet slechter. Een negatieve uitslag stuurt bovendien de volgende hypothese."),
+                 ("Niet elke test wint", "cross", "Over 25 tests, waarvan er één nog loopt, is de winrate op dit moment 36%; de rest was negatief of onbeslist. Dat is precies waarom we testen: een verliezer gaat niet live, dus de shop wordt niet slechter. Een negatieve uitslag stuurt bovendien de volgende hypothese."),
                  ("Dit is een selectie", "search", "Hier staan vooral de tests met aanzienlijke winst, aangevuld met recente verliezers en onbeslist gebleven tests. Het zijn niet alle tests die we hebben gedraaid."),
              ]},
             {"type": "text", "h2": "Wat het heeft opgeleverd", "paras": [
@@ -240,14 +240,25 @@ CASES = {
         ],
         "tests": [
             {
+                "id": "e11", "started": "2026-11-09", "status": "n", "duration": "29 dagen",
+                "title": "Vier scanbare bullets in plaats van de introtekst op de productpagina",
+                "observation": "Op 8 van de 11 productpagina’s van de UF2000-lijn staat boven de knop een algemene, moeilijk scanbare tekst die niet ingaat op de twijfels die klanten zelf noemen. In onze koopmotieven-survey (150+ reacties) kiest zo’n 34% voor Ecodor op bewijs dat het werkt, en kopers twijfelen of het ‘niet zomaar praat is’ na eerdere middelen die faalden. Klanten willen ook weten of het op hun materiaal werkt en of hun huisdier niet terugkeert naar dezelfde plek.",
+                "principle": "Processing fluency: wat makkelijk te scannen is, voelt geloofwaardiger. Daarnaast de kloof tussen ‘ecologisch’ en ‘krachtig’: kopers gaan ervan uit dat een ecologisch product minder sterk is.",
+                "hyp": "Als we de introtekst vervangen door vier scanbare bullets die de grootste twijfels beantwoorden (werkt het echt, werkt het op mijn materiaal, komt mijn huisdier terug, is het veilig), stijgt de omzet per bezoeker, omdat bezoekers direct boven de knop in één oogopslag het bewijs zien.",
+                "metrics": [("-7,5%", "Omzet per bezoeker", "90%-interval -26% tot +17%"), ("+4,3%", "Add-to-cart", "73% kans"), ("-5,5%", "Conversieratio", "31% kans"), ("Gelijk", "Gemiddelde orderwaarde", "€36,31 tegen €36,38")],
+                "note": "De test liep 29 dagen met 1.240 bezoekers en 245 orders, alleen op mobiel geanalyseerd. De besluitregel was: duidelijk hogere omzet per bezoeker, of inconclusief en niet negatief, betekent doorvoeren. Dat is niet gehaald, dus de huidige teksten blijven staan.",
+                "learn": "Een tekstwijziging op één productlijn is bij Ecodor te klein om te meten: bij ongeveer 250 orders per maand zie je pas een effect van zo’n 20%. Meer mensen in de winkelwagen betekent ook hier niet meer omzet. Een eerdere test in dezelfde richting leek +42% op slechts 35 orders, en met zeven keer zoveel orders verdween dat effect. Daarom testen we bij Ecodor voortaan alleen nog grote, sitebrede ingrepen, zoals aanbod, verzendkosten en garantie. Kleine tekst- en UX-verbeteringen voeren we op basis van onderzoek direct door, of we laten ze.",
+                "pinned": False,
+            },
+            {
                 "id": "e10", "started": "2026-11-09", "status": "n", "duration": "18 dagen",
                 "title": "Duidelijkere, uniforme titels op de categoriepagina",
                 "observation": "De titels van de UF2000-producten hadden geen vast patroon: de inhoud stond soms vooraan, soms achteraan en soms helemaal niet. Een derde van de interne zoekopdrachten gaat over varianten als ‘navul’ en ‘concentraat’, dus klanten zoeken op vorm en inhoud. 58% van de bezoekers van deze categoriepagina bereikt geen productpagina.",
                 "principle": "De wet van Hick: hoe makkelijker opties te onderscheiden zijn, hoe sneller iemand kiest.",
                 "hyp": "Als we de titels van de UF2000-producten inkorten tot een vast patroon (productnaam, vorm en inhoud), klikken meer bezoekers door naar een productpagina zonder dat de omzet per bezoeker daalt, omdat klanten de 13 varianten sneller kunnen onderscheiden.",
-                "metrics": [("-0,5%", "Doorklik naar de productpagina", ""), ("Gelijk", "Conversieratio", "11,52% tegen 11,46%"), ("+0,3%", "Omzet per bezoeker", "na controle van de ruwe data")],
-                "note": "De test liep 18 dagen met 1.462 bezoekers. Het dashboard liet eerst +31% omzet per bezoeker zien, maar dat kwam door een grote dealerorder die alleen in het dashboard stond. In de ruwe orderdata is het verschil +0,3% en niet te onderscheiden van toeval. Vooraf hadden we afgesproken: geen hogere doorklik betekent geen doorvoer.",
-                "learn": "Op de categoriepagina kiest de bezoeker waarschijnlijk niet op de titel, maar op beeld, positie en prijs. Het is de derde categoriepagina-test zonder winst, dus daar zit voorlopig geen hefboom. De nieuwe titels zijn niet slechter en kunnen om redenen van consistentie en SEO alsnog live, maar niet als conversiemaatregel. En kijk bij een piek in omzet altijd naar de ruwe data: het dashboard maakte van een nulresultaat een schijnbare winst.",
+                "metrics": [("-0,5%", "Doorklik naar de productpagina", ""), ("Gelijk", "Conversieratio", "11,52% tegen 11,46%"), ("+0,3%", "Omzet per bezoeker", "niet te onderscheiden van toeval")],
+                "note": "De test liep 18 dagen met 1.462 bezoekers. In de orderdata is het verschil +0,3% omzet per bezoeker en niet te onderscheiden van toeval. Vooraf hadden we afgesproken: geen hogere doorklik betekent geen doorvoer.",
+                "learn": "Op de categoriepagina kiest de bezoeker waarschijnlijk niet op de titel, maar op beeld, positie en prijs. Het is de derde categoriepagina-test zonder winst, dus daar zit voorlopig geen hefboom. De nieuwe titels zijn niet slechter en kunnen om redenen van consistentie en SEO alsnog live, maar niet als conversiemaatregel.",
                 "pinned": False,
             },
             {
@@ -599,6 +610,15 @@ CASES = {
                 "metrics": [("+49,87%", "Omzet per bezoeker", "94,7% kans op winst"), ("+28,81%", "Conversieratio", ""), ("+16,43%", "Gemiddelde orderwaarde", ""), ("+188%", "Omzet per bezoeker op desktop", "99% kans")],
                 "note": "De test liep 23 dagen met 1.073 bezoekers en 116 conversies, dus de aantallen zijn klein. Op desktop (23% van het verkeer) is het resultaat statistisch overtuigend: de conversie meer dan verdubbelde. Op mobiel (74% van het verkeer) was de trend positief (+18% omzet per bezoeker), maar met 83 conversies is het volume te laag voor een harde conclusie; daar bleef de kans op winst op 70% steken.",
                 "learn": "Meer aandacht voor de dierenartikelen zorgt voor meer omzet, en bezoekers op desktop reageren sterk op visuele sturing. We kunnen met enige zekerheid zeggen dat deze weergave beter aansluit bij wat bezoekers willen zien. We hebben de nieuwe homepage doorgevoerd.",
+                "pinned": False,
+            },
+            {
+                "id": "s2", "started": "2026-09-11", "status": "n", "duration": "18 dagen",
+                "title": "Productpagina opschonen: kleinere broodkruimels en geen filterknop",
+                "hyp": "Als we de overbodige filterknop weghalen en de grote broodkruimelbalk op mobiel verkleinen, stijgt het add-to-cart-percentage, omdat de kerninformatie (titel, prijs en bestelknop) dan direct zichtbaar is zonder te scrollen.",
+                "metrics": [("+3,9%", "Conversieratio", "8,13% tegen 7,82%"), ("-3,0%", "Omzet per bezoeker", ""), ("+2,3%", "Orderwaarde op mobiel", ""), ("64%", "Kans dat de variant beter is", "onder de 90% is het toeval")],
+                "note": "De test liep 18 dagen met 3.814 bezoekers en 304 conversies. De conversieratio steeg licht, maar de omzet per bezoeker daalde, en de kans op winst bleef op ongeveer 64%.",
+                "learn": "Kleine visuele ruis wegnemen verandert het gedrag van bezoekers niet merkbaar. Cosmetische aanpassingen zijn geen A/B-test waard. We stopten de test en gebruikten het verkeer voor een grotere test: de nieuwe homepage met de dierenwinkel centraal.",
                 "pinned": False,
             },
             {
@@ -2356,7 +2376,7 @@ def build_prijzen():
 <section><h2 data-reveal>Wat onze tests tot nu toe opleverden</h2><p class="lead" data-reveal style="max-width:66ch">De rekenhulp hieronder is een rekensom. Dit zijn de uitslagen die we zelf hebben gepubliceerd, bij een webshop voor huisdierproducten en een webshop voor dierenvoeding.</p>
 <div class="facts proof" data-reveal>
 <div><h3>+10,5%</h3><p>Mediaan van de omzet per bezoeker bij onze zeven gepubliceerde winnaars. Het bereik loopt van +2,6% tot +49,9%.</p></div>
-<div><h3>3 van de 5</h3><p>Afgeronde tests bij de webshop voor dierenvoeding werden een winnaar. Bij de huisdiershop is de winrate over 20 tests 45%, waarvan een deel nog loopt.</p></div>
+<div><h3>3 van de 5</h3><p>Afgeronde tests bij de webshop voor dierenvoeding werden een winnaar. Bij de huisdiershop is de winrate over 25 tests 36%, waarvan er één nog loopt.</p></div>
 <div><h3>-10,9% tot -27%</h3><p>Omzet per bezoeker bij drie verliezers: een sticky add-to-cart-balk, een opgeschoonde categoriepagina en groene tekstlinks. Dankzij de test gingen ze niet live.</p></div>
 </div>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Lees dit voorzichtig. Het zijn uitslagen binnen de test, vaak met een zekerheid van 90 tot 95%, en het effect van een winnaar kan in de praktijk lager uitvallen. Een winnaar bij de ene shop kan bij de andere verliezen. Daarom gaat de rekenhulp uit van slechts +3% per winnaar, en beloven we geen stijging. <a href="/cases/ecodor/">Bekijk alle uitslagen in de Ecodor-case</a>.</p></section>
@@ -2394,7 +2414,10 @@ def build_werkwijze():
         for i, (t, k, d) in enumerate(WERKWIJZE_KLANT)
     )
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Van vermoeden naar bewijs.</h1><p>Dit is hoe een traject bij Boldframe er in de praktijk uitziet — dezelfde vier fases bij elke webshop, van het eerste onderzoek tot de doorgevoerde winnaar.</p></header>
-<section id="voorbeeldtraject"><h2 data-reveal>Een voorbeeldtraject: de CRO Kickstart</h2><p class="lead" data-reveal style="max-width:66ch">Zo ziet een traject van vier maanden eruit voor een webshop met minder dan 500 bestellingen per maand. Het is een voorbeeld van de opzet: wat er elke maand precies gebeurt, bepaalt het onderzoek.</p>
+<section><h2 data-reveal>De vier fases</h2><p class="lead" data-reveal>Elke fase levert een concreet resultaat op voordat de volgende begint.</p>
+<ul class="steps-detail">{steps_html}</ul></section>
+<section id="voorbeeldtraject"><h2 data-reveal>Een voorbeeldtraject: de CRO Kickstart</h2><p class="lead" data-reveal style="max-width:66ch">Zo ziet een traject van vier maanden eruit voor een webshop met minder dan 500 bestellingen per maand. Daar kun je niet betrouwbaar A/B-testen, dus werken we met onderzoek en voeren we de verbeteringen direct door. Het is een voorbeeld van de opzet: wat er elke maand precies gebeurt, bepaalt het onderzoek.</p>
+<p class="lead" data-reveal style="max-width:66ch"><strong>Heb je genoeg bestellingen, vanaf ongeveer 500 per maand, dan testen we wel.</strong> Het onderzoek blijft hetzelfde, maar de hypotheses uit de lijst toetsen we dan met A/B-tests tegen de huidige situatie, zodat je weet wat een aanpassing echt oplevert. Welk traject past, hangt af van je aantal bestellingen. Zie de <a href="/prijzen/">prijzen</a>.</p>
 <div class="facts">
 <div data-reveal><h3>Maand 1: onderzoek en nulmeting</h3><p>Toegang tot je data, een nulmeting en onderzoek naar je branche, je klanten, je reviews en klantvragen. Verbeteringen die voor de hand liggen voeren we direct door.</p></div>
 <div data-reveal style="--d:1"><h3>Maand 2: lijst en eerste thema</h3><p>Uit het onderzoek volgt een geprioriteerde lijst. Samen kiezen we het eerste thema en voeren we dat gebundeld door.</p></div>
@@ -2412,8 +2435,7 @@ def build_werkwijze():
 <h3 data-reveal style="margin-top:32px">Wat je kunt verwachten, eerlijk</h3>
 <p class="lead" data-reveal style="max-width:66ch">Niet elk idee werkt, en ook wat niet werkt levert een learning op. Zonder A/B-test bewijzen we geen effect, en we beloven geen stijging van je omzet. Wat je wel krijgt: onderzoek dat laat zien waarom je klanten twijfelen, verbeteringen die daarop aansluiten en inzichten die je ook buiten je webshop kunt gebruiken. Alles is van jou, ook als we stoppen. De kosten en voorwaarden staan op de <a href="/prijzen/">prijzenpagina</a>.</p>
 <p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>
-<section><h2 data-reveal>De vier fases</h2><p class="lead" data-reveal>Elke fase levert een concreet resultaat op voordat de volgende begint.</p>
-<ul class="steps-detail">{steps_html}</ul></section>
+
 <section><h2 data-reveal>Zo leren we jouw klanten kennen</h2><p class="lead" data-reveal style="max-width:66ch">Data laat zien wat bezoekers doen, maar niet waarom. Daarom onderzoeken we ook de mensen achter de cijfers. Dit is het begin van elke hypothese. Welke methoden we inzetten hangt af van je shop, je verkeer en wat er al bekend is.</p>
 <div class="facts">{klant_html}</div></section>
 {onderzoek_tags_html()}
