@@ -482,3 +482,7 @@ details.more[open]>ul.ticks{margin-top:4px}
 .hero-sub a{color:inherit;text-decoration:underline}
 ul.check{margin:8px 0 18px;padding-left:22px;max-width:66ch}
 ul.check li{margin:6px 0}
+.hero-list{list-style:none;margin:0 0 28px;padding:0;font-size:19px;color:color-mix(in srgb,var(--onblue) 90%,var(--blue))}
+.hero-list li{position:relative;margin:8px 0;padding-left:28px}
+.hero-list li::before{content:"✓";position:absolute;left:0;font-weight:700}
+.hero p:has(+.hero-list){margin-bottom:14px}
