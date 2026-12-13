@@ -562,19 +562,15 @@ document.addEventListener("pointermove", (e) => {
   const nl = (n, d) => n.toLocaleString(LOC, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
   const pct = (x) => nl(x * 100, x < 0.1 ? 1 : 0) + "%";
   const update = () => {
-    const o = parseFloat(el("mq-orders").value), v = parseInt(el("mq-var").value, 10);
+    const o = parseFloat(el("mq-orders").value);
     if (!(o > 0)) { out.textContent = T("Vul het aantal bestellingen per maand in.", "Fill in the number of orders per month."); return; }
-    const mde = (w) => Math.sqrt(9 / ((o * (w / 4)) / v));
-    const rows = [4, 8, 12, 26].map((w) => T("Na " + w + " weken", "After " + w + " weeks") + ": " + T("kleinste meetbare effect ongeveer ", "smallest measurable effect about ") + pct(mde(w)));
-    const m8 = mde(8);
     let verdict;
-    if (m8 <= 0.1) verdict = T("Met dit volume kun je binnen acht weken effecten vanaf ongeveer " + pct(m8) + " meten. Dat is genoeg voor veel tests.", "With this volume you can measure effects from about " + pct(m8) + " within eight weeks. That is enough for many tests.");
-    else if (m8 <= 0.2) verdict = T("Binnen acht weken meet je alleen effecten vanaf ongeveer " + pct(m8) + ". Dat lukt alleen met grotere wijzigingen, die je goed moet onderbouwen met onderzoek.", "Within eight weeks you only measure effects from about " + pct(m8) + ". That only works with bigger changes, which you should back up with research.");
-    else if (m8 <= 0.4) verdict = T("Binnen acht weken meet je alleen effecten vanaf ongeveer " + pct(m8) + ". Denk aan zeer grote wijzigingen: site-brede tests, een productlancering of een grote checkouttest.", "Within eight weeks you only measure effects from about " + pct(m8) + ". Think of very big changes: site-wide tests, a product launch or a major checkout test.");
-    else verdict = T("Met dit volume meet je binnen acht weken pas effecten vanaf ongeveer " + pct(m8) + ". Testen werkt hier niet. Begin met onderzoek en een voor- en nameting met logboek.", "With this volume you only measure effects from about " + pct(m8) + " within eight weeks. Testing does not work here. Start with research and a before-and-after comparison with a log.");
-    out.innerHTML = rows.join("<br>") + "<br><br>" + verdict + "<br><small>" + T("Vuistregel voor het effect op bestellingen (conversie). Voor omzet per bezoeker ligt het ruwweg 1,3 tot 1,5 keer hoger. Langer dan acht weken testen kan door seizoenen en campagnes meer verstoren dan het oplevert.", "Rule of thumb for the effect on orders (conversion). For revenue per visitor it is roughly 1.3 to 1.5 times higher. Testing longer than eight weeks can distort more than it gains because of seasons and campaigns.") + "</small>";
+    if (o < 500) verdict = T("Met minder dan 500 bestellingen per maand kun je met een A/B-test waarschijnlijk geen effect betrouwbaar meten. Begin met onderzoek naar je klanten, voer de best onderbouwde verbeteringen door en houd een logboek bij.", "With fewer than 500 orders per month you probably cannot measure an effect reliably with an A/B test. Start with customer research, implement the best-supported improvements and keep a log.");
+    else if (o < 1000) verdict = T("Rond de 500 bestellingen is testen een grensgeval: je kunt alleen grote wijzigingen meten, en een test duurt ongeveer 4 tot 8 weken. Test alleen ideeën met veel impact die goed onderbouwd zijn met onderzoek, ongeveer een paar per kwartaal. Kleine verbeteringen met steun uit je onderzoek voer je gewoon door.", "Around 500 orders, testing is borderline: you can only measure big changes, and a test takes about 4 to 8 weeks. Only test high-impact ideas that are well supported by research, roughly a few per quarter. Small improvements backed by your research you simply implement.");
+    else verdict = T("Vanaf zo’n 1.000 bestellingen per maand kun je het aantal tests wat opvoeren. Blijf wel kiezen voor wijzigingen met veel impact en onderbouwing uit onderzoek.", "From about 1,000 orders per month you can increase the number of tests somewhat. Keep choosing changes with high impact and support from research.");
+    out.innerHTML = verdict;
   };
-  ["mq-orders", "mq-var"].forEach((i) => el(i).addEventListener("input", update));
+  el("mq-orders").addEventListener("input", update);
   update();
 })();
 
