@@ -761,8 +761,8 @@ INSIGHTS = {
     },
     "testduur-vooraf-bepalen": {
         "title": "Bepaal de duur van je A/B-test vooraf, en houd je eraan",
-        "date": "2026-12-17",
-        "publish": "2026-12-17",
+        "date": "2026-12-16",
+        "publish": "2026-12-16",
         "dek": "Na 15 dagen stond onze test op +9,4% met 95% kans. Na 28 dagen was het -0,6%. Daarom leggen we de looptijd vooraf vast, in volle weken, en wijken we er niet van af. Zo reken je hem uit.",
         "body": [
             "## Wat er gebeurde",
@@ -827,20 +827,20 @@ INSIGHTS = {
         "body": [
             "Overal lees je dat je meer vertrouwen moet wekken: voeg reviews toe, laat je beoordeling zien, zet er een gezicht bij. Het klinkt logisch. Wij testten het bij twee webshops.",
             "## Twee shops, dezelfde uitkomst",
-            "<ul><li><strong>Ecodor:</strong> uit onze koopmotieven-survey (95 kopers) bleek dat zelfs kopers nog twijfelen aan de werking van het product. Onder de trust-box, waar al een beoordeling van 4,9 stond, plaatsten we een slider met zes echte klantreviews. De omzet per bezoeker kwam op -3 tot -9%. We stopten de test voortijdig.</li><li><strong>Schuurman:</strong> 70% van de productpaginabezoekers voegt niets toe aan de winkelwagen, en er stonden trustsignalen ongebruikt: 235+ beoordelingen met gemiddeld 4,85 en een fysieke winkel met een vaste specialist. We vervingen een lijst met acht USP’s door één compacte trust-sectie. De test liep 28 dagen met 2.617 en 2.673 bezoekers. De add-to-cart rate daalde met 0,6% en de conversie met 3,3% (28% kans op winst). Bezoekers deden wel meer op de pagina (+2,75%), maar bestelden niet vaker.</li></ul>",
+            "<ul><li><strong>Ecodor:</strong> uit onze koopmotieven-survey (95 kopers) bleek dat zelfs kopers nog twijfelen aan de werking van het product. Onder de trust-box, waar al een beoordeling van 4,9 stond, plaatsten we een slider met zes echte klantreviews. De omzet per bezoeker kwam op -3 tot -9%. We stopten de test voortijdig.</li><li><strong>Een webshop voor dierenvoeding:</strong> 70% van de productpaginabezoekers voegt niets toe aan de winkelwagen, en er stonden trustsignalen ongebruikt: 235+ beoordelingen met gemiddeld 4,85 en een fysieke winkel met een vaste specialist. We vervingen een lijst met acht USP’s door één compacte trust-sectie. De test liep 28 dagen met 2.617 en 2.673 bezoekers. De add-to-cart rate daalde met 0,6% en de conversie met 3,3% (28% kans op winst). Bezoekers deden wel meer op de pagina (+2,75%), maar bestelden niet vaker.</li></ul>",
             "## Wat we hieruit niet kunnen concluderen",
             "Beide tests waren inconclusief. Twee tests bij twee shops is een patroon om op te letten, geen wet.",
             "## Wat we denken dat er speelt",
-            "Een hypothese, geen bewijs: bij een shop die al vertrouwen uitstraalt, bijvoorbeeld door een hoge beoordeling die al zichtbaar is, voegt extra bewijs niets toe en kan het afleiden. Bij Schuurman kennen veel bezoekers het voer al en willen ze vooral snel bestellen. Meer klikopties geven dan alleen meer redenen om niet te bestellen.",
-            "Er is ook een tegenvoorbeeld. Bij Ecodor wonnen micro-garanties direct onder de winkelwagenknop wel (+2,63% omzet per bezoeker, +7,39% orderwaarde). Onze lezing is dat een concrete geruststelling op het beslismoment iets anders is dan meer algemeen bewijs elders op de pagina. Ook dat is een lezing, geen bewezen verklaring.",
+            "Een hypothese, geen bewijs: bij een shop die al vertrouwen uitstraalt, bijvoorbeeld door een hoge beoordeling die al zichtbaar is, voegt extra bewijs niets toe en kan het afleiden. Bij deze webshop kennen veel bezoekers het voer al en willen ze vooral snel bestellen. Meer klikopties geven dan alleen meer redenen om niet te bestellen.",
+            "Er is ook een mogelijk tegenvoorbeeld. Bij Ecodor leek een korte geruststelling direct onder de winkelwagenknop wel te helpen (+2,63% omzet per bezoeker, op 109 conversies). Dat zijn te weinig conversies om er zeker van te zijn, dus het is een aanwijzing en geen bewijs. Onze lezing is dat een concrete geruststelling op het beslismoment iets anders is dan meer algemeen bewijs elders op de pagina, maar dat is een lezing, geen bewezen verklaring.",
             "## Wat we nu doen",
-            "<ul><li>Bij Schuurman staat een vereenvoudigde versie live: de reviewscore als gewone tekst en een opgeschoonde lijst van vijf punten, zonder de klikbare elementen. We volgen de add-to-cart rate vier weken voor en na de wijziging.</li><li>Bij Ecodor blijft de pagina zoals hij was.</li><li>‘Meer vertrouwen’ is voor ons niet langer een standaardtest. We kijken eerst of er in het onderzoek een concrete twijfel zit en of die al op de pagina is beantwoord.</li></ul>",
+            "<ul><li>Bij de dierenvoedingswebshop staat een vereenvoudigde versie live: de reviewscore als gewone tekst en een opgeschoonde lijst van vijf punten, zonder de klikbare elementen. We volgen de add-to-cart rate vier weken voor en na de wijziging.</li><li>Bij Ecodor blijft de pagina zoals hij was.</li><li>‘Meer vertrouwen’ is voor ons niet langer een standaardtest. We kijken eerst of er in het onderzoek een concrete twijfel zit en of die al op de pagina is beantwoord.</li></ul>",
             "## Heeft jouw shop extra vertrouwen nodig?",
         ],
         "steps": [],
         "tool": "trustcheck",
         "faq": [
-            ("Helpen klantreviews op een productpagina altijd?", "Nee. Bij Ecodor en Schuurman leverde extra social proof geen winst op. Het hangt ervan af of er al vertrouwen is en of twijfel aan de betrouwbaarheid echt je belangrijkste rem is."),
+            ("Helpen klantreviews op een productpagina altijd?", "Nee. Bij Ecodor en bij een webshop voor dierenvoeding leverde extra social proof geen winst op. Het hangt ervan af of er al vertrouwen is en of twijfel aan de betrouwbaarheid echt je belangrijkste rem is."),
             ("Waarom beïnvloeden trustsignalen de conversie soms niet?", "Als bezoekers de winkel of het product al kennen, of er al een sterk signaal zichtbaar is, voegt extra bewijs weinig toe en kan het afleiden van bestellen. Dat is een hypothese uit twee tests, geen vaste regel."),
         ],
     },
@@ -1551,7 +1551,7 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["checkout-optimaliseren-winkelwagen-afhakers", "wat-kost-conversie-optimalisatie", "testen-met-weinig-verkeer", "meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["checkout-optimaliseren-winkelwagen-afhakers", "wat-kost-conversie-optimalisatie", "testen-met-weinig-verkeer", "meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "meer-vertrouwen-is-niet-meer-verkopen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 # Geplande publicatie: een insight met "publish": "JJJJ-MM-DD" verschijnt pas vanaf die dag (Nederlandse tijd).
 # Tot die dag staat hij alleen als noindex-voorbeeld op /voorbeeld/<slug>/ (en /en/preview/...).
@@ -1570,7 +1570,7 @@ def is_live(slug):
     return date.fromisoformat(INSIGHTS[slug].get("publish", "1970-01-01")) <= TODAY
 
 
-# Geparkeerd (niet in INSIGHT_ORDER, dus niet gebouwd): segmenten-ab-test-te-weinig-data, meer-vertrouwen-is-niet-meer-verkopen
+# Geparkeerd (niet in INSIGHT_ORDER, dus niet gebouwd): segmenten-ab-test-te-weinig-data
 LIVE_ORDER = [sl for sl in INSIGHT_ORDER if is_live(sl)]
 SCHEDULED = [sl for sl in INSIGHT_ORDER if not is_live(sl)]
 
