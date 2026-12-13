@@ -231,8 +231,8 @@ function testDuration(visitors, ratePct, mdePct, z, variants) {
     if (!r) { out.textContent = T("Vul alle velden in voor een indicatie.", "Fill in all fields for an indication."); return; }
     const weeks = (r.days / 7).toFixed(1).replace(".", EN ? "." : ",");
     let verdict;
-    if (r.days <= 21) verdict = T("Past in een test van twee tot drie weken.", "Fits a test of two to three weeks.");
-    else if (r.days <= 42) verdict = T("Haalbaar, maar langzaam. Een breder effect of een meetwaarde die vaker voorkomt (zoals add-to-carts) maakt de test sneller.", "Feasible, but slow. A broader effect or a metric that occurs more often (such as add-to-carts) makes the test faster.");
+    if (r.days <= 28) verdict = T("Past in een test van ongeveer vier weken of korter.", "Fits a test of about four weeks or less.");
+    else if (r.days <= 56) verdict = T("Past in een gewone test van vier tot acht weken. Een breder effect of een meetwaarde die vaker voorkomt (zoals add-to-carts) maakt de test sneller.", "Fits a regular test of four to eight weeks. A broader effect or a metric that occurs more often (such as add-to-carts) makes the test faster.");
     else verdict = T("Te lang voor een gewone test. Kies een bredere test, een groter minimaal effect of een meetwaarde die vaker voorkomt, zoals add-to-carts.", "Too long for a regular test. Choose a broader test, a larger minimum effect or a metric that occurs more often, such as add-to-carts.");
     const low = r.conv < 500 ? T(" Je meetwaarde komt per maand minder dan 500 keer voor: weinig voor een snel testprogramma.", " Your metric occurs fewer than 500 times per month: little for a fast testing programme.") : "";
     const risk = 1 / (1 - sigPct / 100);
