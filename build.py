@@ -236,7 +236,7 @@ CASES = {
                 "In een kleine twee jaar staat er een sterke webshop met veel learnings. Ecodor heeft in Nederland online een sterke marktpositie opgebouwd, bedient inkomend verkeer goed en overtuigt bezoekers dat dit het product is dat hen helpt.",
                 "De rode draad in alle tests: gebruiksgemak, en het vertrouwen en de zelfverzekerdheid van de koper vergroten, zodat bestellen sneller en met meer zekerheid gaat. We zijn nooit gestopt met optimaliseren, en ook van tests die geen winnaar waren hebben we geleerd welke richting we op moesten.",
             ]},
-            {"type": "cta", "h2": "Benieuwd wat dit voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/schuurman/", "Bekijk ook de case van Schuurman →")},
+            {"type": "cta", "h2": "Benieuwd wat dit voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/schuurman/", "Bekijk ook de case van Schuurman: +49,9% omzet per bezoeker met de nieuwe homepage →")},
         ],
         "tests": [
             {
@@ -440,7 +440,7 @@ CASES = {
                 "De omzet groeide van 1× in 2022 naar 7,7× in 2025. In 2026 staat de webshop na negen maanden op 8,4×, en de verwachting voor het hele jaar is meer dan 10×.",
                 "Een deel van die groei is gedreven door de markt en het uitgebreidere assortiment. Wat de shop zelf doet is dat bezoekers sneller antwoord vinden op hun vragen over installatie, techniek en keuze, en daardoor vaker bestellen.",
             ]},
-            {"type": "cta", "h2": "Benieuwd wat dit voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/ecodor/", "Bekijk ook de case van Ecodor →")},
+            {"type": "cta", "h2": "Benieuwd wat dit voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/ecodor/", "Bekijk ook de case van Ecodor: 5,6× zoveel omzet als in 2024 (stand 5 oktober) →")},
         ],
     },
     "petite-zara": {
@@ -523,12 +523,12 @@ CASES = {
                 "De conversie in de 30 dagen voor de themawissel lag 52,6% hoger dan in de 30 dagen voor de eerste aanpassingen: ruim 1,5 keer zoveel bestellingen uit hetzelfde verkeer. Omdat we niet A/B-testen, kunnen we niet met zekerheid zeggen hoeveel hiervan door de aanpassingen komt en hoeveel door seizoen of campagnes.",
                 "Het werk is nog niet af. Op 12 oktober ging het nieuwe Stiletto-thema live, waarin veel van bovenstaande aanpassingen zitten, en we verwachten dat de conversie verder stijgt. We blijven de data volgen en passen de shop verder aan.",
             ]},
-            {"type": "cta", "h2": "Benieuwd wat dit voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/bidet/", "Bekijk ook de case van Bidet.nl →")},
+            {"type": "cta", "h2": "Benieuwd wat dit voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/bidet/", "Bekijk ook de case van Bidet.nl: 8,4× zoveel omzet als in 2022 (stand 7 oktober) →")},
         ],
     },
     "schuurman": {
         "name": "Schuurman Dier & Hengelsport",
-        "sub": "Testtraject in dierenvoeding & hengelsport",
+        "sub": "Vijf tests, drie winnaars: +49,9% omzet per bezoeker met de nieuwe homepage",
         "headline": "Testen waar de omzet echt vandaan komt.",
         "eyebrow": "Testtraject",
         "intro": "Schuurman Dier & Hengelsport heeft een enorm assortiment, en het grootste deel van de omzet komt uit dierenvoeding. Samen bouwen we een testprogramma op dat daarop is afgestemd. Er zijn nu vijf tests afgerond, met drie winnaars.",
@@ -563,7 +563,7 @@ CASES = {
             {"type": "text", "h2": "Waar Schuurman nu staat", "paras": [
                 "Schuurman staat nog aan het begin van een testtraject, maar de eerste winnaars zijn er. De nieuwe homepage met de dierenwinkel centraal liet de omzet per bezoeker met bijna 50% stijgen, de sticky add-to-cart-balk verhoogde op mobiel de conversie met 41%, en prijsvoordeel op de productkaart verhoogde de gemiddelde orderwaarde met ruim 17%. Tegelijk hielp meer vertrouwen op de productpagina niet: wie het voer al kent, wil vooral snel bestellen. We tonen nog geen omzetcijfers of groei van de webshop als geheel: die kunnen we pas eerlijk benoemen na meer afgeronde winnende tests.",
             ]},
-            {"type": "cta", "h2": "Benieuwd wat een testtraject voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/ecodor/", "Bekijk ook de case van Ecodor →")},
+            {"type": "cta", "h2": "Benieuwd wat een testtraject voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/ecodor/", "Bekijk ook de case van Ecodor: 5,6× zoveel omzet als in 2024 (stand 5 oktober) →")},
         ],
         "tests": [
             {
@@ -827,9 +827,9 @@ INSIGHTS = {
         "body": [
             "Overal lees je dat je meer vertrouwen moet wekken: voeg reviews toe, laat je beoordeling zien, zet er een gezicht bij. Het klinkt logisch. Wij testten het bij twee webshops.",
             "## Twee shops, dezelfde uitkomst",
-            "<ul><li><strong>Ecodor:</strong> uit onze koopmotieven-survey (95 kopers) bleek dat zelfs kopers nog twijfelen aan de werking van het product. Onder de trust-box, waar al een beoordeling van 4,9 stond, plaatsten we een slider met zes echte klantreviews. Na correctie kwam de omzet per bezoeker op -3 tot -9%. We stopten de test voortijdig.</li><li><strong>Schuurman:</strong> 70% van de productpaginabezoekers voegt niets toe aan de winkelwagen, en er stonden trustsignalen ongebruikt: 235+ beoordelingen met gemiddeld 4,85 en een fysieke winkel met een vaste specialist. We vervingen een lijst met acht USP’s door één compacte trust-sectie. De test liep 28 dagen met 2.617 en 2.673 bezoekers. De add-to-cart rate daalde met 0,6% en de conversie met 3,3% (28% kans op winst). Bezoekers deden wel meer op de pagina (+2,75%), maar bestelden niet vaker.</li></ul>",
+            "<ul><li><strong>Ecodor:</strong> uit onze koopmotieven-survey (95 kopers) bleek dat zelfs kopers nog twijfelen aan de werking van het product. Onder de trust-box, waar al een beoordeling van 4,9 stond, plaatsten we een slider met zes echte klantreviews. De omzet per bezoeker kwam op -3 tot -9%. We stopten de test voortijdig.</li><li><strong>Schuurman:</strong> 70% van de productpaginabezoekers voegt niets toe aan de winkelwagen, en er stonden trustsignalen ongebruikt: 235+ beoordelingen met gemiddeld 4,85 en een fysieke winkel met een vaste specialist. We vervingen een lijst met acht USP’s door één compacte trust-sectie. De test liep 28 dagen met 2.617 en 2.673 bezoekers. De add-to-cart rate daalde met 0,6% en de conversie met 3,3% (28% kans op winst). Bezoekers deden wel meer op de pagina (+2,75%), maar bestelden niet vaker.</li></ul>",
             "## Wat we hieruit niet kunnen concluderen",
-            "Beide tests waren inconclusief. Twee tests bij twee shops is een patroon om op te letten, geen wet. Bovendien telde het testtool in beide tests de omzet verkeerd: bij Schuurman dubbel, bij Ecodor een order in een andere valuta. De cijfers hierboven zijn gecorrigeerd op basis van conversie en orderwaarde. Daarom controleren we naast het dashboard altijd de bestelgegevens uit de webshop zelf.",
+            "Beide tests waren inconclusief. Twee tests bij twee shops is een patroon om op te letten, geen wet.",
             "## Wat we denken dat er speelt",
             "Een hypothese, geen bewijs: bij een shop die al vertrouwen uitstraalt, bijvoorbeeld door een hoge beoordeling die al zichtbaar is, voegt extra bewijs niets toe en kan het afleiden. Bij Schuurman kennen veel bezoekers het voer al en willen ze vooral snel bestellen. Meer klikopties geven dan alleen meer redenen om niet te bestellen.",
             "Er is ook een tegenvoorbeeld. Bij Ecodor wonnen micro-garanties direct onder de winkelwagenknop wel (+2,63% omzet per bezoeker, +7,39% orderwaarde). Onze lezing is dat een concrete geruststelling op het beslismoment iets anders is dan meer algemeen bewijs elders op de pagina. Ook dat is een lezing, geen bewezen verklaring.",
