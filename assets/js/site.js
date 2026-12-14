@@ -620,9 +620,9 @@ document.addEventListener("pointermove", (e) => {
 
 // Poppetjes: peek komt omhoog zodra ze in beeld zijn, walk loopt mee met scrollen.
 (function () {
-  const peeks = document.querySelectorAll(".mc-peek");
+  const peeks = document.querySelectorAll(".mc-peek, .sc");
   if (peeks.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.6 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.45 });
     peeks.forEach((p) => io.observe(p));
   } else peeks.forEach((p) => p.classList.add("is-in"));
   const walkers = document.querySelectorAll(".mc-walker");

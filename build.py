@@ -10,6 +10,7 @@ import re
 import os
 import shutil
 import i18n
+import mascots
 from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -1724,6 +1725,7 @@ def page(title, description, path, body, extra_head="", noindex=False):
 <section id="afspraak" class="wrap"><h2>Contact</h2>
 <p class="lead">Bel of mail gerust direct, of kies hieronder zelf een moment.</p>
 <div class="contact-direct"><a href="mailto:roy@boldframe.nl">{icon("mail")}roy@boldframe.nl</a><a href="tel:+31637617728">{icon("phone")}06-37617728</a></div>
+{mascots.coffee()}
 <h3 class="cal-h">Of plan een gesprek van 30 minuten</h3>
 <iframe src="https://calendly.com/roy-tc8/30min?embed_domain=boldframe.nl&amp;embed_type=Inline" frameborder="0" title="Selecteer een datum en tijd - Calendly"></iframe>
 <p>Zie je de agenda niet? <a href="https://calendly.com/roy-tc8/30min" target="_blank" rel="noopener">Open hem in een nieuw tabblad</a>.</p></section>
@@ -1913,6 +1915,7 @@ def build_cases_index():
     )
     body = f'''<header class="hero">{HERO_BG}<h1>Cases.</h1><p>Open een case om te zien wat we testten, waarom, en wat het opleverde.</p></header>
 <section><ul class="list">{rows}</ul></section>
+{mascots.sweaty()}
 {build_logo_wall()}'''
     return page("Cases", "Cases van Boldframe: wat we testten, waarom, en wat het opleverde.", "/cases/", body)
 
@@ -2122,7 +2125,7 @@ def build_insights_index():
     start = " · ".join(f'<a href="/insights/{s}/">{INSIGHTS[s]["title"]}</a>' for s in BEGIN_HIER if s in LIVE_ORDER)
     start_html = f'<p class="startline"><strong>Begin hier:</strong> {start}</p>' if start else ""
     body = f'''<header class="hero">{HERO_BG}<h1 style="font-size:clamp(36px,7vw,64px)">Insights.</h1><p>Wat we zien gebeuren in de markt, met steeds een tool erbij die je direct kunt gebruiken.</p></header>
-<section class="art">{start_html}<nav class="filters" id="insight-filters" aria-label="Filter op thema">{chips}</nav><ul class="insight-list" id="insight-list">{rows}</ul></section>{build_signup()}'''
+<section class="art">{start_html}<nav class="filters" id="insight-filters" aria-label="Filter op thema">{chips}</nav><ul class="insight-list" id="insight-list">{rows}</ul></section>{mascots.idea()}{build_signup()}'''
     return page("Insights", "Wat Boldframe ziet gebeuren in de markt, met een tool om direct mee aan de slag te gaan.", "/insights/", body)
 
 
@@ -2162,7 +2165,7 @@ def build_home():
     )
     body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Ik help Shopify- en WooCommerce-webshops aan meer omzet uit het verkeer dat je al hebt.</p><ul class="hero-list"><li>Onderzoek naar jouw klanten</li><li>Verbeteringen die ik zelf doorvoer</li><li>A/B-tests bij genoeg bestellingen</li></ul><a class="btn" href="#afspraak">Claim jouw gratis website scan</a><p class="hero-sub"><a href="/werkwijze/">Bekijk onze werkwijze →</a></p></header>
 {build_logo_wall()}
-{mascot('walk')}
+{mascots.thumbs()}
 <section class="who"><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Wie werkt er aan jouw webshop?</h2>
 <p class="lead" data-reveal style="max-width:66ch">Ik, Roy. Eén man, geen afdeling: dat is meteen mijn beperking en jouw voordeel, want je krijgt mij en geen junior. Ik werk al elf jaar in e-commerce, begon als webshopbouwer en richt me nu volledig op onderzoek en conversie-optimalisatie. Ik neem maximaal drie nieuwe webshops per maand aan en zeg dus vaker nee dan een bureau, zodat er altijd tijd is voor jouw project. Alle inzichten en testresultaten blijven van jou. <a href="/over-ons/">Meer over mij →</a></p></div></div></section>
 <section><h2 data-reveal>Cases</h2><p class="lead" data-reveal>Open een case om te zien wat we testten, waarom, en wat het opleverde. <a href="/cases/">Alle cases →</a></p><ul class="list">{case_rows}</ul></section>
@@ -2170,7 +2173,6 @@ def build_home():
 {build_branches_section()}
 {mascot('peek','Psst: maandelijks opzegbaar.')}
 <section><h2 data-reveal>Prijzen</h2><p class="lead" data-reveal>Een vast bedrag per maand, maandelijks opzegbaar, vanaf {eur_nl(PRIJS["start"])}. <a href="/prijzen/">Bekijk de drie niveaus →</a></p></section>
-{mascot('peek','Ik heb er een goed gevoel bij.',hippo=True,side='left')}
 <section><h2 data-reveal>Insights</h2><p class="lead" data-reveal>Wat we zien gebeuren in de markt, met een tool om direct mee aan de slag te gaan. <a href="/insights/">Alle insights →</a></p><ul class="insight-list">{insight_rows}</ul></section>{build_signup()}'''
     return page("Van kliks naar klanten", "Conversie-optimalisatie voor DTC- en B2C-webshops, vooral Shopify en WooCommerce. Eerst onderzoek naar je klanten, dan verbeteringen en A/B-tests, geen onderbuikgevoel.", "/", body)
 
@@ -2240,6 +2242,7 @@ def build_diensten():
 <section><h2 data-reveal>Onze werkwijze</h2><p class="lead" data-reveal>Van vermoeden naar bewijs, in vier stappen — dezelfde stappen die je terugziet in elke testtijdlijn bij onze <a href="/cases/">cases</a>. <a href="/werkwijze/">Lees de volledige werkwijze →</a></p>
 <ul class="steps">{steps_html}</ul></section>
 <section><h2 data-reveal>Wat kost het?</h2><p class="lead" data-reveal style="max-width:66ch">Een vast bedrag per maand, maandelijks opzegbaar, vanaf {eur_nl(PRIJS["start"])}. Drie niveaus, afhankelijk van het aantal bestellingen van je webshop. <a href="/prijzen/">Bekijk wat je krijgt →</a></p></section>
+{mascots.faq()}
 <section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>'''
     return page(
         "Diensten",
@@ -2455,6 +2458,7 @@ def build_prijzen():
 <div><h3>-10,9% tot -27%</h3><p>Omzet per bezoeker bij drie verliezers: een sticky add-to-cart-balk, een opgeschoonde categoriepagina en groene tekstlinks. Dankzij de test gingen ze niet live.</p></div>
 </div>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Lees dit voorzichtig. Het zijn uitslagen binnen de test, vaak met een zekerheid van 90 tot 95%, en het effect van een winnaar kan in de praktijk lager uitvallen. Een winnaar bij de ene shop kan bij de andere verliezen. Daarom gaat de rekenhulp uit van slechts +3% per winnaar, en beloven we geen stijging. <a href="/cases/ecodor/">Bekijk alle uitslagen in de Ecodor-case</a>.</p></section>
+{mascot('peek','Ik heb er een goed gevoel bij.',hippo=True,side='left')}
 <section><h2 data-reveal>Verdient het zich terug?</h2><p class="lead" data-reveal style="max-width:66ch">Vul je eigen cijfers in en zie hoeveel extra marge een niveau nodig heeft om zichzelf terug te verdienen. Dat is een rekensom, geen belofte.</p>
 <div class="tool" id="prijs-tool"><h4>Tool: verdient een programma zich terug?</h4><p class="tdesc">De beginwaarden zijn een voorbeeld, geen klantdata.</p>
 <label for="prijs-ord">Bestellingen per maand</label><input type="number" id="prijs-ord" min="0" value="1200">
@@ -2515,10 +2519,10 @@ def build_werkwijze():
 <p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>
 
 <section><h2 data-reveal>Zo leren we jouw klanten kennen</h2><p class="lead" data-reveal style="max-width:66ch">Data laat zien wat bezoekers doen, maar niet waarom. Daarom onderzoeken we ook de mensen achter de cijfers. Dit is het begin van elke hypothese. Welke methoden we inzetten hangt af van je shop, je verkeer en wat er al bekend is.</p>
-<div class="facts">{klant_html}</div>{u_klant}</section>
+<div class="facts">{klant_html}</div>{u_klant}{mascots.hallo()}</section>
 {onderzoek_tags_html()}
 <section><h2 data-reveal>Hoe we prioriteren</h2><p class="lead" data-reveal>Met meerdere knelpunten tegelijk is de vraag niet wát we testen, maar in welke volgorde. We wegen elke hypothese op drie punten.</p>
-<div class="facts">{priority_html}</div>{u_prio}</section>
+<div class="facts">{priority_html}</div>{u_prio}{mascots.ship()}</section>
 <section><h2 data-reveal>Wat je kunt verwachten</h2><p class="lead" data-reveal>Korte lijnen, geen dikke rapporten. Na elke afgeronde test krijg je een update met de uitkomst, de learning, en wat we daarna gaan testen — terug te zien in de testtijdlijn van je eigen <a href="/cases/">case</a>.</p>
 <p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></p></section>'''
     return page(
@@ -2536,7 +2540,7 @@ def build_over_ons():
     )
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Ik werk zelf aan je webshop.</h1><p>Boldframe is Roy van Hees. Je praat dus met degene die ook het werk doet: onderzoek, analyse en het doorvoeren van de verbeteringen.</p></header>
 <section><h2 data-reveal>Hoe ik werk</h2><p class="lead" data-reveal style="max-width:66ch">Ik geloof niet in giswerk of onderbuikgevoel. Elke aanpassing is eerst een hypothese die ik onderbouw met onderzoek naar jouw klanten. Heb je genoeg bestellingen, dan toets ik hem met een A/B-test tegen de huidige situatie. Heb je die niet, dan voer ik hem door op basis van het onderzoek en meet ik vooraf en achteraf. Ook de tests die niet werkten laat ik zien in de <a href="/cases/">testtijdlijnen</a>, want ook dat is bewijs.</p>
-<div class="stats">{stats_html}</div></section>
+<div class="stats">{stats_html}</div>{mascots.juggle()}</section>
 <section><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Roy van Hees</h2>
 <p class="lead" data-reveal style="max-width:66ch">Ik werk al elf jaar in de e-commerce. Ik begon met het bouwen van webshops, vooral in WooCommerce en Shopify, en richt me inmiddels volledig op onderzoek en conversie-optimalisatie. Dat bouwen komt nog steeds van pas: ik weet wat er technisch kan en wat een aanpassing kost.</p>
 <p class="lead" data-reveal style="max-width:66ch">Ik ben gek op het uitpluizen van data en van wat klanten zeggen, en op het maken van meetbare impact voor webshops. Ik ben maar één man. Dat is mijn beperking en jouw voordeel: je krijgt mij en geen junior. Daarom neem ik maximaal drie nieuwe webshops per maand aan en laat ik niets liggen.</p>
