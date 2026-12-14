@@ -57,13 +57,23 @@ def en_path(path):
     return SLUGS.get(path)
 
 
+NUM_RE = re.compile(r"[+\u2212-]?\d+,\d+%|\u20ac\d{1,3}(?:\.\d{3})+")
+
+
+def num_en(k):
+    """Kale getallen: decimale komma wordt punt, duizendtal-punt wordt komma."""
+    if not NUM_RE.fullmatch(k):
+        return None
+    if k.startswith("\u20ac"):
+        return k.replace(".", ",")
+    return k.replace(",", ".")
+
+
 def tr(key):
     """Vertaal een sleutel. Geeft None terug als er niets te vertalen valt of de vertaling ontbreekt."""
     k = norm(key)
     if not LETTER.search(re.sub(r"<[^>]+>", "", k)):
-        if re.fullmatch(r"[+\u2212-]?\d+,\d+%", k):  # kale percentages: decimale komma wordt punt
-            return k.replace(",", ".")
-        return k
+        return num_en(k) or k
     m = DATE_RE.match(k)
     if m:
         return f"{m.group(1)} {MONTHS_EN[MONTHS_NL.index(m.group(2))]} {m.group(3)}"
@@ -117,8 +127,8 @@ def walk(e, soup, page_path):
             t = tr(inner(e))
             if t is not None:
                 set_inner(e, t)
-        elif not e.find(True) and re.fullmatch(r"[+\u2212-]?\d+,\d+%", e.get_text().strip()):
-            e.string = e.get_text().strip().replace(",", ".")  # kale percentage: decimale punt in het Engels
+        elif not e.find(True) and num_en(e.get_text().strip()):
+            e.string = num_en(e.get_text().strip())
         return
     for c in list(e.children):
         if isinstance(c, (Comment, Doctype)):
