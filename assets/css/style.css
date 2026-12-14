@@ -495,3 +495,41 @@ ul.check li{margin:6px 0}
 .uitleg .u-big{display:block;margin-bottom:6px;font-stretch:125%;font-weight:900;font-size:clamp(26px,4vw,36px);line-height:1.1}
 .uitleg p{margin:0;max-width:none;color:var(--muted)}
 .uitleg .u-note{margin-top:18px;font-size:15px}
+
+/* Poppetjes in cartoonstijl: kijken over een rand, lopen mee met scrollen of zwaaien */
+.mascot{max-width:980px;margin:0 auto;padding:0 24px;position:relative;color:var(--blue)}
+.mc-svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.mc-shirt{fill:var(--bg);stroke:none;font:800 13px Archivo,Arial,sans-serif}
+.mc-pupil{transition:transform .3s ease}
+.mc-arm,.mc-leg{transform-box:view-box}
+.mc-al{transform-origin:46px 82px}.mc-ar{transform-origin:74px 82px}
+.mc-ll,.mc-lr{transform-origin:60px 142px}
+.mc-peek{height:140px;display:flex;align-items:flex-end;justify-content:flex-end;gap:14px;margin-top:24px;margin-bottom:-2px}
+.mc-peek.mc-left{justify-content:flex-start;flex-direction:row-reverse}
+.mc-wall{width:150px;height:122px;overflow:hidden;border-bottom:4px solid var(--blue);margin-right:40px;flex:none}
+.mc-left .mc-wall{margin-right:0;margin-left:40px}
+.mc-peek .mc-pop{width:120px;margin:0 auto;transform:translateY(105%);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.mc-peek.is-in .mc-pop{transform:translateY(8px)}
+.mc-bubble{margin:0 0 34px;padding:8px 14px;border:3px solid var(--blue);border-radius:16px;background:var(--bg);font-weight:700;font-size:15px;line-height:1.3;opacity:0;transform:scale(.6);transform-origin:right bottom;transition:opacity .3s ease .55s,transform .4s cubic-bezier(.3,1.6,.5,1) .55s;position:relative;max-width:230px}
+.mc-left .mc-bubble{transform-origin:left bottom}
+.mc-peek.is-in .mc-bubble{opacity:1;transform:none}
+.mc-peek .mc-svg .mc-ar{animation:none}
+.mc-peek.is-in .mc-ar{animation:mc-wave .6s ease-in-out 1.1s 4 alternate both}
+.mc-peek.is-in .mc-pupil{animation:mc-look 3.2s ease-in-out 1.2s infinite}
+.mc-hippo.is-in .mc-al{animation:mc-wave-l .6s ease-in-out 1.1s 4 alternate both}
+.mc-hippo.is-in .mc-ar{animation:none}
+@keyframes mc-wave{from{transform:rotate(0)}to{transform:rotate(-150deg)}}
+@keyframes mc-wave-l{from{transform:rotate(0)}to{transform:rotate(150deg)}}
+@keyframes mc-look{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
+.mc-walk{height:130px;margin:8px auto 0;overflow:hidden}
+.mc-track{position:relative;height:130px;border-bottom:3px dashed var(--line)}
+.mc-walker{position:absolute;left:0;bottom:-2px;width:76px;will-change:transform}
+.mc-walker .mc-svg{transition:transform .2s}
+.mc-walker.back .mc-svg{transform:scaleX(-1)}
+.mc-walker.walking .mc-ll{animation:mc-step .38s ease-in-out infinite alternate}
+.mc-walker.walking .mc-lr{animation:mc-step .38s ease-in-out infinite alternate-reverse}
+.mc-walker.walking .mc-al{animation:mc-step .38s ease-in-out infinite alternate-reverse}
+.mc-walker .mc-ar{transform:rotate(-40deg)}
+@keyframes mc-step{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@media (max-width:560px){.mc-bubble{font-size:14px;max-width:170px}.mc-wall{margin-right:12px}}
+@media (prefers-reduced-motion:reduce){.mc-peek .mc-pop{transform:translateY(8px);transition:none}.mc-bubble{opacity:1;transform:none;transition:none}.mc-peek *,.mc-walker *{animation:none!important}.mc-walker{position:static;margin:0 auto}}

@@ -617,3 +617,29 @@ document.addEventListener("pointermove", (e) => {
   chips.forEach((c) => c.addEventListener("click", () => { apply(c.dataset.f); history.replaceState(null, "", c.dataset.f === "all" ? location.pathname : "#" + c.dataset.f); }));
   apply(location.hash.slice(1) || "all");
 })();
+
+// Poppetjes: peek komt omhoog zodra ze in beeld zijn, walk loopt mee met scrollen.
+(function () {
+  const peeks = document.querySelectorAll(".mc-peek");
+  if (peeks.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.6 });
+    peeks.forEach((p) => io.observe(p));
+  } else peeks.forEach((p) => p.classList.add("is-in"));
+  const walkers = document.querySelectorAll(".mc-walker");
+  if (!walkers.length || reduceMotion) return;
+  let last = window.scrollY, timer;
+  const place = () => {
+    const dy = window.scrollY - last; last = window.scrollY;
+    walkers.forEach((w) => {
+      const track = w.parentElement, r = track.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      w.style.transform = "translateX(" + Math.round(p * (track.clientWidth - w.clientWidth)) + "px)";
+      if (Math.abs(dy) > 0) { w.classList.add("walking"); w.classList.toggle("back", dy < 0); }
+    });
+    clearTimeout(timer); timer = setTimeout(() => walkers.forEach((w) => w.classList.remove("walking")), 160);
+  };
+  window.addEventListener("scroll", place, { passive: true });
+  window.addEventListener("resize", place);
+  place();
+})();

@@ -2126,6 +2126,28 @@ def build_insights_index():
     return page("Insights", "Wat Boldframe ziet gebeuren in de markt, met een tool om direct mee aan de slag te gaan.", "/insights/", body)
 
 
+def mascot(kind, bubble=None, hippo=False, side="right"):
+    """Bewegend poppetje in de stijl van de cartoons. kind: peek (kijkt over een rand), walk (loopt mee met scrollen), wave (zwaait)."""
+    body_fill = "var(--blue)" if hippo else "#dcd7f5"
+    face = ('<circle cx="51" cy="38" r="2.6" class="mc-pupil" fill="currentColor" stroke="none"/><circle cx="69" cy="38" r="2.6" class="mc-pupil" fill="currentColor" stroke="none"/>' if hippo else
+            '<circle cx="51" cy="38" r="8"/><circle cx="69" cy="38" r="8"/><path d="M59 38h2"/><circle cx="51" cy="38" r="2.4" class="mc-pupil" fill="currentColor" stroke="none"/><circle cx="69" cy="38" r="2.4" class="mc-pupil" fill="currentColor" stroke="none"/>')
+    shirt = '<text x="60" y="100" text-anchor="middle" class="mc-shirt">HiPPO</text>' if hippo else ""
+    magnifier = '<g class="mc-glass"><circle cx="104" cy="104" r="13" fill="#f6f4f0"/><path d="M95 113l-9 9"/></g>' if kind == "walk" and not hippo else ""
+    arms = ('<g class="mc-arm mc-al"><path d="M46 82L24 106"/></g><g class="mc-arm mc-ar"><path d="M74 82L96 106"/></g>')
+    legs = '<g class="mc-leg mc-ll"><path d="M52 142V188l-8 2"/></g><g class="mc-leg mc-lr"><path d="M68 142V188l8 2"/></g>'
+    vb = "0 0 120 122" if kind == "peek" else "0 0 120 196"
+    svg = (f'<svg class="mc-svg" viewBox="{vb}" aria-hidden="true" focusable="false">{legs if kind != "peek" else ""}'
+           f'<rect x="42" y="68" width="36" height="76" rx="16" fill="{body_fill}"/>{shirt}{magnifier if False else ""}{arms}'
+           f'<circle cx="60" cy="38" r="24" fill="#f6f4f0"/>{face}<path class="mc-mouth" d="M52 49q8 7 16 0"/>{magnifier}</svg>')
+    bub = f'<p class="mc-bubble">{bubble}</p>' if bubble else ""
+    cls = f"mascot mc-{kind}" + (" mc-hippo" if hippo else "") + (" mc-left" if side == "left" else "")
+    if kind == "peek":
+        return f'<div class="{cls}" aria-hidden="true">{bub}<div class="mc-wall"><div class="mc-pop">{svg}</div></div></div>'
+    if kind == "walk":
+        return f'<div class="{cls}" aria-hidden="true"><div class="mc-track"><div class="mc-walker">{svg}</div></div></div>'
+    return f'<div class="{cls}" aria-hidden="true">{bub}<div class="mc-pop">{svg}</div></div>'
+
+
 def build_home():
     case_rows = "".join(
         f'<li data-reveal style="--d:{i}"><a class="row" href="/cases/{slug}/"><h3>{c["name"]}</h3><span>{c["sub"]}</span></a></li>'
@@ -2140,12 +2162,15 @@ def build_home():
     )
     body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Ik help Shopify- en WooCommerce-webshops aan meer omzet uit het verkeer dat je al hebt.</p><ul class="hero-list"><li>Onderzoek naar jouw klanten</li><li>Verbeteringen die ik zelf doorvoer</li><li>A/B-tests bij genoeg bestellingen</li></ul><a class="btn" href="#afspraak">Claim jouw gratis website scan</a><p class="hero-sub"><a href="/werkwijze/">Bekijk onze werkwijze →</a></p></header>
 {build_logo_wall()}
+{mascot('walk')}
 <section class="who"><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Wie werkt er aan jouw webshop?</h2>
 <p class="lead" data-reveal style="max-width:66ch">Ik, Roy. Eén man, geen afdeling: dat is meteen mijn beperking en jouw voordeel, want je krijgt mij en geen junior. Ik werk al elf jaar in e-commerce, begon als webshopbouwer en richt me nu volledig op onderzoek en conversie-optimalisatie. Ik neem maximaal drie nieuwe webshops per maand aan en zeg dus vaker nee dan een bureau, zodat er altijd tijd is voor jouw project. Alle inzichten en testresultaten blijven van jou. <a href="/over-ons/">Meer over mij →</a></p></div></div></section>
 <section><h2 data-reveal>Cases</h2><p class="lead" data-reveal>Open een case om te zien wat we testten, waarom, en wat het opleverde. <a href="/cases/">Alle cases →</a></p><ul class="list">{case_rows}</ul></section>
 {build_testimonials()}
 {build_branches_section()}
+{mascot('peek','Psst: maandelijks opzegbaar.')}
 <section><h2 data-reveal>Prijzen</h2><p class="lead" data-reveal>Een vast bedrag per maand, maandelijks opzegbaar, vanaf {eur_nl(PRIJS["start"])}. <a href="/prijzen/">Bekijk de drie niveaus →</a></p></section>
+{mascot('peek','Ik heb er een goed gevoel bij.',hippo=True,side='left')}
 <section><h2 data-reveal>Insights</h2><p class="lead" data-reveal>Wat we zien gebeuren in de markt, met een tool om direct mee aan de slag te gaan. <a href="/insights/">Alle insights →</a></p><ul class="insight-list">{insight_rows}</ul></section>{build_signup()}'''
     return page("Van kliks naar klanten", "Conversie-optimalisatie voor DTC- en B2C-webshops, vooral Shopify en WooCommerce. Eerst onderzoek naar je klanten, dan verbeteringen en A/B-tests, geen onderbuikgevoel.", "/", body)
 
