@@ -128,6 +128,13 @@ ICONS = {
 }
 
 
+def uitleg(label, items, note=None):
+    """Blauw uitlegblok: korte cijfers of begrippen die een lange pagina openbreken."""
+    cells = "".join(f'<div><b class="u-big">{big}</b><p>{txt}</p></div>' for big, txt in items)
+    n = f'<p class="u-note">{note}</p>' if note else ""
+    return f'<div class="uitleg"><p class="u-label">{label}</p><div class="u-grid">{cells}</div>{n}</div>'
+
+
 def icon(key, cls="icon"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[key]}</svg>'
 
@@ -741,6 +748,7 @@ INSIGHTS = {
             "## Wanneer is een vraag uitgeput?",
             "Bij de dierenvoedingswebshop gaven de laatste 238 antwoorden hetzelfde beeld als de eerste 140. Dan leert de vraag je niets nieuws meer en vervang je hem in de volgende ronde door een vraag over iets wat je nog niet weet.",
             "Op de vraag wat kopers bijna deed twijfelen kwamen ruim 60 antwoorden met een echte barrière. Bij benadering: prijzen vergelijken of elders goedkoper (ongeveer 10), assortiment en voorraad (ongeveer 10), vertrouwen bij nieuwe klanten (ongeveer 8), verzendkosten (ongeveer 6) en levertijd en bezorging (ongeveer 4).",
+            uitleg("Waar twijfelden kopers over?", [("±10", "prijzen vergelijken of elders goedkoper"), ("±10", "assortiment en voorraad"), ("±8", "vertrouwen bij nieuwe klanten")], "Ruim 60 antwoorden met een echte barrière, bij benadering. Verzendkosten (±6) en levertijd (±4) volgen."),
             "## Welke vragen kun je erbij zetten?",
             "Stel de vragenlijst bij zodra de antwoorden zich gaan herhalen en de eerste inzichten binnen zijn. Voorbeelden voor een volgende ronde: hoe kwam je bij ons terecht, zocht je nog iets dat je niet kon vinden, bestel je weleens bij een concurrent. Voor bezoekers die afhaken kun je een korte exit-poll gebruiken.",
             "Eén vraag zetten we er altijd bij, direct na de aankoop: ‘Hoe makkelijk was het om je bestelling te plaatsen?’ op een schaal van 1 tot 7. Dat is de Customer Effort Score. Hij meet precies waar wij aan werken: de wrijving in de funnel. Een lage of dalende score is een signaal om de sessie-opnames en de funnel te bekijken.",
@@ -878,9 +886,11 @@ INSIGHTS = {
         "body": [
             "## De vuistregel: 500 conversies per maand",
             "Wij gaan uit van minimaal zo\u2019n 500 conversies per maand die je kunt meten. Dan kun je redelijk snelle testtrajecten starten, waarbij een test ongeveer vier tot acht weken duurt om iets aan te tonen. Let wel: hoe kleiner het effect dat je wilt aantonen, hoe meer verkeer of tijd je nodig hebt. Met 500 conversies per maand toon je in vier tot acht weken vooral grotere effecten aan.",
+            uitleg("In cijfers", [("500", "meetbare conversies per maand is onze ondergrens om te testen."), ("4 tot 8 weken", "duurt een test dan, genoeg om grotere effecten aan te tonen."), ("Kleiner effect", "vraagt meer verkeer of een langere test.")]),
             "## Hoe zeker wil je zijn?",
             "Je kiest zelf hoe hoog de significantie moet zijn. Wil je een probability van 99%, dan kost je dat heel veel tijd en data. Voor een webshop is een probability van 90 tot 95% vaak voldoende: dan kun je ervan uitgaan dat de test een winnaar is.",
             "Het risico is bekend. Ga je voor 95%, dan voer je statistisch gezien eens in de 20 keer alsnog een wijziging door die geen wezenlijk effect had op je resultaten. Dat is een aannemelijk risico dat je als ondernemer moet kunnen en durven nemen. Het is vele malen beter dan je website op gevoel optimaliseren.",
+            uitleg("Wat 95% zekerheid betekent", [("90 tot 95%", "is voor een webshop meestal genoeg om een winnaar door te voeren."), ("1 op 20", "keer voer je dan toch een wijziging door die geen wezenlijk effect had.")], "Dat risico is een stuk kleiner dan je website op gevoel optimaliseren."),
             "## Te weinig verkeer? Kies een andere meetwaarde",
             "Heb je te weinig verkeer om te testen op bestellingen, dan kun je een test ook starten op basis van het aantal add-to-carts. Introduceer je een nieuwe, relevantere landingspagina voor de advertenties die je draait, dan kan de bounce rate een goede meetwaarde zijn. Daalt je bounce rate, dan is dat een sterke aanwijzing dat de landingspagina beter presteert.",
             "## Hoeveel tests kun je draaien?",
@@ -1007,6 +1017,7 @@ INSIGHTS = {
             "## Een hogere conversieratio is niet altijd meer omzet",
             "Omzet is het product van meerdere dingen: het aantal bezoekers, het percentage dat koopt, de gemiddelde orderwaarde en hoe vaak klanten terugkomen. Een wijziging kan de ene omhoog brengen en de andere omlaag.",
             "Een voorbeeld uit onze eigen tests: bij <a href='/cases/schuurman/'>Schuurman</a> steeg de conversie met 29,5% door een <a href='/insights/sticky-add-to-cart-test/'>sticky add-to-cart-balk</a>, terwijl de gemiddelde orderwaarde daalde. Uiteindelijk steeg de omzet per bezoeker met 10,5%. Wie alleen naar de conversieratio had gekeken, had het effect overschat. Daarom beoordelen we een test op omzet per bezoeker, niet op conversie alleen.",
+            uitleg("Omzet per bezoeker = conversieratio × gemiddelde orderwaarde", [("+29,5%", "Conversie. Meer bezoekers kochten."), ("Lager", "Gemiddelde orderwaarde. De bestellingen werden gemiddeld kleiner."), ("+10,5%", "Omzet per bezoeker. Per saldo meer omzet, en dat is de maat waarop we een test beoordelen.")], "Zo ging het bij de sticky add-to-cart-test bij Schuurman."),
             "Het kan ook andersom gaan. Een flinke korting trekt extra bestellingen aan en laat de conversieratio stijgen, terwijl de marge verdwijnt. De conversieratio zegt dan dat het goed gaat, en de bankrekening vertelt iets anders.",
             "## Wat er meer bij hoort",
             "Een webshop die meer omzet draait, doet dat meestal doordat meerdere dingen kloppen. Dit zijn onderdelen van ons werk die buiten de conversieratio vallen:",
@@ -1079,6 +1090,7 @@ INSIGHTS = {
             "## Ecodor: een verliezer",
             "Bij <a href='/cases/ecodor/'>Ecodor</a> was de uitkomst andersom. De omzet per bezoeker daalde met bijna 11% en de conversie met ruim 15%, met ongeveer 94% kans dat de oorspronkelijke pagina beter was. Dat is geen keihard bewijs (het interval loopt van ruim −29% tot een klein plusje), maar met een kans van ongeveer 6% dat de variant wint, zagen we geen reden om door te gaan. De test liep 20 dagen, langer dan gepland: we wilden meer data verzamelen om zeker te zijn van dit verrassende resultaat. Ongeveer 84% van het verkeer kwam via mobiel.",
             "Het opvallende zit in de funnel. Het aantal bezoekers dat iets in de winkelwagen deed daalde maar met een paar procent, maar een kleiner deel van die winkelwagens werd een bestelling. Het verlies zat dus vooral na de klik.",
+            uitleg("Dezelfde test, twee uitkomsten", [("+10,5%", "Schuurman. Omzet per bezoeker, met 99% zekerheid dat de variant beter is."), ("−10,9%", "Ecodor. Omzet per bezoeker, met ongeveer 94% kans dat de oorspronkelijke pagina beter was.")], "Beide uitkomsten zijn indicatief. Een best practice is geen winnaar."),
             "## Was het een technische fout?",
             "Dat was onze eerste vraag. Een klant meldde midden in de test dat de winkelwagenknop eerst niet werkte, en kort voor de start was de vertrouwensbox in de balk aangepast. We hebben het daarom uitgebreid onderzocht, ook in meerdere browsers, en vonden geen fout. Helemaal uitsluiten kunnen we het niet.",
             "Daar zit ook een les in. Omdat we dit als test deden, zag maar de helft van het verkeer de mogelijke fout. Hadden we de balk klakkeloos en zonder test overal doorgevoerd, dan had een eventueel technisch probleem alle bezoekers geraakt. Het gevaarlijke is dat je dan misschien nooit weet dat je een fout hebt gepubliceerd: je ziet alleen dat de omzet van de hele shop daalt, zonder te weten waardoor. Door te testen waren we er vroeg bij en konden we de wijziging op tijd afbreken.",
@@ -1295,6 +1307,7 @@ INSIGHTS = {
             "Ben je op zoek naar één vast getal om jezelf mee te vergelijken? Dat gaat eigenlijk niet, ook niet als je jezelf vergelijkt met de benchmark binnen dezelfde branche. Een Mercedes-dealer verkoopt ook minder auto\u2019s dan de Skoda-dealer, ook al verkopen ze allebei een auto. Een goede conversieratio is er wel één die je hebt vastgesteld en waar je naartoe werkt om die te verbeteren, zonder dat je omzet hiervoor in het geding komt. Want let wel: als jij jouw producten in de uitverkoop zet, dan gaat je conversieratio weliswaar omhoog, maar onderaan de streep zou je zomaar minder geld over kunnen houden.",
             "## Wat is conversieratio?",
             "De conversieratio is het aantal bestellingen op jouw shop gedeeld door het aantal bezoeken (sessies) op jouw site, uitgedrukt in een percentage. Volgens cijfers die zijn gepubliceerd door Statista ligt dit gemiddeld rond de 1,4% van de wereldwijde bezoeken die uiteindelijk een bestelling plaatsen (eerste kwartaal van 2026, zoals Shopify dit aanhaalt). Hoe je het uitrekent, ook per apparaat, lees je in <a href='/insights/conversieratio-berekenen/'>Conversieratio berekenen</a>.",
+            uitleg("In cijfers", [("1,4%", "van de wereldwijde bezoeken eindigt in een bestelling (Statista, eerste kwartaal 2026, zoals Shopify het aanhaalt)."), ("Geen norm", "Zo’n gemiddelde zegt niet of jouw shop goed of slecht presteert. Een zak hondenvoer verkoopt anders dan een cruise.")]),
             "## Wat zeggen benchmarks?",
             "Het is belangrijk om altijd te onthouden dat, ook al zijn er industriestandaarden en benchmarks voor een conversieratio, dit nog niets zegt over of jouw webshop een goede of een slechte webshop is. Veel van de conversieratio van jouw shop is afhankelijk van externe factoren: hoe vaak jouw producten gemiddeld worden gekocht, hoeveel terugkerende klanten je hebt, hoe lang iemand nodig heeft om te besluiten om iets te kopen, of is jouw product iets waar je normaal gesproken direct binnen één sessie over kunt besluiten? Komt jouw verkeer direct via een Google-zoekopdracht (hoge intentie, want ze zijn actief aan het zoeken naar wat jij verkoopt) of via bijvoorbeeld social media (lage intentie, want ze zijn simpelweg wat aan het browsen online)?",
             "Hoe ver de gemiddelden per branche uit elkaar liggen, zie je hieronder.",

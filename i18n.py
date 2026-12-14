@@ -61,6 +61,8 @@ def tr(key):
     """Vertaal een sleutel. Geeft None terug als er niets te vertalen valt of de vertaling ontbreekt."""
     k = norm(key)
     if not LETTER.search(re.sub(r"<[^>]+>", "", k)):
+        if re.fullmatch(r"[+\u2212-]?\d+,\d+%", k):  # kale percentages: decimale komma wordt punt
+            return k.replace(",", ".")
         return k
     m = DATE_RE.match(k)
     if m:
@@ -115,6 +117,8 @@ def walk(e, soup, page_path):
             t = tr(inner(e))
             if t is not None:
                 set_inner(e, t)
+        elif not e.find(True) and re.fullmatch(r"[+\u2212-]?\d+,\d+%", e.get_text().strip()):
+            e.string = e.get_text().strip().replace(",", ".")  # kale percentage: decimale punt in het Engels
         return
     for c in list(e.children):
         if isinstance(c, (Comment, Doctype)):

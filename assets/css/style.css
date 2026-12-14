@@ -488,3 +488,10 @@ ul.check li{margin:6px 0}
 .hero p:has(+.hero-list){margin-bottom:14px}
 
 .cs-cartoon{max-width:880px;margin:8px auto 56px;padding:0 20px}.cs-cartoon figure.cartoon{margin:0}.cs-cartoon figure.cartoon img{display:block;width:100%;height:auto;border:0;border-radius:10px;background:#f6f4f0}.cs-cartoon figcaption{font-size:14px;opacity:.75;margin-top:8px}
+
+.uitleg{margin:32px 0;padding:24px 28px;border-radius:10px;background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.uitleg .u-label{max-width:none;margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.uitleg .u-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px}
+.uitleg .u-big{display:block;margin-bottom:6px;font-stretch:125%;font-weight:900;font-size:clamp(26px,4vw,36px);line-height:1.1}
+.uitleg p{margin:0;max-width:none;color:var(--muted)}
+.uitleg .u-note{margin-top:18px;font-size:15px}
