@@ -1915,7 +1915,7 @@ def build_cases_index():
     )
     body = f'''<header class="hero">{HERO_BG}<h1>Cases.</h1><p>Open een case om te zien wat we testten, waarom, en wat het opleverde.</p></header>
 <section><ul class="list">{rows}</ul></section>
-{mascots.sweaty()}
+{mascots.thumbs()}
 {build_logo_wall()}'''
     return page("Cases", "Cases van Boldframe: wat we testten, waarom, en wat het opleverde.", "/cases/", body)
 
