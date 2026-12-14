@@ -128,11 +128,12 @@ ICONS = {
 }
 
 
-def uitleg(label, items, note=None):
+def uitleg(label, items, note=None, reveal=False):
     """Blauw uitlegblok: korte cijfers of begrippen die een lange pagina openbreken."""
     cells = "".join(f'<div><b class="u-big">{big}</b><p>{txt}</p></div>' for big, txt in items)
     n = f'<p class="u-note">{note}</p>' if note else ""
-    return f'<div class="uitleg"><p class="u-label">{label}</p><div class="u-grid">{cells}</div>{n}</div>'
+    rv = " data-reveal" if reveal else ""
+    return f'<div class="uitleg"{rv}><p class="u-label">{label}</p><div class="u-grid">{cells}</div>{n}</div>'
 
 
 def icon(key, cls="icon"):
@@ -2401,6 +2402,10 @@ def build_prijzen():
     tiers = "".join(prijzen_tier_html(t, i) for i, t in enumerate(PRIJZEN_TIERS))
     alle = "".join(f"<li>{x}</li>" for x in PRIJZEN_ALLE)
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in PRIJZEN_FAQ)
+    u_niveau = uitleg("Het aantal bestellingen bepaalt je niveau", [("Onder 500", "CRO Kickstart: vier maanden onderzoek en verbeteringen, zonder A/B-tests."), ("500 tot 1.000", "Start: gemiddeld één test per maand."), ("Vanaf 1.000", "Groei: 3 tot 4 tests per maand."), ("±5.000", "Partner: 4 tot 6 tests per maand.")], "Bestellingen per maand. Hoe meer bestellingen, hoe kleiner het effect dat we betrouwbaar kunnen meten.", reveal=True)
+    u_uren = uitleg("Hoeveel werk wij voor je doen", [("30 tot 40 uur", "in totaal voor de CRO Kickstart, verdeeld over vier maanden."), ("8 tot 10 uur", "per maand voor Start.")], reveal=True)
+    u_start = uitleg("Je eerste maanden bij Start, Groei en Partner", [("Maand 1", "Basisonderzoek met de eerste inzichten en doelen. Je eerste test draait."), ("1 tot 2 maanden", "tot je de eerste testuitslag krijgt."), ("Elke uitslag", "staat in het rapport, ook zonder winnaar, met wat we ervan leren.")], "Niet elke test wint, maar elke uitslag vertelt ons welk thema we verder uitdiepen.", reveal=True)
+    u_vanjou = uitleg("Wie houdt wat", [("Van jou", "Het onderzoek, de inzichten, de testresultaten en je testgeschiedenis."), ("Van Boldframe", "Onze eigen werkwijze en templates.")], reveal=True)
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Vast bedrag, geen verrassingen.</h1><p>Vier niveaus voor webshops die serieus willen verbeteren, van een eerste onderzoekstraject tot een volledig testprogramma. Je betaalt een vast bedrag. Start en Groei zijn maandelijks opzegbaar. Daarvoor onderzoeken we je klanten, testen we wat daaruit komt en voeren we de winnaars door.</p><a class="btn" href="#afspraak">Plan een kennismaking</a></header>
 <section><h2 data-reveal>Zo testen wij</h2>
 <p class="lead" data-reveal style="max-width:66ch">Wij optimaliseren je webshop niet met trucjes. Je krijgt van ons geen aftelbalken die niet kloppen, geen “1000+ keer bekeken” en geen “nog maar 1 op voorraad” als dat niet waar is. Echte voorraadinformatie mag natuurlijk wel.</p>
@@ -2413,11 +2418,11 @@ def build_prijzen():
 <p class="lead" data-reveal style="max-width:66ch">Wij geloven dat een sterk experimentenprogramma centraal hoort te staan in de innovatie van je shop, en dat het helpt om beter te presteren dan je directe concurrenten.</p>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Heb je minder dan 500 bestellingen per maand, dan meet je met een A/B-test alleen nog heel grote effecten. Dan werken we met onderzoek en voeren we direct door, en meten we vooraf en achteraf als indicatie. Dat is de CRO Kickstart.</p></section>
 <section><h2 data-reveal>Kies je niveau</h2><p class="lead" data-reveal style="max-width:66ch">Het aantal bestellingen per maand bepaalt welk niveau past, omdat dat bepaalt welk effect we betrouwbaar kunnen meten. Onder 500 bestellingen kies je de CRO Kickstart. Alle bedragen zijn exclusief btw.</p>
-<div class="tiers">{tiers}</div></section>
-<section><h2 data-reveal>Voor Start, Groei en Partner</h2><ul class="ticks wide" data-reveal>{alle}</ul></section>
+{u_niveau}<div class="tiers">{tiers}</div>{u_uren}</section>
+<section><h2 data-reveal>Voor Start, Groei en Partner</h2><ul class="ticks wide" data-reveal>{alle}</ul>{u_start}</section>
 <section><h2 data-reveal>Van jou, ook als we stoppen</h2>
 <p class="lead" data-reveal style="max-width:66ch">Alles wat we voor je ontdekken is en blijft van jou: het onderzoek, de inzichten, de testresultaten en je testgeschiedenis. Stopt de samenwerking, om welke reden dan ook, dan dragen we alles netjes aan je over. Kennis gaat nooit verloren.</p>
-<p data-reveal style="max-width:66ch;color:var(--muted)">Onze eigen werkwijze en templates blijven van Boldframe. Anonieme learnings die niet naar jou herleidbaar zijn mogen we delen, tenzij je dat liever niet wilt.</p></section>
+<p data-reveal style="max-width:66ch;color:var(--muted)">Onze eigen werkwijze en templates blijven van Boldframe. Anonieme learnings die niet naar jou herleidbaar zijn mogen we delen, tenzij je dat liever niet wilt.</p>{u_vanjou}</section>
 <section><h2 data-reveal>Wat onze tests tot nu toe opleverden</h2><p class="lead" data-reveal style="max-width:66ch">De rekenhulp hieronder is een rekensom. Dit zijn de uitslagen die we zelf hebben gepubliceerd, bij een webshop voor huisdierproducten en een webshop voor dierenvoeding.</p>
 <div class="facts proof" data-reveal>
 <div><h3>+10,5%</h3><p>Mediaan van de omzet per bezoeker bij onze zeven gepubliceerde winnaars. Het bereik loopt van +2,6% tot +49,9%.</p></div>
@@ -2458,12 +2463,15 @@ def build_werkwijze():
         f'<div data-reveal style="--d:{i}">{icon(k)}<h3>{t}</h3><p>{d}</p></div>'
         for i, (t, k, d) in enumerate(WERKWIJZE_KLANT)
     )
+    u_kick = uitleg("De CRO Kickstart in het kort", [("4 maanden", "met een vaste einddatum, geen doorlopend abonnement."), ("30 tot 40 uur", "werk van ons, verdeeld over de vier maanden."), ("Eén thema", "per maand na het onderzoek, samen gekozen en gebundeld doorgevoerd."), ("3 werkdagen", "is de reactietijd, naast een kort overleg per maand.")], reveal=True)
+    u_klant = uitleg("Van onderzoek naar test", [("Pijnpunt", "Waar klanten twijfelen of afhaken."), ("Thema", "Pijnpunten die bij elkaar horen."), ("Hypothese", "Als we dit veranderen, dan gebeurt er dat, omdat ons onderzoek dat laat zien."), ("Learning", "Na elke test vastgelegd in je learningdocument.")], reveal=True)
+    u_prio = uitleg("Wat er eerst aan de beurt is", [("Eerst", "Een kleine aanpassing die veel oplevert, en goed onderbouwd is."), ("Later", "Een grote herbouw met een onzekere uitkomst.")], "Zo staat er altijd een duidelijke volgorde, en weet je waarom.", reveal=True)
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Van vermoeden naar bewijs.</h1><p>Dit is hoe een traject bij Boldframe er in de praktijk uitziet — dezelfde vier fases bij elke webshop, van het eerste onderzoek tot de doorgevoerde winnaar.</p></header>
 <section><h2 data-reveal>De vier fases</h2><p class="lead" data-reveal>Elke fase levert een concreet resultaat op voordat de volgende begint.</p>
 <ul class="steps-detail">{steps_html}</ul></section>
 <section id="voorbeeldtraject"><h2 data-reveal>Een voorbeeldtraject: de CRO Kickstart</h2><p class="lead" data-reveal style="max-width:66ch">Zo ziet een traject van vier maanden eruit voor een webshop met minder dan 500 bestellingen per maand. Daar kun je niet betrouwbaar A/B-testen, dus werken we met onderzoek en voeren we de verbeteringen direct door. Het is een voorbeeld van de opzet: wat er elke maand precies gebeurt, bepaalt het onderzoek.</p>
 <p class="lead" data-reveal style="max-width:66ch"><strong>Heb je genoeg bestellingen, vanaf ongeveer 500 per maand, dan testen we wel.</strong> Het onderzoek blijft hetzelfde, maar de hypotheses uit de lijst toetsen we dan met A/B-tests tegen de huidige situatie, zodat je weet wat een aanpassing echt oplevert. Welk traject past, hangt af van je aantal bestellingen. Zie de <a href="/prijzen/">prijzen</a>.</p>
-<div class="facts">
+{u_kick}<div class="facts">
 <div data-reveal><h3>Maand 1: onderzoek en nulmeting</h3><p>Toegang tot je data, een nulmeting en onderzoek naar je branche, je klanten, je reviews en klantvragen. Verbeteringen die voor de hand liggen voeren we direct door.</p></div>
 <div data-reveal style="--d:1"><h3>Maand 2: lijst en eerste thema</h3><p>Uit het onderzoek volgt een geprioriteerde lijst. Samen kiezen we het eerste thema en voeren we dat gebundeld door.</p></div>
 <div data-reveal style="--d:2"><h3>Maand 3: tweede thema</h3><p>Het volgende thema uit de lijst, met een meting vooraf en achteraf als indicatie van wat er verandert.</p></div>
@@ -2482,10 +2490,10 @@ def build_werkwijze():
 <p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>
 
 <section><h2 data-reveal>Zo leren we jouw klanten kennen</h2><p class="lead" data-reveal style="max-width:66ch">Data laat zien wat bezoekers doen, maar niet waarom. Daarom onderzoeken we ook de mensen achter de cijfers. Dit is het begin van elke hypothese. Welke methoden we inzetten hangt af van je shop, je verkeer en wat er al bekend is.</p>
-<div class="facts">{klant_html}</div></section>
+<div class="facts">{klant_html}</div>{u_klant}</section>
 {onderzoek_tags_html()}
 <section><h2 data-reveal>Hoe we prioriteren</h2><p class="lead" data-reveal>Met meerdere knelpunten tegelijk is de vraag niet wát we testen, maar in welke volgorde. We wegen elke hypothese op drie punten.</p>
-<div class="facts">{priority_html}</div></section>
+<div class="facts">{priority_html}</div>{u_prio}</section>
 <section><h2 data-reveal>Wat je kunt verwachten</h2><p class="lead" data-reveal>Korte lijnen, geen dikke rapporten. Na elke afgeronde test krijg je een update met de uitkomst, de learning, en wat we daarna gaan testen — terug te zien in de testtijdlijn van je eigen <a href="/cases/">case</a>.</p>
 <p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></p></section>'''
     return page(
