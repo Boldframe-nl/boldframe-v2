@@ -2125,7 +2125,7 @@ def build_insights_index():
     start = " · ".join(f'<a href="/insights/{s}/">{INSIGHTS[s]["title"]}</a>' for s in BEGIN_HIER if s in LIVE_ORDER)
     start_html = f'<p class="startline"><strong>Begin hier:</strong> {start}</p>' if start else ""
     body = f'''<header class="hero">{HERO_BG}<h1 style="font-size:clamp(36px,7vw,64px)">Insights.</h1><p>Wat we zien gebeuren in de markt, met steeds een tool erbij die je direct kunt gebruiken.</p></header>
-<section class="art">{start_html}<nav class="filters" id="insight-filters" aria-label="Filter op thema">{chips}</nav><ul class="insight-list" id="insight-list">{rows}</ul></section>{mascots.idea()}{build_signup()}'''
+<section class="art">{start_html}<div class="filters" id="insight-filters" role="group" aria-label="Filter op thema">{chips}</div><ul class="insight-list" id="insight-list">{rows}</ul></section>{mascots.idea()}{build_signup()}'''
     return page("Insights", "Wat Boldframe ziet gebeuren in de markt, met een tool om direct mee aan de slag te gaan.", "/insights/", body)
 
 
