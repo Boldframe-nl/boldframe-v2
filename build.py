@@ -81,7 +81,7 @@ HERO_BAND = hero_art(5, ridges=6, top=430, bottom=600, amp=(40, 80), sun=None, s
 
 
 # ---- Prijzen: één bron voor de bedragen op /prijzen/, diensten, home en insights ----
-PRIJS = {"kickstart": 600, "start": 850, "groei": 2450, "partner": 6500}
+PRIJS = {"kickstart": 850, "start": 1250, "groei": 3250, "partner": 6500}
 # insights waar onderaan een rustige verwijzing naar /prijzen/ staat
 PRIJS_CTA = {"testen-met-weinig-verkeer", "hoeveel-verkeer-om-te-testen", "meer-conversie-webshop", "conversieratio-berekenen", "goede-conversieratio-webshop", "loont-conversie-optimalisatie"}
 
@@ -1448,7 +1448,7 @@ INSIGHTS = {
     "wat-kost-conversie-optimalisatie": {
         "title": "Wat kost conversie-optimalisatie voor een webshop?",
         "date": "2026-12-07",
-        "dek": "De kosten van conversie-optimalisatie hangen vooral af van je aantal bestellingen. In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 per maand. Bij Boldframe begint het vanaf \u20ac850 per maand.",
+        "dek": "De kosten van conversie-optimalisatie hangen vooral af van je aantal bestellingen. In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 per maand. Bij Boldframe begint het vanaf \u20ac1.250 per maand.",
         "body": [
             "## Wat kost conversie-optimalisatie?",
             "De kosten voor conversie-optimalisatie lopen behoorlijk uiteen en hangen af van een aantal factoren, namelijk hoeveel bestellingen je binnenkrijgt, het aantal bezoekers en meer. Laat je het doen door een goed gespecialiseerd bureau, dan start het in onze ervaring meestal vanaf zo\u2019n \u20ac1.500 tot \u20ac2.000 per maand. Andere partijen noemen hogere bedragen: <a href='https://searchlab.nl/kosten/wat-kost-conversie-optimalisatie' rel='noopener nofollow'>Searchlab</a> rekent voor CRO-bureaus op \u20ac2.500 tot \u20ac10.000+ per maand.",
@@ -1467,7 +1467,7 @@ INSIGHTS = {
             "Het resultaat is dat hij zich onvoldoende kan verdiepen in wat er getest moet worden, waardoor er te weinig onderzoek gedaan wordt en iets ontstaat wat we spaghetti-testen noemen. Je gooit wat spaghetti (tests) tegen de muur en kijkt wat er blijft hangen (winnaars). Dat levert een duur programma op dat zijn volle potentieel niet haalt, omdat de hypotheses en testideeën onvoldoende door onderzoek worden ondersteund. CRO is een specialisme, geen skill die je er zomaar even bij doet, naar mijn mening in ieder geval.",
             "<strong>3. Verkeer blijven kopen.</strong> Als je niet test, blijf je steeds duurder wordend verkeer kopen via Meta, Google Ads of andere kanalen. Op een gegeven moment loop je met je shop achter bij de concurrentie en kun je de bedragen voor advertentieverkeer niet meer opbrengen.",
             "## Wat betaal je bij Boldframe?",
-            "Bij Boldframe betaal je een vast bedrag per maand, afhankelijk van je aantal bestellingen. Start (\u20ac850 per maand) is voor shops met 500 tot 1.000 bestellingen per maand, Groei (\u20ac2.450 per maand) voor shops vanaf 1.000 bestellingen en Partner (\u20ac6.500 per maand) vanaf ongeveer 5.000 bestellingen. Alle bedragen zijn exclusief btw. Start en Groei zijn maandelijks opzegbaar. Heb je minder dan 500 bestellingen per maand, dan is er de CRO Kickstart: vier maanden onderzoek en verbeteringen voor €600 per maand, zonder A/B-tests. <a href='/prijzen/'>Bekijk wat er per niveau bij zit</a>.",
+            "Bij Boldframe betaal je een vast bedrag per maand, afhankelijk van je aantal bestellingen. Start (\u20ac1.250 per maand) is voor shops met 500 tot 1.000 bestellingen per maand, Groei (\u20ac3.250 per maand) voor shops vanaf 1.000 bestellingen en Partner (\u20ac6.500 per maand) vanaf ongeveer 5.000 bestellingen. Alle bedragen zijn exclusief btw. Start en Groei zijn maandelijks opzegbaar. Heb je minder dan 500 bestellingen per maand, dan is er de CRO Kickstart: vier maanden onderzoek en verbeteringen voor €850 per maand, zonder A/B-tests. <a href='/prijzen/'>Bekijk wat er per niveau bij zit</a>.",
             uitleg("Wat je betaalt bij Boldframe", [(eur_nl(PRIJS["start"]), "per maand voor Start, bij 500 tot 1.000 bestellingen per maand."), (eur_nl(PRIJS["groei"]), "per maand voor Groei, vanaf 1.000 bestellingen."), (eur_nl(PRIJS["partner"]), "per maand voor Partner, vanaf ongeveer 5.000 bestellingen.")], f"Alle bedragen zijn exclusief btw. Onder 500 bestellingen: CRO Kickstart, vier maanden voor {eur_nl(PRIJS['kickstart'])} per maand, zonder A/B-tests."),
             "## Verdient het zich terug?",
             "Op onze <a href='/prijzen/'>prijzenpagina</a> staat een rekentool waarmee je uitrekent of het programma loont voor jouw webshop. De tool houdt rekening met onze eigen prijzen en geeft een indicatie van het niveau dat bij je webshop past.",
@@ -1475,7 +1475,7 @@ INSIGHTS = {
         "steps": [],
         "tool": "",
         "faq": [
-            ("Wat kost conversie-optimalisatie per maand?", "In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 tot \u20ac2.000 per maand. Bij Boldframe begint een testprogramma vanaf \u20ac850 per maand voor shops met 500 tot 1.000 bestellingen per maand."),
+            ("Wat kost conversie-optimalisatie per maand?", "In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 tot \u20ac2.000 per maand. Bij Boldframe begint een testprogramma vanaf \u20ac1.250 per maand voor shops met 500 tot 1.000 bestellingen per maand."),
             ("Wat kost een CRO-audit?", "Dat hangt af van de omvang van je webshop en de hoeveelheid data die er al is. Je kunt starten met een gratis website scan; daarna bepalen we samen welke diepgang past."),
             ("Is conversie-optimalisatie maandelijks opzegbaar?", "Bij Boldframe zijn Start en Groei maandelijks opzegbaar. Het Partner-traject duurt vier maanden."),
             ("Hoeveel bestellingen heb ik nodig?", "Voor een betrouwbaar testprogramma raden we minimaal 500 bestellingen per maand aan. Heb je er minder, dan werken we met de CRO Kickstart: onderzoek en verbeteringen zonder tests, en we helpen je groeien naar het punt waarop testen zin heeft."),
@@ -2294,7 +2294,7 @@ PRIJZEN_TIERS = [
     {"key": "kickstart", "name": "CRO Kickstart", "unit": "per maand, vier maanden lang",
      "fit": "Voor webshops met minder dan 500 bestellingen per maand. Daar kun je niet betrouwbaar testen, dus werken we met onderzoek en voeren we direct door.",
      "lead": "", "items": [
-        "Een traject van vier maanden, in totaal €2.400 (vier maandelijkse termijnen van €600). Het heeft een vaste einddatum en is geen doorlopend abonnement.",
+        "Een traject van vier maanden, in totaal €3.400 (vier maandelijkse termijnen van €850). Het heeft een vaste einddatum en is geen doorlopend abonnement.",
         "Ons werk voor jou: ongeveer 30 tot 40 uur, verdeeld over de vier maanden.",
         "Onderzoek vooraf: datacheck, analyse van je site, vergelijking met concurrenten, een koopmotieven-survey, je reviews en klantvragen en wat klanten elders over jou en je concurrenten zeggen.",
         "De eerste duidelijke verbeteringen voeren we al in de eerste maand door.",
@@ -2309,7 +2309,7 @@ PRIJZEN_TIERS = [
      "lead": "Alles uit Groei, en daarnaast:", "items": [
         "4 tot 6 tests per maand, afhankelijk van verkeer.",
         "In 16 weken bouwen we samen je eigen experimenteersysteem op, zodat je team zelf kan testen. Daarna blijven we meekijken als kwaliteitscontrole. Je ziet de stappen hieronder.",
-        "Dit is een traject met een begin en een eind: vier maanden, voor een vast bedrag van €26.000, in vier termijnen van €6.500. Daarna kun je door voor €1.250 per maand.",
+        "Dit is een traject met een begin en een eind: vier maanden, voor een vast bedrag van €26.000, in vier termijnen van €6.500. Daarna kun je door voor €1.500 per maand.",
         "Wekelijks een vast overleg van 45 minuten.",
         "Rechtstreekse lijn: we reageren op werkdagen binnen twee uur.",
         "Elk kwartaal komen we een dag bij je langs: je team, je magazijn, je klantenservice.",
@@ -2330,7 +2330,7 @@ PRIJZEN_FAQ = [
     ("Garanderen jullie een stijging?", "Nee, dat kan niemand eerlijk beloven. Wat we wel garanderen: elke wijziging is gebaseerd op onderzoek en een test, en je weet elke maand waar het geld naartoe ging."),
     ("Wat als een test geen winnaar oplevert?", "Dan weten we iets wat we eerst niet wisten en bouwen we daarop door. Een test zonder winnaar is geen mislukking maar nieuw onderzoek. Hij staat gewoon in het rapport, met wat we ervan leren."),
     ("Waarom minimaal 500 bestellingen per maand?", "Met minder verkeer meet je in acht weken alleen nog heel grote effecten, en een test duurt maanden. Daarom werken we onder die grens niet met A/B-tests, maar met onderzoek en wijzigingen die we direct doorvoeren. Dat is de CRO Kickstart."),
-    ("Wat is de CRO Kickstart?", "Een traject van vier maanden voor webshops met minder dan 500 bestellingen per maand, voor €600 per maand. We doen onderzoek naar je klanten, voeren de eerste verbeteringen direct door, bundelen daarna elke maand één thema en meten vooraf en achteraf als indicatie. We beloven geen stijging van je omzet: zonder A/B-test kunnen we het effect niet bewijzen."),
+    ("Wat is de CRO Kickstart?", "Een traject van vier maanden voor webshops met minder dan 500 bestellingen per maand, voor €850 per maand. We doen onderzoek naar je klanten, voeren de eerste verbeteringen direct door, bundelen daarna elke maand één thema en meten vooraf en achteraf als indicatie. We beloven geen stijging van je omzet: zonder A/B-test kunnen we het effect niet bewijzen."),
     ("Wanneer zie ik de eerste resultaten?", "Na de eerste maand heb je een basisonderzoek met de eerste inzichten en doelen, en draait je eerste test. Binnen 1 tot 2 maanden volgt de eerste testuitslag, afhankelijk van je verkeer en de looptijd per test. Die uitslag geeft meestal al aan welk thema we verder kunnen uitdiepen. Niet elke test wint, maar elke test leert ons iets."),
     ("Kan ik maandelijks opzeggen?", "Start en Groei zijn maandelijks opzegbaar. De CRO Kickstart is een traject van vier maanden en Partner een traject van vier maanden met een vast bedrag. Stopt de samenwerking, dan dragen we al je onderzoek, inzichten en testresultaten netjes aan je over."),
     ("Wat doen jullie niet?", "We optimaliseren niet met nep-urgentie, nep-schaarste of andere trucjes die het conversieratio kunstmatig laten stijgen. Zie het blok Zo testen wij hierboven."),
@@ -2369,7 +2369,7 @@ PRIJZEN_TRAJECT = [
     ("Daarna", "Begeleiding als kwaliteitscontrole", [
         "Elk kwartaal een review van je programma: opzet, uitslagen en besluiten.",
         "We controleren uitslagen voordat je ze gelooft en sturen bij waar nodig.",
-        "Dit doen we voor €1.250 per maand, maandelijks opzegbaar: elke maand controleren we je uitslagen, we houden de kennisbank actueel en we sparren één keer per maand met je eigenaar. Extra hulp reken je af per uur. Wil je dat wij weer zelf testen, dan stap je terug naar Groei.",
+        "Dit doen we voor €1.500 per maand, maandelijks opzegbaar: elke maand controleren we je uitslagen, we houden de kennisbank actueel en we sparren één keer per maand met je eigenaar. Extra hulp reken je af per uur. Wil je dat wij weer zelf testen, dan stap je terug naar Groei.",
     ], 5, "Jullie draaien het, wij borgen de kwaliteit."),
 ]
 
