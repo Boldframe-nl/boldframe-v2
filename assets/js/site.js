@@ -501,7 +501,7 @@ document.addEventListener("pointermove", (e) => {
           "Below 500 orders per month an A/B test only measures very large effects. That is why there is the CRO Kickstart: four months of research and improvements for €850 per month, without A/B tests.");
         return;
       }
-      const sug = o >= 5000 ? opts[2] : o >= 1000 ? opts[1] : opts[0];
+      const sug = o >= 5000 ? opts[2] : o >= 2000 ? opts[1] : opts[0];
       if (!manual) sel.value = sug;
       const fee = parseFloat(sel.value);
       const margin = o * a * m / 100;
