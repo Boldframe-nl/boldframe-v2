@@ -2278,6 +2278,7 @@ PRIJZEN_TIERS = [
         "Een workshop experimenteren voor je team in de eerste maand, en een ideeënkanaal waar je team zelf testideeën aandraagt.",
         "Elk jaar een grotere onderzoeksronde: 5 tot 8 klantgesprekken en een usability-test.",
         "Tweewekelijks overleg, reactie binnen één werkdag.",
+        "De 5%-garantie: haalt het programma na zes maanden geen +5%, dan werken we gratis door. <a href='#garantie'>Bekijk de voorwaarden</a>.",
     ]},
     {"key": "start", "name": "Start", "fit": "Voor webshops met 500 tot 2.000 bestellingen per maand die met een goed fundament willen beginnen.",
      "lead": "", "items": [
@@ -2289,6 +2290,7 @@ PRIJZEN_TIERS = [
         "Na elke test een bericht met het resultaat en de learning, elk kwartaal een rapport en maandelijks een kort overleg.",
         "Een ideeënkanaal waar je team testideeën aandraagt.",
         "Reactie binnen drie werkdagen.",
+        "Vanaf 1.000 bestellingen per maand geldt de 5%-garantie. <a href='#garantie'>Bekijk de voorwaarden</a>.",
         "Doorgroeien naar Groei kan elke maand, zonder opnieuw te beginnen: onderzoek en testgeschiedenis blijven van jou.",
     ]},
     {"key": "kickstart", "name": "CRO Kickstart", "unit": "per maand, vier maanden lang",
@@ -2327,7 +2329,7 @@ PRIJZEN_TIERS = [
 
 PRIJZEN_FAQ = [
     ("Waarom betaal ik bij Partner hetzelfde als jullie minder zelf doen?", "Het bedrag blijft gelijk omdat onze begeleiding intensief blijft. Het werk verschuift, het resultaat niet: er worden nog steeds 4 tot 6 tests per maand gedraaid, jullie eigenaar voert ze uit en wij sturen bij, controleren elke uitslag en bouwen de kennisbank op. Je betaalt voor een volwaardig programma dat na 16 weken van jullie is."),
-    ("Garanderen jullie een stijging?", "Nee, dat kan niemand eerlijk beloven. Wat we wel garanderen: elke wijziging is gebaseerd op onderzoek en een test, en je weet elke maand waar het geld naartoe ging."),
+    ("Garanderen jullie een stijging?", "Bij Groei, en bij Start vanaf 1.000 bestellingen per maand, wel: haalt het programma na zes maanden geen +5% omzet per bezoeker, dan werken we tot drie maanden gratis door tot dat wel zo is. We meten dat binnen de tests, zodat seizoenen en advertenties de uitkomst niet vertekenen. Bij de CRO Kickstart en onder 1.000 bestellingen beloven we geen stijging: daar kunnen we een effect niet betrouwbaar genoeg meten. <a href='#garantie'>Bekijk de voorwaarden</a>."),
     ("Wat als een test geen winnaar oplevert?", "Dan weten we iets wat we eerst niet wisten en bouwen we daarop door. Een test zonder winnaar is geen mislukking maar nieuw onderzoek. Hij staat gewoon in het rapport, met wat we ervan leren."),
     ("Waarom minimaal 500 bestellingen per maand?", "Met minder verkeer meet je in acht weken alleen nog heel grote effecten, en een test duurt maanden. Daarom werken we onder die grens niet met A/B-tests, maar met onderzoek en wijzigingen die we direct doorvoeren. Dat is de CRO Kickstart."),
     ("Wat is de CRO Kickstart?", "Een traject van vier maanden voor webshops met minder dan 500 bestellingen per maand, voor €850 per maand. We doen onderzoek naar je klanten, voeren de eerste verbeteringen direct door, bundelen daarna elke maand één thema en meten vooraf en achteraf als indicatie. We beloven geen stijging van je omzet: zonder A/B-test kunnen we het effect niet bewijzen."),
@@ -2447,6 +2449,28 @@ def build_prijzen():
 <p data-reveal style="max-width:66ch;color:var(--muted)">Heb je minder dan 500 bestellingen per maand, dan meet je met een A/B-test alleen nog heel grote effecten. Dan werken we met onderzoek en voeren we direct door, en meten we vooraf en achteraf als indicatie. Dat is de CRO Kickstart.</p></section>
 <section><h2 data-reveal>Kies je niveau</h2><p class="lead" data-reveal style="max-width:66ch">Het aantal bestellingen per maand bepaalt welk niveau past, omdat dat bepaalt welk effect we betrouwbaar kunnen meten. Onder 500 bestellingen kies je de CRO Kickstart. Alle bedragen zijn exclusief btw.</p>
 {u_niveau}<div class="tiers">{tiers}</div>{u_uren}</section>
+<section id="garantie"><h2 data-reveal>De 5%-garantie</h2>
+<p class="lead" data-reveal style="max-width:66ch">Wij geloven in ons werk, dus nemen we een deel van het risico. Haalt het programma na zes maanden geen +5%, dan werken we gratis door tot dat wel zo is.</p>
+<p data-reveal style="max-width:66ch"><strong>Voor wie:</strong> Groei, en Start vanaf 1.000 bestellingen per maand. Daaronder duurt één test te lang om in zes maanden genoeg te kunnen meten. Voor de CRO Kickstart en Partner geldt de garantie niet.</p>
+<h3 data-reveal>Wat we garanderen</h3>
+<ul class="ticks wide" data-reveal>
+<li>Na zes maanden leveren de winnaars die je hebt doorgevoerd samen minstens <strong>+5% omzet per bezoeker</strong> op.</li>
+<li>We tellen het effect zoals gemeten in de tests zelf, niet je totale omzet. Zo vertekenen seizoenen, acties en advertenties de uitkomst niet, in je voordeel noch in het onze.</li>
+<li>Een winnaar is een test met minstens 90% kans dat de variant beter is, op de vooraf afgesproken hoofdmetric.</li>
+</ul>
+<h3 data-reveal>Als we het niet halen</h3>
+<ul class="ticks wide" data-reveal>
+<li>We werken gratis door, met dezelfde inzet, tot de +5% is gehaald.</li>
+<li>Dat doen we maximaal drie maanden. Halen we het ook dan niet, dan bespreken we eerlijk of doorgaan nog zinvol is, en stoppen we zonder kosten als jij dat wilt.</li>
+</ul>
+<h3 data-reveal>Wat we van jou vragen</h3>
+<ul class="ticks wide" data-reveal>
+<li>Je blijft minimaal zes maanden en betaalt op tijd.</li>
+<li>Je geeft toegang tot je webshop, analytics en testtool, en je keurt een testvoorstel binnen vijf werkdagen goed of af.</li>
+<li>Winnaars worden binnen twee weken doorgevoerd, door ons of door je eigen team.</li>
+<li>Je verkeer en assortiment blijven ongeveer gelijk. Halveert je verkeer of verandert de shop ingrijpend, dan herzien we samen de garantie.</li>
+</ul>
+<p data-reveal style="max-width:66ch;color:var(--muted)">Waarom 5%? In onze gepubliceerde tests won ongeveer één op de vier (zeven van de zo’n dertig), met een mediaan van +10,5% omzet per bezoeker per winnaar. Bij de testfrequentie van Groei, en Start vanaf 1.000 bestellingen, is +5% in zes maanden haalbaar, maar niet vanzelfsprekend. Daarom staat er een garantie tegenover.</p></section>
 <section><h2 data-reveal>Voor Start, Groei en Partner</h2><ul class="ticks wide" data-reveal>{alle}</ul>{u_start}</section>
 <section><h2 data-reveal>Van jou, ook als we stoppen</h2>
 <p class="lead" data-reveal style="max-width:66ch">Alles wat we voor je ontdekken is en blijft van jou: het onderzoek, de inzichten, de testresultaten en je testgeschiedenis. Stopt de samenwerking, om welke reden dan ook, dan dragen we alles netjes aan je over. Kennis gaat nooit verloren.</p>
