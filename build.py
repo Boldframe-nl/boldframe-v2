@@ -257,8 +257,6 @@ CASES = {
                 "metrics": [("-7,5%", "Omzet per bezoeker", "90%-interval -26% tot +17%"), ("+4,3%", "Add-to-cart", "73% kans"), ("-5,5%", "Conversieratio", "31% kans"), ("Gelijk", "Gemiddelde orderwaarde", "€36,31 tegen €36,38")],
                 "note": "De test liep 29 dagen met 1.240 bezoekers en 245 orders, alleen op mobiel geanalyseerd. De besluitregel was: duidelijk hogere omzet per bezoeker, of inconclusief en niet negatief, betekent doorvoeren. Dat is niet gehaald, dus de huidige teksten blijven staan.",
                 "learn": "Een tekstwijziging op één productlijn is bij Ecodor te klein om te meten: bij ongeveer 250 orders per maand zie je pas een effect van zo’n 20%. Meer mensen in de winkelwagen betekent ook hier niet meer omzet. Daarom testen we bij Ecodor voortaan alleen nog grote, sitebrede ingrepen, zoals aanbod, verzendkosten en garantie. Kleine tekst- en UX-verbeteringen voeren we op basis van onderzoek direct door, of we laten ze.",
-                "img": "/assets/img/tests/s7.jpg",
-                "alt": "Schuurman cart drawer op mobiel voor en na: Afrekenen als enige duidelijke knop, met levertijd eronder",
                 "pinned": False,
             },
             {
@@ -587,6 +585,8 @@ CASES = {
                 "note": "De test liep 34 dagen met ongeveer 3.700 bezoekers per variant, op mobiel en desktop. Primaire metric: checkout bereikt (+3,2%). De gemiddelde orderwaarde daalde met 2,2%, ook niet significant. Het aantal klikken op cross-sells op de winkelwagenpagina daalde met 69%. Dat doel hebben we pas later in de test toegevoegd en meten we vanaf 27 november.",
                 "learn": "De winkelwagenpagina is geen omweg maar een verkoopmoment. Haal je die weg, dan gaan meer mensen direct naar afrekenen, maar ze zien minder cross-sells en de orderwaarde daalt licht. Netto levert het niets op. Dat is onze verklaring, die we niet apart hebben getoetst. Een deel van de klanten wil ook bewust een volledig overzicht zien voor het afrekenen: 7,5% klikte in de controle door naar de winkelwagen.",
                 "next": "We voeren de variant niet door zoals hij is. In een vervolgtest houden we Afrekenen als hoofdactie en de levertijd, en tonen we cross-sells en de balk voor gratis verzending sterker in de drawer zelf. Ondertussen kijken we in opnames waarom bezoekers nog naar de winkelwagen gaan.",
+                "img": "/assets/img/tests/s7.jpg",
+                "alt": "Schuurman cart drawer op mobiel voor en na: Afrekenen als enige duidelijke knop, met levertijd eronder",
                 "pinned": False,
             },
             {
