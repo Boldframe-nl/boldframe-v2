@@ -540,10 +540,10 @@ CASES = {
         "sub": "Vijf tests, drie winnaars: +49,9% omzet per bezoeker met de nieuwe homepage",
         "headline": "Testen waar de omzet echt vandaan komt.",
         "eyebrow": "Testtraject",
-        "intro": "Schuurman Dier & Hengelsport heeft een enorm assortiment, en het grootste deel van de omzet komt uit dierenvoeding. Samen bouwen we een testprogramma op dat daarop is afgestemd. Er zijn nu vijf tests afgerond, met drie winnaars.",
+        "intro": "Schuurman Dier & Hengelsport heeft een enorm assortiment, en het grootste deel van de omzet komt uit dierenvoeding. Samen bouwen we een testprogramma op dat daarop is afgestemd. Er zijn nu zes tests afgerond, met drie winnaars.",
         "hero": "/assets/img/cases/schuurman-hero.jpg",
         "stats": [
-            {"count": 5, "label": "afgeronde tests, waarvan drie winnaars"},
+            {"count": 6, "label": "afgeronde tests, waarvan drie winnaars"},
             {"text": "+49,9%", "label": "omzet per bezoeker met de nieuwe homepage (+10,5% met de sticky add-to-cart-balk)"},
             {"count": 50, "suffix": "%", "label": "van de productpagina-bezoekers scrolt langs de add-to-cart-knop"},
             {"count": 70, "suffix": "%", "label": "van de productpagina-bezoekers voegt uiteindelijk niets toe aan de winkelwagen"},
@@ -575,6 +575,18 @@ CASES = {
             {"type": "cta", "h2": "Benieuwd wat een testtraject voor jouw webshop kan betekenen?", "lead": "Plan een gesprek van 30 minuten, dan laten we zien waar jouw conversie-lekken zitten.", "other": ("/cases/ecodor/", "Bekijk ook de case van Ecodor: 7,7× zoveel omzet als in 2024 op jaarbasis (stand 13 december) →")},
         ],
         "tests": [
+            {
+                "id": "s7", "started": "2026-11-11", "status": "n", "duration": "34 dagen",
+                "title": "Cart-drawer: Afrekenen als enige duidelijke actie, met levertijd",
+                "observation": "Na elke add-to-cart opent de cart drawer met twee even grote knoppen. De bovenste en meest opvallende was \u2018Bekijk winkelwagen\u2019, en \u2018Afrekenen\u2019 stond er pas onder. Wie wilde bestellen, kreeg dus eerst een omweg aangeboden. Er stond ook geen levertijd bij de knop, terwijl snelle levering in onze koopmotieven-survey het tweede motief was (24% van 378 antwoorden). Ongeveer 70% van het verkeer is mobiel, en eerdere tests lieten zien dat minder frictie op mobiel veel oplevert.",
+                "principle": "Hick\u2019s law: hoe minder gelijkwaardige keuzes, hoe sneller de beslissing. Daarnaast visuele hi\u00ebrarchie en het wegnemen van onzekerheid: de levertijd beantwoordt de laatste vraag (\u2018wanneer heb ik het?\u2019) op het moment van afrekenen.",
+                "hyp": "Als we in de cart drawer \u2018Afrekenen\u2019 de enige duidelijke actie maken en de levertijd erbij tonen, halen we de laatste frictie v\u00f3\u00f3r de checkout weg. Dat leidt tot meer bezoekers die de checkout bereiken en tot meer orders.",
+                "metrics": [("+21,9%", "Klik op Afrekenen in de drawer", "significant"), ("-73,8%", "Klik op Bekijk winkelwagen", "zoals verwacht"), ("+0,3%", "Orders", "52% kans op winst"), ("-3,5%", "Omzet per bezoeker", "niet significant")],
+                "note": "De test liep 34 dagen met ongeveer 3.700 bezoekers per variant, op mobiel en desktop. Primaire metric: checkout bereikt (+2,7%, 71% kans op winst). De gemiddelde orderwaarde daalde met 2,2%, ook niet significant. Het aantal klikken op cross-sells op de winkelwagenpagina daalde met 69%. Dat doel hebben we pas later in de test toegevoegd en meten we vanaf 27 november.",
+                "learn": "De winkelwagenpagina is geen omweg maar een verkoopmoment. Haal je die weg, dan gaan meer mensen direct naar afrekenen, maar ze zien minder cross-sells en de orderwaarde daalt licht. Netto levert het niets op. Dat is onze verklaring, die we niet apart hebben getoetst. Een deel van de klanten wil ook bewust een volledig overzicht zien voor het afrekenen: 7,5% klikte in de controle door naar de winkelwagen.",
+                "next": "We voeren de variant niet door zoals hij is. In een vervolgtest houden we Afrekenen als hoofdactie en de levertijd, en tonen we cross-sells en de balk voor gratis verzending sterker in de drawer zelf. Ondertussen kijken we in opnames waarom bezoekers nog naar de winkelwagen gaan.",
+                "pinned": False,
+            },
             {
                 "id": "s6", "started": "2026-10-27", "status": "w", "duration": "31 dagen",
                 "title": "Prijsvoordeel zichtbaar op de productkaart",
@@ -2480,7 +2492,7 @@ def build_prijzen():
 <section><h2 data-reveal>Wat onze tests tot nu toe opleverden</h2><p class="lead" data-reveal style="max-width:66ch">De rekenhulp hieronder is een rekensom. Dit zijn de uitslagen die we zelf hebben gepubliceerd, bij een webshop voor huisdierproducten en een webshop voor dierenvoeding.</p>
 <div class="facts proof" data-reveal>
 <div><h3>+10,5%</h3><p>Mediaan van de omzet per bezoeker bij onze zeven gepubliceerde winnaars. Het bereik loopt van +2,6% tot +49,9%.</p></div>
-<div><h3>3 van de 5</h3><p>Afgeronde tests bij de webshop voor dierenvoeding werden een winnaar. Bij de huisdiershop draaiden we 25 tests, waarvan het merendeel niet won.</p></div>
+<div><h3>3 van de 6</h3><p>Afgeronde tests bij de webshop voor dierenvoeding werden een winnaar. Bij de huisdiershop draaiden we 25 tests, waarvan het merendeel niet won.</p></div>
 <div><h3>-10,9% tot -27%</h3><p>Omzet per bezoeker bij drie verliezers: een sticky add-to-cart-balk, een opgeschoonde categoriepagina en groene tekstlinks. Dankzij de test gingen ze niet live.</p></div>
 </div>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Lees dit voorzichtig. Het zijn uitslagen binnen de test, vaak met een zekerheid van 90 tot 95%, en het effect van een winnaar kan in de praktijk lager uitvallen. Een winnaar bij de ene shop kan bij de andere verliezen. Daarom gaat de rekenhulp uit van slechts +3% per winnaar, en beloven we geen stijging. <a href="/cases/ecodor/">Bekijk alle uitslagen in de Ecodor-case</a>.</p></section>
