@@ -2198,6 +2198,7 @@ def build_llms():
              f"- [Cases]({base}/cases/): resultaten van Ecodor, Bidet.nl, Petite Zara en Schuurman, uitgedrukt in multipliers",
              f"- [Onderzoek]({base}/onderzoek/): de onderzoeksmethoden van Boldframe",
              f"- [7E-scan]({base}/onderzoek/7e-scan/): heuristische analyse met concurrentievergelijking, met gratis sjabloon",
+             f"- [Google Scholar]({base}/onderzoek/google-scholar/): wetenschappelijk onderzoek gebruiken voor je webshop, met gratis bronnenlogboek",
              f"- [Over ons]({base}/over-ons/)", "", "## Insights"]
     for slug in LIVE_ORDER:
         lines.append(f"- [{INSIGHTS[slug]['title']}]({base}/insights/{slug}/): {re.sub(r'<[^>]+>', '', INSIGHTS[slug]['dek'])}")
@@ -2212,6 +2213,7 @@ def build_llms():
               f"- [Cases]({en('/cases/')}): results for Ecodor, Bidet.nl, Petite Zara and Schuurman, expressed as multipliers",
               f"- [Research]({en('/onderzoek/')}): Boldframe’s research methods",
               f"- [7E scan]({en('/onderzoek/7e-scan/')}): heuristic analysis with competitor comparison, with a free template",
+              f"- [Google Scholar]({en('/onderzoek/google-scholar/')}): using scientific research for your online store, with a free source log",
               f"- [About us]({en('/over-ons/')})", "", "## Insights"]
     for slug in LIVE_ORDER:
         lines.append(f"- [{T(INSIGHTS[slug]['title'])}]({en('/insights/' + slug + '/')}): {T(re.sub(r'<[^>]+>', '', INSIGHTS[slug]['dek']))}")
@@ -2621,7 +2623,7 @@ def build_privacy():
 
 def build_sitemap():
     base = SITE_URL.rstrip("/")
-    paths = ["/", "/cases/", "/diensten/", "/prijzen/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/"]
+    paths = ["/", "/cases/", "/diensten/", "/prijzen/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/", "/onderzoek/google-scholar/"]
     paths += [f"/cases/{slug}/" for slug in CASES]
     paths += [f"/insights/{slug}/" for slug in LIVE_ORDER]
     urls = []
@@ -2939,9 +2941,90 @@ def build_7e():
 {faq_html}<section class="art"><div class="byline"><img src="/assets/img/roy.jpg" alt="Roy van Hees" width="72" height="72" loading="lazy"><p><strong>Geschreven door <a href="/over-ons/">Roy van Hees</a></strong>, oprichter van Boldframe. Hij werkt al elf jaar in de e-commerce en doet tegenwoordig vooral onderzoek en A/B-tests voor webshops.</p></div></section>{build_signup()}'''
     return page(title, dek, "/onderzoek/7e-scan/", body, schema)
 
+GS_STUDIES = [
+    ("Gallino &amp; Moreno (2018), <em>Manufacturing &amp; Service Operations Management</em>", "Veldexperimenten bij een grote online retailer: een virtuele paskamer met pasvorminformatie verhoogde conversie en orderwaarde en verlaagde retouren. Het was een virtuele paskamer, geen maattabel.", "Maathulp bij de maatkeuze op de productpagina, in plaats van een pop-up op het overzicht."),
+    ("Fuchs, Schreier &amp; van Osselaer (2015), <em>Journal of Marketing</em>", "Klanten waarderen handgemaakte producten hoger en willen er tot ongeveer 17% meer voor betalen. Het effect speelt vooral bij cadeaus voor dierbaren.", "De maker en het atelier zichtbaar maken, en extra nadruk op de producten als cadeau."),
+    ("Kirk (2019), <em>Journal of Business Research</em>", "Drie experimenten: mensen waarderen producten voor honden hoger dan voor katten. Het mechanisme is waargenomen controle, die leidt tot psychologisch eigendom.", "De naam van de hond laten graveren of borduren, met direct een voorbeeld, en een naamveld in de winkelwagen."),
+    ("Gierl &amp; Huettl, onderzoek naar schaarteboodschappen", "Hoe je schaarte formuleert, bepaalt hoe de boodschap overkomt.", "\u2018Kleine oplage\u2019 in plaats van \u2018bijna uitverkocht\u2019, en alleen als het waar is."),
+    ("Okada, onderzoek naar rechtvaardiging van aankopen", "Kopers willen een praktische reden hebben naast het gevoel dat iets mooi is.", "Praktische redenen naast \u2018mooi\u2019 tonen, zoals pasvorm, materiaal en wasbaarheid."),
+    ("Rombach &amp; Dean, <em>Pets</em>, vol. 3", "Enquête naar voorkeuren van Amerikaanse kopers van hondenvoer, onder andere over het verwennen van de hond. Dit is onze zwakste bron.", "Alleen een voorzichtige aanwijzing om verwenners aan te spreken met ervaring in plaats van korting."),
+]
+GS_FAQ = [
+    ("Is wetenschappelijk onderzoek bewijs dat een wijziging werkt voor mijn webshop?", "Nee. Een studie is beter onderbouwd dan een blogpost met best practices, maar het blijft een bron voor hypotheses. Het onderzoek is gedaan bij andere kopers, in een andere context en vaak in de Verenigde Staten. Of het bij jouw bezoekers werkt, moet je meten."),
+    ("Hoe zoek je in Google Scholar naar onderzoek voor een webshop?", "Begin met de vraag die je hebt, bijvoorbeeld waarom mensen een maat twijfelen of waarom handgemaakt meer waard is. Vertaal die naar Engelse zoektermen. Een AI-chatbot kan daarbij helpen. Zoek elke voorgestelde studie daarna zelf op in Google Scholar, want chatbots verzinnen bronnen."),
+    ("Moet je het hele artikel lezen?", "Liefst wel, of in elk geval de methode. Een abstract geeft de conclusie, maar niet hoeveel mensen meededen of hoe de test is opgezet. Noteer daarom altijd wat je gelezen hebt. Bij meerdere studies in ons voorbeeld lazen we alleen het abstract."),
+    ("Hoe beoordeel je hoe sterk een studie is?", "Een gerandomiseerd experiment in een echte webshop weegt zwaarder dan een enquête of een kleine steekproef. Kijk ook naar de steekproef, het land en het type product. Het bronnenlogboek hieronder helpt je dat vast te leggen."),
+    ("Past dit ook bij een webshop met weinig bestellingen?", "Juist daar. Heb je te weinig bestellingen voor een A/B-test, dan kun je wijzigingen baseren op klantonderzoek en wetenschappelijk onderzoek en daarna de ontwikkeling meten. Je bewijst dan niet dat een wijziging werkt, maar je onderbouwt wel waarom je haar doet."),
+    ("Zijn de uitkomsten van jullie voorbeeldshop al bekend?", "Nee. De webshop uit het voorbeeld is nog niet live met de nieuwe opzet. We meten na de livegang en delen dan wat we leerden."),
+]
+
+def build_gs():
+    base = SITE_URL.rstrip("/")
+    url = f"{base}/onderzoek/google-scholar/"
+    title = "Google Scholar: wetenschappelijk onderzoek gebruiken voor je webshop"
+    dek = "Hoe wij studies zoeken, beoordelen en vertalen naar hypotheses voor een webshop, ook als er te weinig bestellingen zijn voor een A/B-test. Met gratis bronnenlogboek."
+    plain = lambda t: re.sub(r"<[^>]+>", "", t)
+    faq_html = '<section class="art"><h2>Veelgestelde vragen</h2><div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in GS_FAQ) + "</div></section>"
+    rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in GS_STUDIES)
+    table = f'<table class="cmp"><thead><tr><th>Studie</th><th>Wat zegt de studie?</th><th>Wat we ermee deden</th></tr></thead><tbody>{rows}</tbody></table>'
+    graph = [
+        {"@type": "Article", "headline": title, "description": dek, "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "nl-NL", "mainEntityOfPage": url,
+         "author": {"@type": "Person", "name": "Roy van Hees", "url": f"{base}/over-ons/", "jobTitle": "Oprichter Boldframe"},
+         "publisher": {"@type": "Organization", "name": "Boldframe", "url": f"{base}/", "logo": {"@type": "ImageObject", "url": f"{base}/assets/img/logo-blue.png"}}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Boldframe", "item": f"{base}/"},
+            {"@type": "ListItem", "position": 2, "name": "Onderzoek", "item": f"{base}/onderzoek/"},
+            {"@type": "ListItem", "position": 3, "name": "Google Scholar", "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in GS_FAQ]},
+    ]
+    schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n"
+    body = f'''<a class="back" href="/onderzoek/">← Hoe wij onderzoek doen</a>
+<header class="hero" style="padding-top:32px;padding-bottom:24px">{HERO_BG}<span class="meta">Onderzoeksmethode · Door Roy van Hees</span><h1 class="case">{title}</h1><p>{dek}</p></header>
+<section class="art">
+<p><strong>Google Scholar is een zoekmachine voor wetenschappelijke studies, en een onderschatte bron voor webshops.</strong> Wij gebruiken studies niet als bewijs, maar als goed onderbouwde bron voor hypotheses die we daarna toetsen of na livegang meten.</p>
+<h2>Waarom niet gewoon best practices?</h2>
+<p>Lijsten met best practices zeggen vaak wat bij iemand anders werkte, zonder dat je weet waarom of bij wie. Daarom schreven we al dat <a href="/insights/geen-best-practices-webshop/">best practice voor jouw bezoekers niet bestaat</a>. Een wetenschappelijke studie vertelt je meestal wel wie er meededen, wat er gemeten is en waarom het effect volgens de onderzoekers ontstaat. Dat maakt een hypothese sterker. Het maakt haar niet waar.</p>
+<h2>Zo gaan wij te werk</h2>
+<ol>
+<li><strong>Begin met een vraag uit je klantonderzoek.</strong> Niet met een onderwerp dat je interessant vindt, maar met iets wat klanten twijfelen, vragen of zeggen.</li>
+<li><strong>Zoek op Engelse termen.</strong> Een AI-chatbot is handig voor zoektermen en titels. <strong>Zoek elke studie daarna zelf op in Google Scholar</strong>: chatbots verzinnen bronnen.</li>
+<li><strong>Lees wat nodig is en noteer wat je las.</strong> Een abstract geeft de conclusie, niet de methode. Schrijf op of je het abstract, de methode of het hele artikel las.</li>
+<li><strong>Beoordeel de sterkte.</strong> Een gerandomiseerd experiment in een echte webshop weegt zwaarder dan een enquête onder een kleine groep.</li>
+<li><strong>Vraag of het voor jouw klanten geldt.</strong> Veel onderzoek komt uit de Verenigde Staten. Een Europese koper bij een kleine webshop is een ander mens, met andere gewoonten en verwachtingen.</li>
+<li><strong>Maak er een hypothese van en leg vast hoe je meet.</strong></li>
+</ol>
+<h2>Een voorbeeld: een webshop voor handgemaakte jasjes voor honden</h2>
+<p>Dit is een klant van ons CRO Kickstart: een webshop met te weinig bestellingen voor A/B-tests, waarvan we de site opnieuw opbouwen op basis van onderzoek. De klant blijft anoniem. We combineerden het gesprek met de eigenaar, tientallen gecodeerde klantreviews, shopdata, een concurrentievergelijking en wetenschappelijke studies. Dit is hoe de studies terugkomen in het ontwerp:</p>
+{table}
+<p>Let op: bij meerdere van deze studies lazen we alleen het abstract of de samenvatting, niet het volledige artikel. De laatste bron is een enquête en dus onze zwakste. Daarom noemen we het aanwijzingen, geen feiten.</p>
+<h2>Wat we er concreet mee deden</h2>
+<p>Het doel van de nieuwe opzet is meer conversie. Of dat lukt, weten we pas na de livegang. Dit meten we dan:</p>
+<ul>
+<li>de add-to-cart-ratio en het gebruik van de maathulp;</li>
+<li>ruilingen door een verkeerde maat;</li>
+<li>orderwaarde en het aandeel bestellingen met twee of meer producten;</li>
+<li>het afronden van de checkout en het aantal annuleringen;</li>
+<li>herhaalaankopen en reviews met foto.</li>
+</ul>
+<p>Zonder A/B-test bewijzen we niet dat de studies de oorzaak zijn van een verbetering. We kunnen wel laten zien wat we bouwden, waarom, en wat er daarna gebeurde. Zodra de uitkomsten er zijn, delen we ze hier.</p>
+<h2>Wanneer zet je het niet in?</h2>
+<ul>
+<li>Als je geen vraag uit klantonderzoek hebt. Dan zoek je onderzoek dat je eigen aanname bevestigt.</li>
+<li>Als de studie over een heel ander publiek, product of land gaat en je niet kunt uitleggen waarom het toch past.</li>
+<li>Als je een studie alleen via een samenvatting of een chatbot kent en haar niet zelf hebt opgezocht.</li>
+<li>Als je er een belofte van wilt maken richting een klant. Een studie is geen garantie.</li>
+</ul>
+<div class="tool"><h4>Download: het bronnenlogboek</h4><p class="tdesc">Een Excel-bestand om per studie vast te leggen wat je las, hoe sterk het bewijs is, of het voor jouw klanten geldt en hoe je het gaat meten. Met een voorbeeldrij. Gratis te gebruiken.</p><p><a class="btn" href="/assets/downloads/boldframe-bronnenlogboek.xlsx" download>Download het bronnenlogboek (Excel of Google Sheets)</a></p></div>
+<h2>Eerlijk over wat het is</h2>
+<p>Wetenschappelijk onderzoek maakt je hypotheses beter, maar het vervangt geen klantonderzoek en geen test. Combineer het met gesprekken, reviews en klantvragen, en zie de <a href="/onderzoek/7e-scan/">7E-scan</a> voor een snelle eerste analyse. Heb je te weinig bestellingen voor A/B-tests? Dan lees je op onze <a href="/prijzen/">prijzenpagina</a> hoe de CRO Kickstart werkt.</p>
+</section>
+{faq_html}<section class="art"><div class="byline"><img src="/assets/img/roy.jpg" alt="Roy van Hees" width="72" height="72" loading="lazy"><p><strong>Geschreven door <a href="/over-ons/">Roy van Hees</a></strong>, oprichter van Boldframe. Hij werkt al elf jaar in de e-commerce en doet tegenwoordig vooral onderzoek en A/B-tests voor webshops.</p></div></section>{build_signup()}'''
+    return page(title, dek, "/onderzoek/google-scholar/", body, schema)
+
 ONDERZOEK_METHODS = [
     ("7E-scan: heuristische analyse met concurrentievergelijking", "/onderzoek/7e-scan/", "Zie per conversielaag waar je webshop achterloopt op je concurrenten."),
     ("Heatmaps in een funnel breakdown", "/insights/heatmaps-webshop-funnel-breakdown/", "De klantreis naast elkaar, met notities en thema\u2019s."),
+    ("Google Scholar: wetenschappelijk onderzoek voor je webshop", "/onderzoek/google-scholar/", "Studies zoeken, beoordelen en vertalen naar hypotheses, met gratis bronnenlogboek."),
 ]
 
 def onderzoek_tags_html(h2="Hoe wij onderzoek doen"):
@@ -2994,6 +3077,7 @@ def main():
     write("/werkwijze/", build_werkwijze())
     write("/onderzoek/", build_onderzoek())
     write("/onderzoek/7e-scan/", build_7e())
+    write("/onderzoek/google-scholar/", build_gs())
     write("/over-ons/", build_over_ons())
     write("/privacy/", build_privacy())
     write("/nieuwsbrief/bedankt/", build_bedankt())

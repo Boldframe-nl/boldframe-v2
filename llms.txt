@@ -9,6 +9,7 @@
 - [Cases](https://boldframe.nl/cases/): resultaten van Ecodor, Bidet.nl, Petite Zara en Schuurman, uitgedrukt in multipliers
 - [Onderzoek](https://boldframe.nl/onderzoek/): de onderzoeksmethoden van Boldframe
 - [7E-scan](https://boldframe.nl/onderzoek/7e-scan/): heuristische analyse met concurrentievergelijking, met gratis sjabloon
+- [Google Scholar](https://boldframe.nl/onderzoek/google-scholar/): wetenschappelijk onderzoek gebruiken voor je webshop, met gratis bronnenlogboek
 - [Over ons](https://boldframe.nl/over-ons/)
 
 ## Insights
@@ -19,6 +20,7 @@
 - [Conversieratio berekenen: formule, voorbeeld en wat je ermee doet](https://boldframe.nl/insights/conversieratio-berekenen/): De conversieratio van je webshop is het aantal bestellingen gedeeld door het aantal bezoekers. Zo bereken je hem, per apparaat en per verkeersbron, en wat je ermee kunt.
 - [Waarom kocht je hier, en waar twijfelde je over?](https://boldframe.nl/insights/koopmotieven-survey-webshop/): Twee vragen aan kopers leveren ons meer op dan de meeste dashboards: waarom ze hier kochten en waar ze bijna over twijfelden. Zo zetten we de survey op, en zo gebruiken we de antwoorden.
 - [Bepaal de duur van je A/B-test vooraf, en houd je eraan](https://boldframe.nl/insights/testduur-vooraf-bepalen/): Na 15 dagen stond onze test op +9,4% met 95% kans. Na 28 dagen was het -0,6%. Daarom leggen we de looptijd vooraf vast, in volle weken, en wijken we er niet van af. Zo reken je hem uit.
+- [Meer vertrouwen is niet meer verkopen](https://boldframe.nl/insights/meer-vertrouwen-is-niet-meer-verkopen/): Bij twee webshops voegden we extra social proof toe aan de productpagina, en twee keer leverde dat geen winst op. Dit is wat we zagen, wat we niet weten, en een check of jouw shop dit nodig heeft.
 - [Heatmaps voor webshops: zo gebruik je ze in een funnel breakdown](https://boldframe.nl/insights/heatmaps-webshop-funnel-breakdown/): Heatmaps laten zien wat bezoekers doen, niet waarom. Zo zetten we ze in voor webshops: naast elkaar als klantreis, met thema’s en als onderbouwing voor hypotheses.
 - [CRO is meer dan conversieratio: waar conversie-optimalisatie echt om draait](https://boldframe.nl/insights/cro-is-meer-dan-conversieratio/): De afkorting CRO doet het vak tekort. Wij richten ons nooit alleen op conversieratio, maar op omzet, de boodschap richting klanten en een roadmap met doelen en metrics.
 - [Confirmation bias bij A/B-testen: probeer je eigen idee te ontkrachten](https://boldframe.nl/insights/confirmation-bias-ab-testen/): We willen graag dat onze ideeën werken, en lezen data het liefst zo dat ze dat bevestigen. Een eerlijk verhaal over de Ecodor-test, en hoe je jezelf tegen je eigen vooroordeel beschermt.
@@ -48,6 +50,7 @@
 - [Cases](https://boldframe.nl/en/cases/): results for Ecodor, Bidet.nl, Petite Zara and Schuurman, expressed as multipliers
 - [Research](https://boldframe.nl/en/research/): Boldframe’s research methods
 - [7E scan](https://boldframe.nl/en/research/7e-scan/): heuristic analysis with competitor comparison, with a free template
+- [Google Scholar](https://boldframe.nl/en/research/google-scholar/): using scientific research for your online store, with a free source log
 - [About us](https://boldframe.nl/en/about/)
 
 ## Insights
@@ -58,6 +61,7 @@
 - [Calculating conversion rate: formula, example and what to do with it](https://boldframe.nl/en/insights/calculate-conversion-rate/): The conversion rate of your webshop is the number of orders divided by the number of visitors. Here is how to calculate it, by device and by traffic source, and what you can do with it.
 - [Why did you buy here, and what made you hesitate?](https://boldframe.nl/en/insights/purchase-motives-survey-online-store/): Two questions to buyers give us more than most dashboards: why they bought here and what they almost hesitated over. This is how we set up the survey, and how we use the answers.
 - [Decide the length of your A/B test in advance, and stick to it](https://boldframe.nl/en/insights/decide-test-duration-in-advance/): After 15 days our test stood at +9.4% with 95% chance. After 28 days it was -0.6%. That is why we fix the duration in advance, in full weeks, and do not deviate from it. This is how you calculate it.
+- [More trust is not more sales](https://boldframe.nl/en/insights/more-trust-is-not-more-sales/): At two online stores we added extra social proof to the product page, and twice it produced no win. This is what we saw, what we don’t know, and a check on whether your store needs it.
 - [Heatmaps for online stores: how to use them in a funnel breakdown](https://boldframe.nl/en/insights/heatmaps-ecommerce-funnel-breakdown/): Heatmaps show what visitors do, not why. This is how we use them for online stores: side by side as a customer journey, with themes and as support for hypotheses.
 - [CRO is more than conversion rate: what conversion optimisation is really about](https://boldframe.nl/en/insights/cro-is-more-than-conversion-rate/): The abbreviation CRO sells the profession short. We never focus only on conversion rate, but on revenue, the message to customers and a roadmap with goals and metrics.
 - [Confirmation bias in A/B testing: try to disprove your own idea](https://boldframe.nl/en/insights/confirmation-bias-ab-testing/): We want our ideas to work, and prefer to read data in a way that confirms it. An honest story about the Ecodor test, and how to protect yourself against your own bias.
