@@ -1030,6 +1030,8 @@ INSIGHTS = {
     },
     "cro-is-meer-dan-conversieratio": {
         "title": "CRO is meer dan conversieratio: waar conversie-optimalisatie echt om draait",
+        "seo_title": "Wat is CRO? Betekenis en waarom het meer is dan conversieratio",
+        "seo_desc": "Wat is CRO (conversion rate optimization)? Wat de afkorting betekent en waarom wij sturen op omzet, boodschap en een roadmap, niet alleen op conversieratio.",
         "date": "2026-11-22",
         "dek": "De afkorting CRO doet het vak tekort. Wij richten ons nooit alleen op conversieratio, maar op omzet, de boodschap richting klanten en een roadmap met doelen en metrics.",
         "body": [
@@ -1064,6 +1066,8 @@ INSIGHTS = {
     },
     "confirmation-bias-ab-testen": {
         "title": "Confirmation bias bij A/B-testen: probeer je eigen idee te ontkrachten",
+        "seo_title": "Confirmation bias bij A/B-testen: zo ontkracht je je eigen idee",
+        "seo_desc": "Een A/B-test viel tegen en de eerste reactie was zoeken naar een fout. Over confirmation bias bij A/B-testen en hoe je je eigen idee probeert te ontkrachten.",
         "date": "2026-11-02",
         "dek": "We willen graag dat onze ideeën werken, en lezen data het liefst zo dat ze dat bevestigen. Een eerlijk verhaal over de Ecodor-test, en hoe je jezelf tegen je eigen vooroordeel beschermt.",
         "body": [
@@ -1190,6 +1194,8 @@ INSIGHTS = {
     },
     "conversie-optimalisatie-audit": {
         "title": "Wat zit er in een conversie-optimalisatie audit?",
+        "seo_title": "Conversie-optimalisatie audit: wat zit erin? Met voorbeeld",
+        "seo_desc": "Wat zit er in een conversie-optimalisatie audit? Nulmeting, klantonderzoek en een geprioriteerde lijst, met voorbeeld. Bij ons altijd onderdeel van een traject.",
         "date": "2026-10-23",
         "updated": "2026-12-11",
         "dek": "Wat zit er in een CRO-audit (conversie-optimalisatie audit)? Een nulmeting, onderzoek naar je klanten en een geprioriteerde lijst, met een voorbeeld, wat we van je nodig hebben en voor wie het wel en niet past.",
@@ -1461,6 +1467,8 @@ INSIGHTS = {
     },
     "wat-kost-conversie-optimalisatie": {
         "title": "Wat kost conversie-optimalisatie voor een webshop?",
+        "seo_title": "Wat kost conversie-optimalisatie? Prijzen vanaf €1.250 per maand",
+        "seo_desc": "Wat kost conversie-optimalisatie? Een gespecialiseerd bureau start in onze ervaring vanaf €1.500 per maand. Bij Boldframe vanaf €1.250, met open prijzen.",
         "date": "2026-12-07",
         "dek": "De kosten van conversie-optimalisatie hangen vooral af van je aantal bestellingen. In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 per maand. Bij Boldframe begint het vanaf \u20ac1.250 per maand.",
         "body": [
@@ -2082,7 +2090,8 @@ def build_insight(slug, x, preview=False):
 <section class="art">{banner}{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith(("<ul", "<figure", "<div")) else f"<p>{p}</p>")) for p in x['body'])}{steps_html}{tool_html}{prijs_cta}</section>
 {faq_html}<section class="art"><div class="byline"><img src="/assets/img/roy.jpg" alt="Roy van Hees" width="72" height="72" loading="lazy"><p><strong>Geschreven door <a href="/over-ons/">Roy van Hees</a></strong>, oprichter van Boldframe. Hij werkt al elf jaar in de e-commerce en doet tegenwoordig vooral onderzoek en A/B-tests voor webshops.</p></div></section>{build_signup()}'''
     desc = x["dek"] if len(x["dek"]) <= 160 else x["dek"][:157].rsplit(" ", 1)[0] + "…"
-    return page(x["title"], desc, f"/voorbeeld/{slug}/" if preview else f"/insights/{slug}/", body, schema, noindex=preview)
+    desc = x.get("seo_desc", desc)
+    return page(x.get("seo_title", x["title"]), desc, f"/voorbeeld/{slug}/" if preview else f"/insights/{slug}/", body, schema, noindex=preview)
 
 
 THEMAS = [("beginnen", "Beginnen en kiezen"), ("onderzoek", "Klantonderzoek"), ("spelregels", "Spelregels voor testen"), ("cijfers", "Cijfers en meten"), ("praktijk", "Testresultaten en praktijk")]
