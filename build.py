@@ -2242,10 +2242,12 @@ def build_home():
         f'<li data-reveal style="--d:{i+len(CASES)}"><div class="row"><h3>{n}</h3><span>Case volgt</span></div></li>'
         for i, n in enumerate(CASES_COMING_SOON)
     )
+    # nieuwste bovenaan, zeven zichtbaar; de rest staat op de insights-pagina
+    home_insights = sorted(LIVE_ORDER, key=lambda sl: INSIGHTS[sl]["date"], reverse=True)[:7]
     insight_rows = "".join(
         f'<li data-reveal style="--d:{i}"><a class="row" href="/insights/{slug}/"><h3>{INSIGHTS[slug]["title"]}</h3><span>{fmt_date(INSIGHTS[slug]["date"])}</span></a></li>'
-        for i, slug in enumerate(LIVE_ORDER)
-    )
+        for i, slug in enumerate(home_insights)
+    ) + f'<li data-reveal style="--d:7"><a class="row" href="/insights/"><h3>Meer lezen: alle insights</h3><span>→</span></a></li>'
     body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Ik help Shopify- en WooCommerce-webshops aan meer omzet uit het verkeer dat je al hebt.</p><ul class="hero-list"><li>Onderzoek naar jouw klanten</li><li>Verbeteringen die ik zelf doorvoer</li><li>A/B-tests bij genoeg bestellingen</li></ul><a class="btn" href="#afspraak">Plan je gratis quickscan</a><p class="hero-sub"><a href="/werkwijze/">Bekijk onze werkwijze →</a></p></header>
 {build_logo_wall()}
 {mascots.thumbs()}
