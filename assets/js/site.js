@@ -280,8 +280,8 @@ document.addEventListener("pointermove", (e) => {
         let t = "Score: <strong>" + total + T(" van ", " of ") + boxes.length + "</strong>. ";
         const d = audit.dataset;
         if (total === 0) t += d.zero || T("Vink aan wat voor jouw webshop geldt.", "Tick what applies to your store.");
-        else if (total >= 4) t += d.hi || T("Dit past waarschijnlijk goed bij een sticky add-to-cart. Test hem op een deel van je verkeer in plaats van overal tegelijk.", "This probably suits a sticky add-to-cart well. Test it on part of your traffic instead of everywhere at once.");
-        else if (total >= 2) t += d.mid || T("Twijfelgeval. Test eerst, en let vooral op wat bezoekers al weten van je product.", "Borderline. Test first, and pay particular attention to what visitors already know about your product.");
+        else if (total >= (+d.himin || 4)) t += d.hi || T("Dit past waarschijnlijk goed bij een sticky add-to-cart. Test hem op een deel van je verkeer in plaats van overal tegelijk.", "This probably suits a sticky add-to-cart well. Test it on part of your traffic instead of everywhere at once.");
+        else if (total >= (+d.midmin || 2)) t += d.mid || T("Twijfelgeval. Test eerst, en let vooral op wat bezoekers al weten van je product.", "Borderline. Test first, and pay particular attention to what visitors already know about your product.");
         else t += d.low || T("Waarschijnlijk niet de eerste test die je moet doen. Begin met een wijziging waar meer bezoekers last van hebben.", "Probably not the first test you should run. Start with a change that affects more visitors.");
         out.innerHTML = t;
         return;

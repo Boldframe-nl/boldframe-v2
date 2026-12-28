@@ -872,6 +872,52 @@ INSIGHTS = {
             ("Waarom beïnvloeden trustsignalen de conversie soms niet?", "Als bezoekers de winkel of het product al kennen, of er al een sterk signaal zichtbaar is, voegt extra bewijs weinig toe en kan het afleiden van bestellen. Dat is een hypothese uit twee tests, geen vaste regel."),
         ],
     },
+    "conversie-optimalisatiebureau-kiezen": {
+        "title": "Conversie-optimalisatiebureau kiezen: 7 vragen die je moet stellen",
+        "seo_title": "Conversie-optimalisatiebureau kiezen: 7 vragen + checklist",
+        "seo_desc": "Zeven vragen die je een CRO-bureau of freelancer stelt voordat je kiest, met rode vlaggen en een checklist met score. Van een CRO-freelancer die zelf onder dezelfde vragen valt.",
+        "date": "2027-01-11",
+        "publish": "2027-01-11",
+        "dek": "Je weet wat je wilt: meer omzet. Hoe je een partij kiest die je webshop echt verbetert, is lastiger. Zeven vragen, een paar rode vlaggen en een checklist met score. Dezelfde vragen gelden voor mij.",
+        "body": [
+            "Voor shopeigenaren is vaak één ding helemaal duidelijk, glashelder zelfs: ze willen meer bestellingen, meer omzet en hogere marges, en het marketingbudget moet zoveel mogelijk opleveren. Hoe ze daar komen is een tweede, en dat is veel lastiger.",
+            "Veel shopeigenaren en e-commercemanagers hebben ervaring met marketingbureaus die gespecialiseerd zijn in het sturen van verkeer naar een website. Veel minder bedrijven hebben ervaring met bedrijven, freelancers of bureaus die echt hun website onder de loep nemen en gespecialiseerd zijn in het verbeteren van de shopervaring binnen de webwinkel. Vandaar deze pagina.",
+            "Zelf ben ik een CRO-freelancer, en ik deel graag een paar tips waarmee je een partij kiest die je helpt bij CRO-werkzaamheden en het optimaliseren van de onsite-ervaring. Ik ben daarmee zelf ook een CRO-partij, dus dezelfde vragen gelden voor mij.",
+            "## 1. Past je verkeer bij een testprogramma?",
+            "Om CRO-werkzaamheden goed uit te voeren, zoals data-analyse, A/B-tests en klantonderzoek, heb je voldoende volume nodig om echt impact te maken en het gedrag van je bezoekers goed in kaart te brengen. Vraag daarom aan een bureau hoe het zijn werk wil doen met jouw verkeer en jouw aantallen. Zeker als je rond de ondergrens zit, die ik op ongeveer 500 bestellingen en 10.000 websitebezoekers per maand zet.",
+            "Zit je daaronder, dan heb je een andere strategie nodig dan wanneer je vele duizenden bestellingen per maand hebt. De manier waarop je onderzoek doet en wijzigingen doorvoert, verandert dan. In de regel: bij hogere volumes test je veel meer, ook kleinere wijzigingen. Bij lagere volumes test je minder, voer je grotere wijzigingen door en implementeer je kleinere wijzigingen direct, zolang het onderzoek ze ondersteunt.",
+            "Voor shops onder de 500 bestellingen per maand heb ik de CRO Kickstart: onderzoek en directe verbeteringen, zonder A/B-tests, in een vast traject van vier maanden. Meer daarover staat op de <a href='/prijzen/'>prijzenpagina</a>.",
+            "## 2. Hoe werkt het bureau, en welk onderzoek doet het?",
+            "De manier van werken van een CRO-bureau is erg belangrijk, dus vraag er altijd naar. Welk onderzoek gaat het bureau precies uitvoeren, en wat verwacht het daarbij te leren? Onderzoek ligt ten grondslag aan al het CRO-werk.",
+            "Belooft een bureau verbetering door een lijstje met best practices af te werken, dan is dat een duidelijk negatief signaal. Waarom een checklist afvinken je webshop niet beter maakt, lees je in ons artikel over <a href='/insights/geen-best-practices-webshop/'>best practices</a>.",
+            "## 3. Wie doet welk werk?",
+            "Spreek vooraf af welk werk het bureau precies voor je uitvoert. Het kan zijn dat een bureau alleen het onderzoek doet en de tests draait, en dat iemand binnen jouw bedrijf daarna de winnaars op de site moet doorvoeren. Zorg er dan voor dat daar iemand voor beschikbaar is. Ik doe het onderzoek, de tests en ook de implementatie van winnaars zelf.",
+            "## 4. Hoe transparant zijn de resultaten?",
+            "Geef aan dat je resultaten zo transparant mogelijk wilt inzien, met het verhaal dat de data vertelt. Wat is er geleerd van de test, en wat is de meest logische vervolgactie na dit resultaat? Wanneer is een winnaar echt een bewezen winnaar? En wat is de gemiddelde winrate van het experimentprogramma?",
+            "## 5. Hoeveel tests winnen er echt?",
+            "Bij de meeste experimentprogramma\u2019s is ongeveer 1 op de 10 experimenten een bewezen winnaar. Dat blijkt uit cijfers die grote partijen als Booking.com, Airbnb, Microsoft en Google hebben gedeeld. Externe CRO-bureaus adverteren meestal met 1 op 5 of 1 op 3 experimenten die een winnaar zijn. Dat verschilt per volwassenheid van een experimenttraject, de samenwerking met de klant en meer. Ook voor mij zal het variëren.",
+            "Ga daarom niet blind af op het gepresenteerde getal, maar onthoud dat de meeste tests \u2018falen\u2019 of geen significant resultaat opleveren. Wel is het belangrijk dat jij als klant, en zeker ook het bureau, daarvan leert. Zorg dus dat ook verliezende tests open en transparant met je worden gedeeld, met een learning erbij.",
+            "## 6. Van wie zijn het onderzoek en de inzichten?",
+            "Controleer altijd dat jij als klant ook na het stoppen van de samenwerking eigenaar blijft van het onderzoek en de inzichten die zijn opgedaan. Vraag aan het begin van de samenwerking of en hoe het bureau dit bij het stoppen overdraagt. Je hebt het bureau veel geld betaald voor dit onderzoek, dus je moet de resultaten te allen tijde kunnen blijven gebruiken. Bij mij zijn alle inzichten, testresultaten en onderzoeksresultaten altijd van de klant.",
+            "## 7. Wat kost het, en hoe lang zit je vast?",
+            "Dan het kostenplaatje. Let in ieder geval op dat je geen langdurig contract aangaat, bijvoorbeeld voor een jaar. Een CRO-bureau zou zich in een periode van zo\u2019n zes maanden wel moeten kunnen bewijzen. Als dat niet in directe omzetgroei is, dan wel in onderzoek en een concreet plan om doelen te behalen.",
+            "Bij mij zijn Start en Groei maandelijks opzegbaar. De CRO Kickstart en het Partner-traject lopen vier maanden en hebben een vaste einddatum. Alle prijzen staan open op de <a href='/prijzen/'>prijzenpagina</a>.",
+            "## Rode vlaggen",
+            "<ul><li>Testvoorbeelden die als winnaar worden aangeduid maar niet statistisch significant zijn. Dat zijn tests met te weinig data om iets over te beslissen, en dus alleen ruis.</li><li>Geen duidelijk plan voor het uitvoeren van onderzoek.</li><li>Geen duidelijk plan voor het documenteren van inzichten, of voor hoe ze aan jou worden overgedragen.</li><li>Bedrijven die simpelweg wat best practices implementeren of nepschaarste op je site creëren.</li></ul>",
+            "Vraag ook na wie het onderzoek voor je doet en wie je contactpersoon is. Je wilt voorkomen dat je veel geld betaalt voor onderzoek, terwijl er achter de schermen iemand aan de knoppen draait die jij nooit spreekt.",
+            "## Is dit bureau geschikt?",
+            "Vink hieronder aan wat het bureau dat je overweegt al duidelijk heeft gemaakt. Twijfel je, laat het dan leeg: een onduidelijk antwoord is ook een antwoord.",
+        ],
+        "steps": [],
+        "tool": "bureaucheck",
+        "faq": [
+            ("Waar let je op bij het kiezen van een conversie-optimalisatiebureau?", "Op zeven dingen: past het bij je aantal bestellingen, hoe werkt het (en welk onderzoek doet het), wie doet welk werk, hoe transparant zijn de resultaten, hoe eerlijk is het over de winrate, van wie blijven de inzichten als je stopt, en wat kost het en hoe lang zit je vast."),
+            ("Hoeveel bestellingen heb je nodig voor A/B-testen?", "Ik zet de ondergrens op ongeveer 500 bestellingen en 10.000 websitebezoekers per maand. Daaronder werk je met onderzoek en directe verbeteringen in plaats van A/B-tests."),
+            ("Hoeveel A/B-tests worden een winnaar?", "Bij de meeste experimentprogramma\u2019s is ongeveer 1 op de 10 experimenten een bewezen winnaar, volgens cijfers van grote partijen als Booking.com, Airbnb, Microsoft en Google. Bureaus noemen vaak 1 op 5 of 1 op 3. Een bureau dat alleen winnaars laat zien, laat je niet het hele plaatje zien."),
+            ("Wat zijn rode vlaggen bij een CRO-bureau?", "Winnaars die niet statistisch significant zijn, geen duidelijk plan voor onderzoek, geen plan voor het vastleggen en overdragen van inzichten, het afwerken van een lijstje best practices, en nepschaarste op je site."),
+            ("Hoe lang duurt het voordat een CRO-bureau zich bewezen heeft?", "In ongeveer zes maanden zou een bureau zich moeten kunnen bewijzen. Niet altijd in directe omzetgroei, maar wel in onderzoek en een concreet plan om doelen te halen."),
+        ],
+    },
     "prijsvoordeel-productkaart-orderwaarde": {
         "title": "Prijsvoordeel zichtbaar maken verhoogde de orderwaarde, niet de klikken",
         "date": "2027-01-14",
@@ -1591,6 +1637,15 @@ HYPO_QUESTIONS = [
     ("Ontkrachting", ["Heb ik vooraf opgeschreven wat mij zou overtuigen dat ik ongelijk heb?"]),
     ("Testduur", ["Heb ik vooraf vastgelegd hoe lang de test loopt en wanneer ik stop?"]),
 ]
+BUREAU_QUESTIONS = [
+    ("Volume", ["Heeft het bureau eerlijk uitgelegd wat het met jouw aantal bestellingen en bezoekers kan, en wat niet?"]),
+    ("Onderzoek", ["Weet je welk onderzoek het bureau gaat doen en wat het daarvan wil leren?"]),
+    ("Wie doet wat", ["Weet je wie het onderzoek, de tests en het doorvoeren van winnaars doet, en wie je vaste contactpersoon is?"]),
+    ("Transparantie", ["Krijg je resultaten met het verhaal erachter, ook van tests die niet wonnen?"]),
+    ("Winrate", ["Is het bureau eerlijk over hoeveel tests winnen, en noemt het een winnaar pas na genoeg data?"]),
+    ("Eigendom", ["Staat vast dat de inzichten en testresultaten van jou blijven als je stopt?"]),
+    ("Kosten", ["Zijn prijs en opzegtermijn vooraf duidelijk, zonder langdurig contract?"]),
+]
 GOAL_QUESTIONS = [
     ("Hoofddoel", ["Is het hoofddoel van je webshop uitgedrukt in omzet (of marge), en niet alleen in conversieratio?"]),
     ("Doelboom", ["Heb ik mijn hoofddoel opgesplitst in verkeer, conversie, orderwaarde en terugkerende klanten, elk met een metric?"]),
@@ -1598,7 +1653,7 @@ GOAL_QUESTIONS = [
     ("Klantvragen", ["Weet ik welke vragen klanten het vaakst stellen, en staan de antwoorden op de site?"]),
     ("Marketing", ["Komt de belofte in mijn advertenties en e-mails terug op de pagina waar bezoekers landen?"]),
 ]
-INSIGHT_ORDER = ["checkout-optimaliseren-winkelwagen-afhakers", "wat-kost-conversie-optimalisatie", "testen-met-weinig-verkeer", "meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "meer-vertrouwen-is-niet-meer-verkopen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
+INSIGHT_ORDER = ["checkout-optimaliseren-winkelwagen-afhakers", "wat-kost-conversie-optimalisatie", "testen-met-weinig-verkeer", "meer-conversie-webshop", "conversieratio-berekenen", "koopmotieven-survey-webshop", "testduur-vooraf-bepalen", "meer-vertrouwen-is-niet-meer-verkopen", "conversie-optimalisatiebureau-kiezen", "prijsvoordeel-productkaart-orderwaarde", "heatmaps-webshop-funnel-breakdown", "cro-is-meer-dan-conversieratio", "confirmation-bias-ab-testen", "geen-best-practices-webshop", "sticky-add-to-cart-test", "black-friday-checklist-webshop", "conversie-optimalisatie-audit", "goede-conversieratio-webshop", "loont-conversie-optimalisatie", "hoeveel-verkeer-om-te-testen", "ai-verkeer-meten-in-ga4", "ai-scan-landingspagina", "meertalige-ecommerce"]
 
 # Geplande publicatie: een insight met "publish": "JJJJ-MM-DD" verschijnt pas vanaf die dag (Nederlandse tijd).
 # Tot die dag staat hij alleen als noindex-voorbeeld op /voorbeeld/<slug>/ (en /en/preview/...).
@@ -1994,6 +2049,9 @@ def build_insight(slug, x, preview=False):
     elif tool == "heatcheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in HEAT_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jou al gebeurt." data-hi="Je gebruikt heatmaps zoals bedoeld: als onderdeel van een breder onderzoek. Vergeet niet om ook bij een test te kijken hoe de variant is ervaren." data-mid="Een goed begin. Zet de ontbrekende stappen in je volgende onderzoeksperiode." data-low="Begin met één funnel breakdown: zet de pagina’s naast elkaar en schrijf per pagina op waar bezoekers tegenaan lijken te lopen."><h4>Check: gebruik je heatmaps slim?</h4><p class="tdesc">Vink aan wat bij jou al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
+    elif tool == "bureaucheck":
+        items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in BUREAU_QUESTIONS)
+        tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-himin="6" data-midmin="4" data-zero="Vink aan wat het bureau dat je overweegt al duidelijk heeft gemaakt." data-hi="Je hebt de belangrijkste vragen beantwoord gekregen. Leg de afspraken schriftelijk vast voordat je tekent." data-mid="Een goed begin. Stel de ontbrekende vragen voordat je tekent. Komt er geen helder antwoord, dan zegt ook dat iets." data-low="Nog te veel onbekend. Stel eerst de vragen die je niet kon aanvinken, voordat je iets tekent."><h4>Check: is dit bureau geschikt?</h4><p class="tdesc">Vink aan wat het bureau al duidelijk heeft gemaakt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
     elif tool == "goalcheck":
         items = "".join(f'<fieldset class="chk"><legend>{lvl}</legend>' + "".join(f'<label class="chk-row"><input type="checkbox" data-lvl="{lvl}"> {q}</label>' for q in qq) + '</fieldset>' for lvl, qq in GOAL_QUESTIONS)
         tool_html = f'''<div class="tool" id="audit-tool" data-mode="fit" data-zero="Vink aan wat bij jouw webshop al gebeurt." data-hi="Je stuurt al op meer dan conversieratio. Leg de doelboom vast, zodat je er ook over een jaar nog op kunt terugvallen." data-mid="Een goed begin. Begin met de ontbrekende punten, vooral je doelboom en je vangnetmetrics." data-low="Begin met één stap: schrijf je hoofddoel op in omzet en splits dat op in verkeer, conversie en orderwaarde."><h4>Check: stuur je op meer dan conversieratio?</h4><p class="tdesc">Vink aan wat bij jouw webshop al gebeurt.</p>{items}<div class="tool-out" id="audit-out" aria-live="polite"></div></div>'''
