@@ -649,3 +649,16 @@ i.win{background:var(--blue)}i.no{background:transparent;border:2px solid var(--
 .chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 i{font-style:normal;font-size:14px;font-weight:700;padding:4px 10px;border:2px solid var(--line);border-radius:999px}
 .gallery.boards{grid-template-columns:1.4fr 1fr;align-items:start}.gallery.boards figure:first-child{grid-column:auto;max-width:none}
 @media(max-width:760px){.gallery.boards{grid-template-columns:1fr}}
+
+.qs-n circle{fill:var(--bg);stroke:var(--blue);stroke-width:3;animation:qsc 10s ease-in-out infinite}
+.qs-n text{fill:var(--blue);animation:qst 10s ease-in-out infinite}
+.qs-n.n2 *{animation-delay:1.8s}.qs-n.n3 *{animation-delay:3.6s}.qs-n.n4 *{animation-delay:5.4s}.qs-n.n5 *{animation-delay:7.2s}
+@keyframes qsc{0%,8%{fill:#f6f4f0}12%,70%{fill:#1800ad}85%,100%{fill:#f6f4f0}}
+@keyframes qst{0%,8%{fill:#1800ad}12%,70%{fill:#f6f4f0}85%,100%{fill:#1800ad}}
+.qs{margin:24px 0}.qs figcaption{margin-top:4px}
+.qs-get{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.qs-get h3{margin:0 0 8px}
+ul.ticks.no li::before{content:"×";border:0;transform:none;width:auto;height:auto;top:-.1em;font-weight:900;font-size:18px;line-height:1.3}
+.funnelmap{margin:24px 0}.funnelmap img{width:100%;max-width:760px;height:auto;border:2px solid var(--line);border-radius:6px;display:block}.funnelmap figcaption{margin-top:8px;font-size:15px;color:var(--muted)}
+.gallery.g3 figure:first-child{grid-column:auto;max-width:none}
+@media(max-width:760px){.qs-get{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.qs-n circle,.qs-n text{animation:none}}
