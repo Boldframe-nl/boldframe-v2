@@ -457,6 +457,13 @@ document.addEventListener("pointermove", (e) => {
     const h = a.getAttribute("href") || "";
     if (h.indexOf("#afspraak") !== -1) ev("scan_klik");
     else if (h.indexOf("calendly.com") !== -1) ev("calendly_klik");
+    else if (h.indexOf("mailto:") === 0) ev("mail_klik");
+    else if (h.indexOf("tel:") === 0) ev("tel_klik");
+  });
+  // Een afspraak die echt is ingepland in de ingesloten Calendly-agenda.
+  window.addEventListener("message", (e) => {
+    if (e.origin !== "https://calendly.com") return;
+    if (e.data && e.data.event === "calendly.event_scheduled") ev("calendly_geboekt");
   });
 
   const cv = document.getElementById("cvr-tool");
