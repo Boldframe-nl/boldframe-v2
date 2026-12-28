@@ -1684,14 +1684,15 @@ def fmt_date(d):
     return f"{int(day)} {months[int(m)-1]} {y}"
 
 
-def page(title, description, path, body, extra_head="", noindex=False):
+def page(title, description, path, body, extra_head="", noindex=False, landing=False):
     """path: root-relative canonical path, e.g. '/', '/cases/ecodor/'"""
     canonical = SITE_URL.rstrip("/") + path
     nav_links = []
     for label, href in NAV_ITEMS:
         current = ' aria-current="page"' if path.startswith(href) and href != "/" else ""
         nav_links.append(f'<li><a href="{href}"{current}>{label}</a></li>')
-    nav_html = "".join(nav_links)
+    nav_html = "" if landing else "".join(nav_links)
+    cta_label = "Plan je quickscan" if landing else "Contact"
     en_p = i18n.en_path(path)
     lang_li = f'<li class="lang"><a href="{en_p}" hreflang="en" lang="en" aria-label="English version" data-lang-switch>EN</a></li>' if en_p else ""
     hreflang = (f'<link rel="alternate" hreflang="nl" href="{SITE_URL.rstrip("/")}{path}">\n<link rel="alternate" hreflang="en" href="{SITE_URL.rstrip("/")}{en_p}">\n'
@@ -1712,6 +1713,15 @@ def page(title, description, path, body, extra_head="", noindex=False):
             "address": {"@type": "PostalAddress", "streetAddress": "Zwarte Zee 98", "addressLocality": "Maassluis", "addressCountry": "NL"},
             "sameAs": ["https://www.linkedin.com/company/boldframenl/", "https://www.instagram.com/boldframe_nl", "https://www.facebook.com/people/Boldframe/61568444076737/"],
         }, ensure_ascii=False) + '</script>\n'
+    TAIL_HTML = f"""<div class="art-band" aria-hidden="true">{HERO_BAND}</div>
+<section id="afspraak" class="wrap"><h2>Contact</h2>
+<p class="lead">Bel of mail gerust direct, of kies hieronder zelf een moment.</p>
+<div class="contact-direct"><a href="mailto:roy@boldframe.nl">{icon("mail")}roy@boldframe.nl</a><a href="tel:+31637617728">{icon("phone")}06-37617728</a></div>
+{mascots.coffee()}
+<h3 class="cal-h">Of plan een gesprek van 30 minuten</h3>
+<iframe src="https://calendly.com/roy-tc8/30min?embed_domain=boldframe.nl&amp;embed_type=Inline" frameborder="0" title="Selecteer een datum en tijd - Calendly"></iframe>
+<p>Zie je de agenda niet? <a href="https://calendly.com/roy-tc8/30min" target="_blank" rel="noopener">Open hem in een nieuw tabblad</a>.</p></section>
+{build_offer()}"""
     return f"""<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -1740,18 +1750,10 @@ def page(title, description, path, body, extra_head="", noindex=False):
 <nav aria-label="Hoofdmenu">
 <a class="logo" href="/"><img src="/assets/img/logo-blue.png" alt="Boldframe"></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu openen"><span></span><span></span><span></span></button>
-<ul id="nav-menu">{nav_html}<li><a href="#afspraak"><strong>Contact</strong></a></li>{lang_li}</ul>
+<ul id="nav-menu">{nav_html}<li><a href="#afspraak"><strong>{cta_label}</strong></a></li>{lang_li}</ul>
 </nav>
 {body}
-<div class="art-band" aria-hidden="true">{HERO_BAND}</div>
-<section id="afspraak" class="wrap"><h2>Contact</h2>
-<p class="lead">Bel of mail gerust direct, of kies hieronder zelf een moment.</p>
-<div class="contact-direct"><a href="mailto:roy@boldframe.nl">{icon("mail")}roy@boldframe.nl</a><a href="tel:+31637617728">{icon("phone")}06-37617728</a></div>
-{mascots.coffee()}
-<h3 class="cal-h">Of plan een gesprek van 30 minuten</h3>
-<iframe src="https://calendly.com/roy-tc8/30min?embed_domain=boldframe.nl&amp;embed_type=Inline" frameborder="0" title="Selecteer een datum en tijd - Calendly"></iframe>
-<p>Zie je de agenda niet? <a href="https://calendly.com/roy-tc8/30min" target="_blank" rel="noopener">Open hem in een nieuw tabblad</a>.</p></section>
-{build_offer()}
+{"" if landing else TAIL_HTML}
 <footer id="contact"><div class="wrap">
 <img class="flogo" src="/assets/img/logo-white.png" alt="Boldframe">
 <div class="fgrid">
@@ -2275,6 +2277,49 @@ def build_diensten():
         "/diensten/",
         body,
         faq_schema(DIENSTEN_FAQ),
+    )
+
+
+def build_landing():
+    faq_src = {q: a for q, a in DIENSTEN_FAQ}
+    faq_src.update({q: a for q, a in PRIJZEN_FAQ})
+    faq_vragen = ["Moet ik mijn webbouwer ontslaan?", "Ik heb al andere marketingpartijen, werk jij hen niet tegen?", "Heb ik wel tijd om al die analyses door te nemen?",
+                  "Vertraagt dit mijn site?", "Wanneer zie ik de eerste resultaten?", "Wat als een test geen winnaar oplevert?", "Waarom minimaal 500 bestellingen per maand?",
+                  "Kan ik maandelijks opzeggen?", "Wat doen jullie niet?"]
+    faq_html = "".join(f"<details><summary>{q}</summary><p>{faq_src[q].replace('#garantie', '/prijzen/#garantie')}</p></details>" for q in faq_vragen)
+    garantie = faq_src["Garanderen jullie een stijging?"].replace("#garantie", "/prijzen/#garantie").replace("Bij Groei, en bij Start vanaf 1.000 bestellingen per maand, wel: haalt", "Onze garantie, bij Groei en bij Start vanaf 1.000 bestellingen per maand: haalt",1)
+    body = f'''<header class="hero">{HERO_BG}<h1 class="case">Je webshop is een blackbox. Ik maak hem open.</h1><p>Er komt verkeer binnen en er komen bestellingen en omzet uit. Wat daar tussen gebeurt, weet je eigenlijk niet. Ik breng het in kaart en maak er een plan van.</p><p><a class="btn" href="#afspraak">Plan je gratis quickscan</a></p></header>
+<section><div class="facts"><div data-reveal style="--d:0"><h3>Open prijzen</h3><p>Vanaf {eur_nl(PRIJS["start"])} per maand voor shops vanaf 500 bestellingen.</p></div><div data-reveal style="--d:1"><h3>Maandelijks opzegbaar</h3><p>Start en Groei zijn maandelijks opzegbaar.</p></div><div data-reveal style="--d:2"><h3>Eén persoon</h3><p>Je spreekt altijd mij. Ik voer alles zelf door.</p></div></div></section>
+<section><h2 data-reveal>Verkeer is duur. Wat gebeurt er daarna?</h2><p class="lead" data-reveal style="max-width:66ch">Het verkeer stroomt je site binnen en aan de andere kant komen er wat bestellingen en wat omzet uit. Voor de meeste webshops is wat daar tussen gebeurt een blackbox. Dat is volgens mij het grootste probleem bij de shops waar ik voor werk.</p></section>
+<section><h2 data-reveal>Wat ik doe</h2><p class="lead" data-reveal style="max-width:66ch">Ik ontleed die blackbox en breng in kaart wat er gebeurt onder het verkeer dat binnenkomt. Daar maak ik een concreet actieplan van, met doelen: één concreet doel, de onderliggende doelen die dat ondersteunen en een plan om ze te halen. Dus geen losse experimenten hier en daar en geen knopkleurtjes. We onderzoeken echt wat er op de site gebeurt en leren er onderweg zoveel mogelijk van.</p>
+<p class="lead" data-reveal style="max-width:66ch">Dat onderzoek doe ik niet alleen met Google Analytics en heatmaps. Ik spreek je klanten, analyseer reviews, haal wetenschappelijk onderzoek erbij en gebruik de andere methoden die passen. Alles wat ik leer, deel ik met je, ook voor marketing, inkoop of andere doelen. <a href="/onderzoek/">Alle onderzoeksmethoden →</a></p></section>
+<section class="who"><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Eén persoon, van onderzoek tot live</h2><p class="lead" data-reveal style="max-width:66ch">Ik neem het hele proces in handen: van onderzoek, naar test, naar inbouwen in de site. Je hoeft er dus geen developer of bureau naast te zetten.</p></div></div></section>
+<section><h2 data-reveal>Wat het oplevert</h2><p class="lead" data-reveal style="max-width:66ch">We spelen in op wat jouw klanten echt belangrijk vinden, en op de thema’s die spelen onder je bezoekers. Het verkeer dat je al binnenhaalt plaatst daardoor eerder een bestelling. Leren en overzicht staan centraal: niet alleen veel doen, maar ook veel leren, en gaandeweg een completer beeld krijgen van hoe jouw webshop en jouw klanten samengaan.</p></section>
+<section><h2 data-reveal>De gratis quickscan: een eerste blik in de blackbox</h2><p class="lead" data-reveal style="max-width:66ch">In de quickscan doe ik een eerste klantflow- en funnelcheck. Ik controleer of alle relevante informatie op het juiste moment getoond wordt, of de nodige vertrouwenssignalen naar voren komen en meer. In Figma breng ik de hele funnel in kaart en plak ik notities op de plekken waar de site volgens mij beter kan. Ik werk met een vast format voor een heuristische analyse, zodat de beoordeling objectief blijft.</p>
+<p class="lead" data-reveal style="max-width:66ch">Het duurt ongeveer 4 tot 5 werkdagen. Daarna bespreken we in een half uur de gevonden punten en de thema’s die verder onderzoek verdienen. Je kunt er dan zelf mee aan de slag, of we bepalen samen hoe ik verder kan helpen.</p>
+<p class="lead" data-reveal style="max-width:66ch">De scan is een eerste blik, geen verbeterlijst die omzet garandeert. Je zit nergens aan vast.</p>
+<p><a class="btn" href="#afspraak">Plan je gratis quickscan</a></p></section>
+<section><h2 data-reveal>Hoe dat er in de praktijk uitziet</h2>
+<div class="facts"><div data-reveal style="--d:0"><h3>Ecodor · ruim 2 jaar samen</h3><p>We zetten de site op een nieuw WooCommerce-fundament en richtten de volledige data-stack in: Google Analytics, Microsoft Clarity en andere tools. Daarna volgden periodieke funnelbreakdowns en klantenenquêtes. Inmiddels draaiden we 25 tests, met een aantal serieuze successen. Door het onderzoek weten we wat er onder de klanten speelt en hoe we effectief met hen communiceren. Zo konden we de marketing opschalen en worden bezoekers op de site goed ontvangen. De omzet van de eigen webshop staat op 7,7× die van 2024; een deel van die groei komt uit de nieuwe webshop en rendabelere marketing. <a href="/cases/ecodor/">De hele case →</a></p></div>
+<div data-reveal style="--d:1"><h3>Bidet.nl · ruim 4 jaar samen</h3><p>Door onderzoek naar klantvragen, reviews, telefoongesprekken en gesprekken met medewerkers weten we wat er onder de bezoekers speelt, welke afwegingen ze maken en waar twijfels ontstaan. Daardoor nemen we twijfels weg, tonen we de juiste informatie op het juiste moment en winnen we het vertrouwen van klanten bij een grote aanschaf online. De verkopen staan op 11× die van 2022; een deel van die groei komt van een groeiende markt en een groter assortiment. <a href="/cases/bidet/">De hele case →</a></p></div>
+<div data-reveal style="--d:2"><h3>Schuurman Dier &amp; Hengelsport · sinds september 2026</h3><p>De eerste analyse liet zien dat de site de meeste omzet haalde uit dierenvoeding, terwijl de structuur, de homepage en het menu daar nauwelijks op stuurden. Daarna deden we diepgaand onderzoek naar de motivaties van bezoekers, vooral met enquêtes. Er kwamen een paar thema’s van groot belang uit, en een aantal sterke tests leverde direct omzet op: 3 van de 5 afgeronde tests wonnen, een klein aantal dus. Het experimentprogramma loopt nog door. <a href="/cases/schuurman/">De hele case →</a></p></div></div></section>
+{build_testimonials()}
+<section><h2 data-reveal>Wat het kost</h2><div class="facts"><div data-reveal style="--d:0"><h3>CRO Kickstart</h3><p>{eur_nl(PRIJS["kickstart"])} per maand, vier maanden. Voor shops met minder dan 500 bestellingen per maand.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>{eur_nl(PRIJS["start"])} per maand. Voor 500 tot 2.000 bestellingen per maand.</p></div><div data-reveal style="--d:2"><h3>Groei</h3><p>{eur_nl(PRIJS["groei"])} per maand. Voor 2.000 bestellingen per maand of meer.</p></div></div>
+<p class="lead" data-reveal style="max-width:66ch;margin-top:1.5rem">{garantie} <a href="/prijzen/">Alle prijzen en wat erbij zit →</a></p></section>
+<section><h2 data-reveal>Voor wie dit is</h2><p class="lead" data-reveal style="max-width:66ch">Voor webshops vanaf 500 bestellingen per maand. Daaronder is de CRO Kickstart de eerlijke keuze. Ik neem maximaal 3 nieuwe shops per maand aan, zodat ik er echt in kan duiken.</p></section>
+<section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>
+<section id="afspraak" class="wrap"><h2>Plan je gratis quickscan</h2>
+<p class="lead">Kies zelf een moment van 30 minuten voor een kennismaking. Je kunt ook bellen of mailen.</p>
+<div class="contact-direct"><a href="mailto:roy@boldframe.nl">{icon("mail")}roy@boldframe.nl</a><a href="tel:+31637617728">{icon("phone")}06-37617728</a></div>
+<iframe src="https://calendly.com/roy-tc8/30min?embed_domain=boldframe.nl&amp;embed_type=Inline" frameborder="0" title="Selecteer een datum en tijd - Calendly"></iframe>
+<p>Zie je de agenda niet? <a href="https://calendly.com/roy-tc8/30min" target="_blank" rel="noopener">Open hem in een nieuw tabblad</a>.</p></section>'''
+    return page(
+        "Gratis quickscan voor je webshop",
+        "Je webshop is een blackbox. Ik breng in kaart wat er tussen bezoeker en bestelling gebeurt en maak er een plan van. Start met een gratis quickscan.",
+        "/gratis-quickscan/",
+        body,
+        noindex=True,
+        landing=True,
     )
 
 
@@ -3096,6 +3141,7 @@ def main():
             i18n.SLUGS[f"/voorbeeld/{slug}/"] = "/en/preview/" + en_nl.rstrip("/").rsplit("/", 1)[1] + "/"
         write(f"/voorbeeld/{slug}/", build_insight(slug, INSIGHTS[slug], preview=True))
     write("/diensten/", build_diensten())
+    write("/gratis-quickscan/", build_landing())
     write("/prijzen/", build_prijzen())
     write("/werkwijze/", build_werkwijze())
     write("/onderzoek/", build_onderzoek())
