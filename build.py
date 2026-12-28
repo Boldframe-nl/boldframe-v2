@@ -1691,8 +1691,8 @@ def page(title, description, path, body, extra_head="", noindex=False, landing=F
     for label, href in NAV_ITEMS:
         current = ' aria-current="page"' if path.startswith(href) and href != "/" else ""
         nav_links.append(f'<li><a href="{href}"{current}>{label}</a></li>')
-    nav_html = "" if landing else "".join(nav_links)
-    cta_label = "Plan je quickscan" if landing else "Contact"
+    nav_html = "".join(nav_links)
+    cta_label = "Contact"
     en_p = i18n.en_path(path)
     lang_li = f'<li class="lang"><a href="{en_p}" hreflang="en" lang="en" aria-label="English version" data-lang-switch>EN</a></li>' if en_p else ""
     hreflang = (f'<link rel="alternate" hreflang="nl" href="{SITE_URL.rstrip("/")}{path}">\n<link rel="alternate" hreflang="en" href="{SITE_URL.rstrip("/")}{en_p}">\n'
@@ -2280,29 +2280,81 @@ def build_diensten():
     )
 
 
+BLACKBOX_SVG = """<svg class="bbox-svg" viewBox="0 0 960 360" role="img" aria-label="Verkeer stroomt een blackbox in en bestellingen komen eruit; daarna gaat de doos open en zie je de funnel met afhakers">
+<defs><path id="p1" d="M150 60 C 250 60, 270 160, 330 160"/><path id="p2" d="M150 140 C 240 140, 270 170, 330 175"/><path id="p3" d="M150 220 C 240 220, 270 190, 330 185"/><path id="p4" d="M150 300 C 250 300, 270 200, 330 200"/><path id="p5" d="M630 180 L 800 180"/></defs>
+<g class="bb-src" font-size="15" font-weight="700" fill="#1800ad"><text x="20" y="65">Google</text><text x="20" y="145">Social</text><text x="20" y="225">Ads</text><text x="20" y="305">E-mail</text></g>
+<g fill="none" stroke="#1800ad" stroke-opacity=".25" stroke-width="2"><use href="#p1"/><use href="#p2"/><use href="#p3"/><use href="#p4"/><use href="#p5"/></g>
+<g fill="#1800ad">
+<circle r="5"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3s" begin="1s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3s" begin=".4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3s" begin="1.6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3s" begin=".8s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3s" begin="2.1s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3s" begin=".2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3s" begin="1.3s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+<circle r="6"><animateMotion dur="2.4s" begin=".5s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+<circle r="6"><animateMotion dur="2.4s" begin="2.2s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+</g>
+<text x="810" y="170" font-size="15" font-weight="700" fill="#1800ad">Bestellingen</text><text x="810" y="200" font-size="13" fill="#1800ad">en omzet</text>
+<rect x="330" y="60" width="300" height="240" rx="10" fill="#1800ad"/>
+<g class="bb-closed"><text x="480" y="200" text-anchor="middle" font-size="110" font-weight="900" fill="#f6f4f0">?</text><text x="480" y="275" text-anchor="middle" font-size="16" font-weight="700" fill="#f6f4f0">Je webshop</text></g>
+<g class="bb-open" fill="#f6f4f0" font-size="13" font-weight="700">
+<rect x="346" y="74" width="268" height="212" rx="6" fill="#f6f4f0"/>
+<g fill="#1800ad"><rect x="360" y="86" width="240" height="26" rx="3"/><rect x="360" y="122" width="200" height="26" rx="3" opacity=".85"/><rect x="360" y="158" width="160" height="26" rx="3" opacity=".7"/><rect x="360" y="194" width="130" height="26" rx="3" opacity=".55"/><rect x="360" y="230" width="110" height="26" rx="3" opacity=".4"/></g>
+<text x="368" y="104" fill="#f6f4f0">Homepage</text><text x="368" y="140" fill="#f6f4f0">Categorie</text><text x="368" y="176" fill="#f6f4f0">Product</text><text x="368" y="212" fill="#f6f4f0">Winkelwagen</text><text x="368" y="248" fill="#f6f4f0">Afrekenen</text>
+<g><rect x="528" y="158" width="78" height="26" rx="3" fill="#1800ad" fill-opacity=".12"/><text x="536" y="175" font-size="12" fill="#1800ad">twijfel?</text><rect x="498" y="194" width="108" height="26" rx="3" fill="#1800ad" fill-opacity=".12"/><text x="506" y="211" font-size="12" fill="#1800ad">info mist?</text><rect x="478" y="230" width="128" height="26" rx="3" fill="#1800ad" fill-opacity=".12"/><text x="486" y="247" font-size="12" fill="#1800ad">vertrouwen?</text></g>
+</g>
+</svg>"""
+
 def build_landing():
     faq_src = {q: a for q, a in DIENSTEN_FAQ}
     faq_src.update({q: a for q, a in PRIJZEN_FAQ})
     faq_vragen = ["Moet ik mijn webbouwer ontslaan?", "Ik heb al andere marketingpartijen, werk jij hen niet tegen?", "Heb ik wel tijd om al die analyses door te nemen?",
                   "Vertraagt dit mijn site?", "Wanneer zie ik de eerste resultaten?", "Wat als een test geen winnaar oplevert?", "Waarom minimaal 500 bestellingen per maand?",
                   "Kan ik maandelijks opzeggen?", "Wat doen jullie niet?"]
-    faq_html = "".join(f"<details><summary>{q}</summary><p>{faq_src[q].replace('#garantie', '/prijzen/#garantie')}</p></details>" for q in faq_vragen)
-    garantie = faq_src["Garanderen jullie een stijging?"].replace("#garantie", "/prijzen/#garantie").replace("Bij Groei, en bij Start vanaf 1.000 bestellingen per maand, wel: haalt", "Onze garantie, bij Groei en bij Start vanaf 1.000 bestellingen per maand: haalt",1)
+    faq_html = "".join(f"<details><summary>{q}</summary><p>{faq_src[q]}</p></details>" for q in faq_vragen)
+    garantie = faq_src["Garanderen jullie een stijging?"].replace("#garantie", "/prijzen/#garantie").replace("Bij Groei, en bij Start vanaf 1.000 bestellingen per maand, wel: haalt", "Onze garantie, bij Groei en bij Start vanaf 1.000 bestellingen per maand: haalt", 1)
+    steps_html = "".join(
+        f'''<li class="step-detail" data-reveal><div class="step-detail-head"><span class="num">{i+1}</span>{icon(k)}<h3>{t}</h3></div><p>{body}</p><p class="step-out"><strong>{out}</strong></p></li>'''
+        for i, (t, k, body, out) in enumerate(WERKWIJZE_STEPS))
+    klant_html = "".join(f'<div data-reveal style="--d:{i}">{icon(k)}<h3>{t}</h3><p>{d}</p></div>' for i, (t, k, d) in enumerate(WERKWIJZE_KLANT))
+    stats_html = "".join(f'<div data-reveal style="--d:{i}"><b data-count="{v}" data-suffix="{sf}">{v}{sf}</b><span>{l}</span></div>' for i, (v, sf, l) in enumerate(OVER_ONS_STATS))
+
+    def fig(src, alt, cap, w, h):
+        return f'<figure data-reveal><img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+    gallery = "".join([
+        fig("/assets/img/insights/funnel-breakdown-figma.jpg", "De funnel van Petite Zara in Figma, met heatmaps en notities", "De funnelkaart: homepage, categorie en productpagina in Figma, met heatmaps en notities waar de site beter kan. Zo ziet de quickscan eruit.", 1080, 971),
+        fig("/assets/img/proces/pz-nulmeting-03.jpg", "De nulmeting uit een heuristische analyse", "De nulmeting uit een heuristische analyse: waar staat de shop nu?", 1067, 600),
+        fig("/assets/img/proces/pz-benchmark-09.jpg", "Benchmark van een webshop tegen concurrenten", "De benchmark: score per onderdeel, naast drie concurrenten.", 1067, 600),
+        fig("/assets/img/proces/pz-concepten-12.jpg", "Conceptideeën uit een heuristische analyse", "Per knelpunt een concreet idee, getoond op de echte pagina’s.", 1067, 600),
+    ])
+    bidet_bars = "".join(f'<div class="bar" style="--w:{round(v/11*100)}%;--d:{i}"><span>{l}</span><i></i><b>{t}</b></div>' for i, (l, v, t) in enumerate([("2022", 1, "1×"), ("2024", 4, "4,0×"), ("2025", 7.7, "7,7×"), ("2026", 11, "11,0×")]))
+    ecodor_bars = "".join(f'<div class="bar" style="--w:{round(v/8*100)}%;--d:{i}"><span>{l}</span><i></i><b>{t}</b></div>' for i, (l, v, t) in enumerate([("2024", 1, "1×"), ("2026 tot 13 dec.", 7.7, "7,7×"), ("2026 prognose", 8, "≈ 8×")]))
+    squares = "".join(f'<i class="{"win" if i < 3 else "no"}"></i>' for i in range(6))
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Je webshop is een blackbox. Ik maak hem open.</h1><p>Er komt verkeer binnen en er komen bestellingen en omzet uit. Wat daar tussen gebeurt, weet je eigenlijk niet. Ik breng het in kaart en maak er een plan van.</p><p><a class="btn" href="#afspraak">Plan je gratis quickscan</a></p></header>
 <section><div class="facts"><div data-reveal style="--d:0"><h3>Open prijzen</h3><p>Vanaf {eur_nl(PRIJS["start"])} per maand voor shops vanaf 500 bestellingen.</p></div><div data-reveal style="--d:1"><h3>Maandelijks opzegbaar</h3><p>Start en Groei zijn maandelijks opzegbaar.</p></div><div data-reveal style="--d:2"><h3>Eén persoon</h3><p>Je spreekt altijd mij. Ik voer alles zelf door.</p></div></div></section>
-<section><h2 data-reveal>Verkeer is duur. Wat gebeurt er daarna?</h2><p class="lead" data-reveal style="max-width:66ch">Het verkeer stroomt je site binnen en aan de andere kant komen er wat bestellingen en wat omzet uit. Voor de meeste webshops is wat daar tussen gebeurt een blackbox. Dat is volgens mij het grootste probleem bij de shops waar ik voor werk.</p></section>
+{build_logo_wall("Webshops waarvoor ik werk")}
+<section><h2 data-reveal>Verkeer is duur. Wat gebeurt er daarna?</h2><p class="lead" data-reveal style="max-width:66ch">Het verkeer stroomt je site binnen en aan de andere kant komen er wat bestellingen en wat omzet uit. Voor de meeste webshops is wat daar tussen gebeurt een blackbox. Dat is volgens mij het grootste probleem bij de shops waar ik voor werk.</p>
+<figure class="bbox" data-reveal>{BLACKBOX_SVG}<figcaption>Links komt verkeer binnen, rechts komen bestellingen uit. In de quickscan open ik de doos en zie je wat er daartussen gebeurt.</figcaption></figure></section>
 <section><h2 data-reveal>Wat ik doe</h2><p class="lead" data-reveal style="max-width:66ch">Ik ontleed die blackbox en breng in kaart wat er gebeurt onder het verkeer dat binnenkomt. Daar maak ik een concreet actieplan van, met doelen: één concreet doel, de onderliggende doelen die dat ondersteunen en een plan om ze te halen. Dus geen losse experimenten hier en daar en geen knopkleurtjes. We onderzoeken echt wat er op de site gebeurt en leren er onderweg zoveel mogelijk van.</p>
-<p class="lead" data-reveal style="max-width:66ch">Dat onderzoek doe ik niet alleen met Google Analytics en heatmaps. Ik spreek je klanten, analyseer reviews, haal wetenschappelijk onderzoek erbij en gebruik de andere methoden die passen. Alles wat ik leer, deel ik met je, ook voor marketing, inkoop of andere doelen. <a href="/onderzoek/">Alle onderzoeksmethoden →</a></p></section>
-<section class="who"><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Eén persoon, van onderzoek tot live</h2><p class="lead" data-reveal style="max-width:66ch">Ik neem het hele proces in handen: van onderzoek, naar test, naar inbouwen in de site. Je hoeft er dus geen developer of bureau naast te zetten.</p></div></div></section>
-<section><h2 data-reveal>Wat het oplevert</h2><p class="lead" data-reveal style="max-width:66ch">We spelen in op wat jouw klanten echt belangrijk vinden, en op de thema’s die spelen onder je bezoekers. Het verkeer dat je al binnenhaalt plaatst daardoor eerder een bestelling. Leren en overzicht staan centraal: niet alleen veel doen, maar ook veel leren, en gaandeweg een completer beeld krijgen van hoe jouw webshop en jouw klanten samengaan.</p></section>
-<section><h2 data-reveal>De gratis quickscan: een eerste blik in de blackbox</h2><p class="lead" data-reveal style="max-width:66ch">In de quickscan doe ik een eerste klantflow- en funnelcheck. Ik controleer of alle relevante informatie op het juiste moment getoond wordt, of de nodige vertrouwenssignalen naar voren komen en meer. In Figma breng ik de hele funnel in kaart en plak ik notities op de plekken waar de site volgens mij beter kan. Ik werk met een vast format voor een heuristische analyse, zodat de beoordeling objectief blijft.</p>
+<p class="lead" data-reveal style="max-width:66ch">Ik neem het hele proces in handen: van onderzoek, naar test, naar inbouwen in de site. Je hoeft er dus geen developer of bureau naast te zetten.</p></section>
+<section id="proces"><h2 data-reveal>Zo ziet het proces eruit</h2><p class="lead" data-reveal style="max-width:66ch">Dezelfde vier stappen bij elke webshop. Elke stap levert iets op voordat de volgende begint.</p><ul class="steps-detail">{steps_html}</ul>
+<h3 data-reveal style="margin-top:32px">Zo leer ik jouw klanten kennen</h3><p class="lead" data-reveal style="max-width:66ch">Data laat zien wat bezoekers doen, maar niet waarom. Daarom onderzoek ik ook de mensen achter de cijfers. Alles wat ik leer, deel ik met je, ook voor marketing, inkoop of andere doelen.</p><div class="facts">{klant_html}</div>
+<p data-reveal><a href="/werkwijze/">Het hele proces, met een voorbeeldtraject →</a> · <a href="/onderzoek/">Alle onderzoeksmethoden →</a></p></section>
+<section class="who"><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Eén persoon, van onderzoek tot live</h2>
+<p class="lead" data-reveal style="max-width:66ch">Ik werk al elf jaar in de e-commerce. Ik begon met het bouwen van webshops, vooral in WooCommerce en Shopify, en richt me inmiddels volledig op onderzoek en conversie-optimalisatie. Dat bouwen komt nog steeds van pas: ik weet wat er technisch kan en wat een aanpassing kost.</p>
+<p class="lead" data-reveal style="max-width:66ch">Ik ben maar één man, dus je krijgt mij en geen junior. Daarom neem ik maximaal drie nieuwe webshops per maand aan en laat ik niets liggen. <a href="/over-ons/">Meer over mij →</a></p></div></div><div class="stats">{stats_html}</div></section>
+<section><h2 data-reveal>Dit is het werk dat je krijgt</h2><p class="lead" data-reveal style="max-width:66ch">Geen losse lijst met tips. Dit zijn echte stukken uit trajecten die ik heb gedaan: de funnel in kaart, de nulmeting, de benchmark en concrete ideeën per knelpunt. Dit is wat ik allemaal doe, hoeveel werk het is, en wat jij er dus aan hebt.</p><div class="gallery">{gallery}</div></section>
+<section><h2 data-reveal>De gratis quickscan: een eerste blik in de blackbox</h2><p class="lead" data-reveal style="max-width:66ch">In de quickscan doe ik een eerste klantflow- en funnelcheck. Ik controleer of alle relevante informatie op het juiste moment getoond wordt, of de nodige vertrouwenssignalen naar voren komen en meer. In Figma breng ik de hele funnel in kaart en plak ik notities op de plekken waar de site volgens mij beter kan, zoals in het voorbeeld hierboven. Ik werk met een vast format voor een heuristische analyse, zodat de beoordeling objectief blijft.</p>
 <p class="lead" data-reveal style="max-width:66ch">Het duurt ongeveer 4 tot 5 werkdagen. Daarna bespreken we in een half uur de gevonden punten en de thema’s die verder onderzoek verdienen. Je kunt er dan zelf mee aan de slag, of we bepalen samen hoe ik verder kan helpen.</p>
 <p class="lead" data-reveal style="max-width:66ch">De scan is een eerste blik, geen verbeterlijst die omzet garandeert. Je zit nergens aan vast.</p>
 <p><a class="btn" href="#afspraak">Plan je gratis quickscan</a></p></section>
-<section><h2 data-reveal>Hoe dat er in de praktijk uitziet</h2>
-<div class="facts"><div data-reveal style="--d:0"><h3>Ecodor · ruim 2 jaar samen</h3><p>We zetten de site op een nieuw WooCommerce-fundament en richtten de volledige data-stack in: Google Analytics, Microsoft Clarity en andere tools. Daarna volgden periodieke funnelbreakdowns en klantenenquêtes. Inmiddels draaiden we 25 tests, met een aantal serieuze successen. Door het onderzoek weten we wat er onder de klanten speelt en hoe we effectief met hen communiceren. Zo konden we de marketing opschalen en worden bezoekers op de site goed ontvangen. De omzet van de eigen webshop staat op 7,7× die van 2024; een deel van die groei komt uit de nieuwe webshop en rendabelere marketing. <a href="/cases/ecodor/">De hele case →</a></p></div>
-<div data-reveal style="--d:1"><h3>Bidet.nl · ruim 4 jaar samen</h3><p>Door onderzoek naar klantvragen, reviews, telefoongesprekken en gesprekken met medewerkers weten we wat er onder de bezoekers speelt, welke afwegingen ze maken en waar twijfels ontstaan. Daardoor nemen we twijfels weg, tonen we de juiste informatie op het juiste moment en winnen we het vertrouwen van klanten bij een grote aanschaf online. De verkopen staan op 11× die van 2022; een deel van die groei komt van een groeiende markt en een groter assortiment. <a href="/cases/bidet/">De hele case →</a></p></div>
-<div data-reveal style="--d:2"><h3>Schuurman Dier &amp; Hengelsport · sinds september 2026</h3><p>De eerste analyse liet zien dat de site de meeste omzet haalde uit dierenvoeding, terwijl de structuur, de homepage en het menu daar nauwelijks op stuurden. Daarna deden we diepgaand onderzoek naar de motivaties van bezoekers, vooral met enquêtes. Er kwamen een paar thema’s van groot belang uit, en een aantal sterke tests leverde direct omzet op: 3 van de 5 afgeronde tests wonnen, een klein aantal dus. Het experimentprogramma loopt nog door. <a href="/cases/schuurman/">De hele case →</a></p></div></div></section>
+<section><h2 data-reveal>Wat het heeft opgeleverd</h2>
+<article class="case-row" data-reveal><div class="case-text"><h3>Ecodor · ruim 2 jaar samen</h3><p>We zetten de site op een nieuw WooCommerce-fundament en richtten de volledige data-stack in: Google Analytics, Microsoft Clarity en andere tools. Daarna volgden periodieke funnelbreakdowns en klantenenquêtes. We draaiden 25 tests, met een aantal serieuze successen. Door het onderzoek weten we wat er onder de klanten speelt en hoe we effectief met hen communiceren. Zo konden we de marketing opschalen en worden bezoekers op de site goed ontvangen.</p><p class="note">Een deel van de groei komt uit de nieuwe webshop en rendabelere marketing.</p><p><a href="/cases/ecodor/">De hele case →</a></p></div><div class="case-vis"><p class="vis-title">Omzet ten opzichte van 2024 (jaarbasis)</p><div class="bars">{ecodor_bars}</div><div class="chips"><div><b>25</b><span>tests gedraaid</span></div><div><b>79–82%</b><span>van de omzet via mobiel</span></div></div></div></article>
+<article class="case-row" data-reveal><div class="case-text"><h3>Bidet.nl · ruim 4 jaar samen</h3><p>Door onderzoek naar klantvragen, reviews, telefoongesprekken en gesprekken met medewerkers weten we wat er onder de bezoekers speelt, welke afwegingen ze maken en waar twijfels ontstaan. Daardoor nemen we twijfels weg, tonen we de juiste informatie op het juiste moment en winnen we het vertrouwen van klanten bij een grote aanschaf online.</p><p class="note">Een deel van de groei komt van een groeiende markt en een groter assortiment.</p><p><a href="/cases/bidet/">De hele case →</a></p></div><div class="case-vis"><p class="vis-title">Omzet ten opzichte van 2022</p><div class="bars">{bidet_bars}</div><div class="ba"><img src="/assets/img/cases/bidet-home-2022.jpg" alt="Homepage van Bidet.nl in 2022" width="300" height="400" loading="lazy"><img src="/assets/img/cases/bidet-home-2026.jpg" alt="Homepage van Bidet.nl in 2026" width="300" height="400" loading="lazy"><span>Homepage 2022</span><span>Homepage 2026</span></div></div></article>
+<article class="case-row" data-reveal><div class="case-text"><h3>Schuurman Dier &amp; Hengelsport · sinds september 2026</h3><p>De eerste analyse liet zien dat de site de meeste omzet haalde uit dierenvoeding, terwijl de structuur, de homepage en het menu daar nauwelijks op stuurden. Daarna deden we diepgaand onderzoek naar de motivaties van bezoekers, vooral met enquêtes. Er kwamen een paar thema’s van groot belang uit, en een aantal sterke tests leverde direct omzet op. Het experimentprogramma loopt nog door.</p><p class="note">Zes afgeronde tests is nog een klein aantal.</p><p><a href="/cases/schuurman/">De hele case →</a></p></div><div class="case-vis"><p class="vis-title">Afgeronde tests</p><div class="squares">{squares}</div><p class="legend"><i class="win"></i> winnaar (3) <i class="no"></i> geen winnaar (3)</p><div class="chips"><div><b>+49,9%</b><span>omzet per bezoeker met de nieuwe homepage</span></div><div><b>70%</b><span>van de productpagina-bezoekers voegt niets toe aan de winkelwagen</span></div></div></div></article>
+<p data-reveal><a class="btn" href="/cases/">Bekijk alle cases</a></p></section>
 {build_testimonials()}
 <section><h2 data-reveal>Wat het kost</h2><div class="facts"><div data-reveal style="--d:0"><h3>CRO Kickstart</h3><p>{eur_nl(PRIJS["kickstart"])} per maand, vier maanden. Voor shops met minder dan 500 bestellingen per maand.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>{eur_nl(PRIJS["start"])} per maand. Voor 500 tot 2.000 bestellingen per maand.</p></div><div data-reveal style="--d:2"><h3>Groei</h3><p>{eur_nl(PRIJS["groei"])} per maand. Voor 2.000 bestellingen per maand of meer.</p></div></div>
 <p class="lead" data-reveal style="max-width:66ch;margin-top:1.5rem">{garantie} <a href="/prijzen/">Alle prijzen en wat erbij zit →</a></p></section>
@@ -2316,11 +2368,7 @@ def build_landing():
     return page(
         "Gratis quickscan voor je webshop",
         "Je webshop is een blackbox. Ik breng in kaart wat er tussen bezoeker en bestelling gebeurt en maak er een plan van. Start met een gratis quickscan.",
-        "/gratis-quickscan/",
-        body,
-        noindex=True,
-        landing=True,
-    )
+        "/gratis-quickscan/", body, noindex=True, landing=True)
 
 
 PRIJZEN_ALLE = [
