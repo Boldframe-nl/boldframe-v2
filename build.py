@@ -2453,6 +2453,13 @@ def build_landing():
 {build_testimonials()}
 <section><h2 data-reveal>Wat het kost</h2><p class="lead" data-reveal style="max-width:66ch">Het aantal bestellingen per maand bepaalt welk niveau past, omdat dat bepaalt welk effect we betrouwbaar kunnen meten. Onder 500 bestellingen kies je de CRO Kickstart.</p>{u_niveau}<div class="tiers">{tiers}</div>{u_uren}
 <p class="lead" data-reveal style="max-width:66ch;margin-top:1.5rem">{garantie} <a href="/prijzen/">Alle prijzen en wat erbij zit →</a></p></section>
+<section><h2 data-reveal>Verdient het zich terug?</h2><p class="lead" data-reveal style="max-width:66ch">Vul je eigen cijfers in en zie hoeveel extra marge een niveau nodig heeft om zichzelf terug te verdienen. Dat is een rekensom, geen belofte. <a href="/prijzen/#rekenhulp">Zo reken je het zelf uit →</a></p>
+<div class="tool" id="prijs-tool"><h4>Tool: verdient een programma zich terug?</h4><p class="tdesc">De beginwaarden zijn een voorbeeld, geen klantdata.</p>
+<label for="prijs-ord">Bestellingen per maand</label><input type="number" id="prijs-ord" min="0" value="1200">
+<label for="prijs-aov">Gemiddelde bestelwaarde (€)</label><input type="number" id="prijs-aov" min="0" value="80">
+<label for="prijs-marge">Brutomarge (%)</label><input type="number" id="prijs-marge" min="1" max="100" value="40">
+<label for="prijs-pak">Niveau</label><select id="prijs-pak"><option value="{PRIJS["start"]}">Start ({eur_nl(PRIJS["start"])} per maand)</option><option value="{PRIJS["groei"]}" selected>Groei ({eur_nl(PRIJS["groei"])} per maand)</option><option value="{PRIJS["partner"]}">Partner ({eur_nl(PRIJS["partner"])} per maand, vier maanden)</option></select>
+<div class="tool-out" id="prijs-out" aria-live="polite"></div></div></section>
 <section><h2 data-reveal>Voor wie dit is</h2><p class="lead" data-reveal style="max-width:66ch">Voor webshops vanaf 500 bestellingen per maand. Daaronder is de CRO Kickstart de eerlijke keuze. Ik neem maximaal 3 nieuwe shops per maand aan, zodat ik er echt in kan duiken.</p></section>
 <section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>
 <section id="afspraak" class="wrap"><h2>Plan je gratis quickscan</h2>
@@ -2696,7 +2703,7 @@ def build_prijzen():
 </div>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Lees dit voorzichtig. Het zijn uitslagen binnen de test, vaak met een zekerheid van 90 tot 95%, en het effect van een winnaar kan in de praktijk lager uitvallen. Een winnaar bij de ene shop kan bij de andere verliezen. Daarom gaat de rekenhulp uit van slechts +3% per winnaar, en beloven we geen stijging. <a href="/cases/ecodor/">Bekijk alle uitslagen in de Ecodor-case</a>.</p></section>
 {mascot('peek','Ik heb er een goed gevoel bij.',hippo=True,side='left')}
-<section><h2 data-reveal>Verdient het zich terug?</h2><p class="lead" data-reveal style="max-width:66ch">Vul je eigen cijfers in en zie hoeveel extra marge een niveau nodig heeft om zichzelf terug te verdienen. Dat is een rekensom, geen belofte. Onder de rekenhulp staan de formules, zodat je het ook zelf kunt narekenen.</p>
+<section id="rekenhulp"><h2 data-reveal>Verdient het zich terug?</h2><p class="lead" data-reveal style="max-width:66ch">Vul je eigen cijfers in en zie hoeveel extra marge een niveau nodig heeft om zichzelf terug te verdienen. Dat is een rekensom, geen belofte. Onder de rekenhulp staan de formules, zodat je het ook zelf kunt narekenen.</p>
 <div class="tool" id="prijs-tool"><h4>Tool: verdient een programma zich terug?</h4><p class="tdesc">De beginwaarden zijn een voorbeeld, geen klantdata.</p>
 <label for="prijs-ord">Bestellingen per maand</label><input type="number" id="prijs-ord" min="0" value="1200">
 <label for="prijs-aov">Gemiddelde bestelwaarde (€)</label><input type="number" id="prijs-aov" min="0" value="80">
