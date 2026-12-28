@@ -876,8 +876,8 @@ INSIGHTS = {
         "title": "Conversie-optimalisatiebureau kiezen: 7 vragen die je moet stellen",
         "seo_title": "Conversie-optimalisatiebureau kiezen: 7 vragen + checklist",
         "seo_desc": "Zeven vragen die je een CRO-bureau of freelancer stelt voordat je kiest, met rode vlaggen en een checklist met score. Van een CRO-freelancer die zelf onder dezelfde vragen valt.",
-        "date": "2027-01-11",
-        "publish": "2027-01-11",
+        "date": "2026-12-28",
+        "publish": "2026-12-28",
         "dek": "Je weet wat je wilt: meer omzet. Hoe je een partij kiest die je webshop echt verbetert, is lastiger. Zeven vragen, een paar rode vlaggen en een checklist met score. Dezelfde vragen gelden voor mij.",
         "body": [
             "Voor shopeigenaren is vaak één ding helemaal duidelijk, glashelder zelfs: ze willen meer bestellingen, meer omzet en hogere marges, en het marketingbudget moet zoveel mogelijk opleveren. Hoe ze daar komen is een tweede, en dat is veel lastiger.",
