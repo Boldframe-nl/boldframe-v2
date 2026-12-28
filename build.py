@@ -947,6 +947,8 @@ INSIGHTS = {
     },
     "hoeveel-verkeer-om-te-testen": {
         "title": "Hoeveel verkeer heb je nodig om te testen?",
+        "seo_title": "Hoeveel verkeer heb je nodig voor een A/B-test? Met rekentool",
+        "seo_desc": "Hoeveel verkeer heb je nodig om te testen? Als vuistregel zo’n 500 conversies per maand. Reken uit hoe lang een A/B-test bij jouw webshop duurt.",
         "date": "2026-10-05",
         "dek": "Als vuistregel heb je minimaal zo\u2019n 500 meetbare conversies per maand nodig om snel te kunnen testen. Heb je minder, dan zijn er slimme alternatieven. Reken het hieronder uit voor jouw shop.",
         "body": [
@@ -1032,6 +1034,8 @@ INSIGHTS = {
     },
     "heatmaps-webshop-funnel-breakdown": {
         "title": "Heatmaps voor webshops: zo gebruik je ze in een funnel breakdown",
+        "seo_title": "Heatmaps voor webshops: zo gebruik je ze in een funnel breakdown",
+        "seo_desc": "Heatmaps laten zien wat bezoekers doen, niet waarom. Zo gebruik je ze in een funnel breakdown van je webshop, met gratis tools als Microsoft Clarity en een checklist.",
         "date": "2026-11-28",
         "dek": "Heatmaps laten zien wat bezoekers doen, niet waarom. Zo zetten we ze in voor webshops: naast elkaar als klantreis, met thema’s en als onderbouwing voor hypotheses.",
         "body": [
@@ -1113,7 +1117,7 @@ INSIGHTS = {
     "confirmation-bias-ab-testen": {
         "title": "Confirmation bias bij A/B-testen: probeer je eigen idee te ontkrachten",
         "seo_title": "Confirmation bias bij A/B-testen: zo ontkracht je je eigen idee",
-        "seo_desc": "Een A/B-test viel tegen en de eerste reactie was zoeken naar een fout. Over confirmation bias bij A/B-testen en hoe je je eigen idee probeert te ontkrachten.",
+        "seo_desc": "Een A/B-test viel tegen en de eerste reactie was zoeken naar een fout. Zo herken je confirmation bias bij A/B-testen en ontkracht je je eigen idee, met een checklist.",
         "date": "2026-11-02",
         "dek": "We willen graag dat onze ideeën werken, en lezen data het liefst zo dat ze dat bevestigen. Een eerlijk verhaal over de Ecodor-test, en hoe je jezelf tegen je eigen vooroordeel beschermt.",
         "body": [
@@ -1240,8 +1244,8 @@ INSIGHTS = {
     },
     "conversie-optimalisatie-audit": {
         "title": "Wat zit er in een conversie-optimalisatie audit?",
-        "seo_title": "Conversie-optimalisatie audit: wat zit erin? Met voorbeeld",
-        "seo_desc": "Wat zit er in een conversie-optimalisatie audit? Nulmeting, klantonderzoek en een geprioriteerde lijst, met voorbeeld. Bij ons altijd onderdeel van een traject.",
+        "seo_title": "Conversie-optimalisatie audit: wat zit erin? Voorbeeld + checklist",
+        "seo_desc": "Wat zit er in een CRO-audit? Nulmeting, klantonderzoek en een geprioriteerde lijst, met een voorbeeld en een checklist om je webshop zelf te scoren.",
         "date": "2026-10-23",
         "updated": "2026-12-11",
         "dek": "Wat zit er in een CRO-audit (conversie-optimalisatie audit)? Een nulmeting, onderzoek naar je klanten en een geprioriteerde lijst, met een voorbeeld, wat we van je nodig hebben en voor wie het wel en niet past.",
@@ -1513,10 +1517,10 @@ INSIGHTS = {
     },
     "wat-kost-conversie-optimalisatie": {
         "title": "Wat kost conversie-optimalisatie voor een webshop?",
-        "seo_title": "Wat kost conversie-optimalisatie? Prijzen vanaf €1.250 per maand",
-        "seo_desc": "Wat kost conversie-optimalisatie? Een gespecialiseerd bureau start in onze ervaring vanaf €1.500 per maand. Bij Boldframe vanaf €1.250, met open prijzen.",
+        "seo_title": "Wat kost conversie-optimalisatie? Vanaf €850 per maand",
+        "seo_desc": "Wat kost een conversie-optimalisatiebureau? Gespecialiseerde bureaus starten in onze ervaring rond €1.500 per maand. Bij Boldframe vanaf €850, met open prijzen.",
         "date": "2026-12-07",
-        "dek": "De kosten van conversie-optimalisatie hangen vooral af van je aantal bestellingen. In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 per maand. Bij Boldframe begint het vanaf \u20ac1.250 per maand.",
+        "dek": "De kosten van conversie-optimalisatie hangen vooral af van je aantal bestellingen. In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 per maand. Bij Boldframe begint het vanaf \u20ac850 per maand (CRO Kickstart, zonder A/B-tests). Een testprogramma start vanaf \u20ac1.250 per maand.",
         "body": [
             "## Wat kost conversie-optimalisatie?",
             "De kosten voor conversie-optimalisatie lopen behoorlijk uiteen en hangen af van een aantal factoren, namelijk hoeveel bestellingen je binnenkrijgt, het aantal bezoekers en meer. Laat je het doen door een goed gespecialiseerd bureau, dan start het in onze ervaring meestal vanaf zo\u2019n \u20ac1.500 tot \u20ac2.000 per maand. Andere partijen noemen hogere bedragen: <a href='https://searchlab.nl/kosten/wat-kost-conversie-optimalisatie' rel='noopener nofollow'>Searchlab</a> rekent voor CRO-bureaus op \u20ac2.500 tot \u20ac10.000+ per maand.",
