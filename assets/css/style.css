@@ -662,3 +662,9 @@ ul.ticks.no li::before{content:"×";border:0;transform:none;width:auto;height:au
 .gallery.g3 figure:first-child{grid-column:auto;max-width:none}
 @media(max-width:760px){.qs-get{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.qs-n circle,.qs-n text{animation:none}}
+
+/* Meer lezen-link onder de insightlijst op de homepage: kleiner en anders dan de artikelrijen */
+.insight-list .row.more{padding:14px 4px;justify-content:flex-start;gap:10px;align-items:center}
+.insight-list .row.more h3{font-size:16px;font-weight:700;font-stretch:100%;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.insight-list .row.more span{color:var(--blue);font-weight:800;transition:transform .2s ease}
+.insight-list .row.more:hover span{transform:translateX(4px)}

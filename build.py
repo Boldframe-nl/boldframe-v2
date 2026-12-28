@@ -2202,7 +2202,8 @@ def build_insights_index():
         badges = "".join(f'<em class="badge{" badge-main" if k == main else ""}">{THEMA_LABEL[k]}</em>' for k in [main] + extra)
         badges += f'<em class="badge badge-tool">{tool_label(x.get("tool", ""))}</em>'
         return f'<li data-reveal style="--d:{i}" data-thema="{keys}"><a class="row" href="/insights/{slug}/"><div class="rt"><h3>{x["title"]}</h3><div class="badges">{badges}</div></div><span>{fmt_date(x["date"])}</span></a></li>'
-    rows = "".join(row(i, slug) for i, slug in enumerate(LIVE_ORDER))
+    by_date = sorted(LIVE_ORDER, key=lambda sl: INSIGHTS[sl]["date"], reverse=True)  # nieuwste bovenaan
+    rows = "".join(row(i, slug) for i, slug in enumerate(by_date))
     used = {k for slug in LIVE_ORDER for k in [INSIGHT_THEMA.get(slug, ("praktijk", []))[0]] + INSIGHT_THEMA.get(slug, ("praktijk", []))[1]}
     chips = '<button type="button" class="chip is-on" data-f="all">Alles</button>' + "".join(f'<button type="button" class="chip" data-f="{k}">{v}</button>' for k, v in THEMAS if k in used)
     start = " · ".join(f'<a href="/insights/{s}/">{INSIGHTS[s]["title"]}</a>' for s in BEGIN_HIER if s in LIVE_ORDER)
@@ -2247,7 +2248,7 @@ def build_home():
     insight_rows = "".join(
         f'<li data-reveal style="--d:{i}"><a class="row" href="/insights/{slug}/"><h3>{INSIGHTS[slug]["title"]}</h3><span>{fmt_date(INSIGHTS[slug]["date"])}</span></a></li>'
         for i, slug in enumerate(home_insights)
-    ) + f'<li data-reveal style="--d:7"><a class="row" href="/insights/"><h3>Meer lezen: alle insights</h3><span>→</span></a></li>'
+    ) + f'<li class="more-li" data-reveal style="--d:7"><a class="row more" href="/insights/"><h3>Meer lezen: alle insights</h3><span>→</span></a></li>'
     body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Ik help Shopify- en WooCommerce-webshops aan meer omzet uit het verkeer dat je al hebt.</p><ul class="hero-list"><li>Onderzoek naar jouw klanten</li><li>Verbeteringen die ik zelf doorvoer</li><li>A/B-tests bij genoeg bestellingen</li></ul><a class="btn" href="#afspraak">Plan je gratis quickscan</a><p class="hero-sub"><a href="/werkwijze/">Bekijk onze werkwijze →</a></p></header>
 {build_logo_wall()}
 {mascots.thumbs()}
