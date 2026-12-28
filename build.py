@@ -699,10 +699,10 @@ TESTIMONIALS = [
 
 
 def build_offer(id_attr=' id="scan"'):
-    return f'''<section{id_attr}><h2 data-reveal>Claim jouw gratis website scan</h2><p class="lead" data-reveal>Je krijgt twee dingen die je direct kunt gebruiken, ook als je daarna niet met mij verder wilt.</p>
+    return f'''<section{id_attr}><h2 data-reveal>Plan je gratis quickscan</h2><p class="lead" data-reveal>Een eerste blik op je webshop, klaar in ongeveer 4 tot 5 werkdagen. Geen verbeterlijst die omzet garandeert, en je zit nergens aan vast.</p>
 <div class="offer">
-<div data-reveal style="--d:0"><span class="tag">Onderdeel 1</span><h3>Volledige website conversiescan</h3><p>Ik bezoek je webshop en analyseer waar je conversie-lekken zitten. Geen vaag rapport, maar directe actiepunten waar je zelf mee aan de slag kunt.</p></div>
-<div data-reveal style="--d:1"><span class="tag">Onderdeel 2</span><h3>Het ‘Van Gokken naar Groeien’ Playbook (PDF)</h3><ul><li>Mijn volledige stappenplan bij de onboarding van nieuwe klanten</li><li>Mijn Figma-template voor funnelbreakdowns</li><li>Een lijst met 20 van mijn favoriete A/B-tests voor shops in jouw branche</li></ul></div>
+<div data-reveal style="--d:0"><span class="tag">Onderdeel 1</span><h3>Klantflow- en funnelcheck</h3><p>Ik controleer of alle relevante informatie op het juiste moment getoond wordt en of de nodige vertrouwenssignalen naar voren komen. In Figma breng ik de hele funnel in kaart en plak ik notities op de plekken waar de site beter kan, volgens een vast format voor een heuristische analyse.</p></div>
+<div data-reveal style="--d:1"><span class="tag">Onderdeel 2</span><h3>Gesprek van een half uur</h3><p>We bespreken de bevindingen en de thema’s die verder onderzoek verdienen. Daarna kun je zelf aan de slag, of we bepalen samen hoe ik kan helpen.</p></div>
 </div></section>'''
 
 
@@ -1231,13 +1231,13 @@ INSIGHTS = {
             "## Wat levert een audit op?",
             "Geen dik rapport dat je zelf moet uitvoeren, maar een nulmeting, bevindingen die onderbouwd zijn met data en klantonderzoek, en een geprioriteerd plan dat we samen met jou doorvoeren. Alle inzichten en resultaten blijven van jou, en we dragen ze netjes over als de samenwerking stopt. Heb je te weinig verkeer om te testen, dan blijft dit evengoed waardevol: dan voeren we de verbeteringen door op basis van onderzoek en best practices, zoals bij Bidet.nl (omzet 11 keer zo hoog als in 2022, mede door een groeiende markt en een breder assortiment) en Petite Zara (ruim 50% meer conversie, zonder extra advertentiebudget). Hoeveel verkeer je nodig hebt om te testen lees je in <a href='/insights/hoeveel-verkeer-om-te-testen/'>dit artikel</a>. De bijbehorende cases staan bij <a href='/cases/petite-zara/'>Petite Zara</a> en <a href='/cases/bidet/'>Bidet.nl</a>.",
             "## Audit, scan of UX-audit?",
-            "De gratis website scan geeft je een eerste indruk van wat er speelt. De <a href='/onderzoek/7e-scan/'>7E-scan</a> is een heuristische analyse met concurrentievergelijking, waarvoor je gratis een sjabloon kunt downloaden om zelf te scoren. Een UX-audit beoordeelt gebruiksgemak. Een CRO-audit gebruikt dat ook, maar voegt een nulmeting, data, klantonderzoek en prioritering toe.",
+            "De gratis quickscan geeft je een eerste indruk van wat er speelt. De <a href='/onderzoek/7e-scan/'>7E-scan</a> is een heuristische analyse met concurrentievergelijking, waarvoor je gratis een sjabloon kunt downloaden om zelf te scoren. Een UX-audit beoordeelt gebruiksgemak. Een CRO-audit gebruikt dat ook, maar voegt een nulmeting, data, klantonderzoek en prioritering toe.",
         ],
         "steps": [],
         "tool": "checklist",
         "faq": [
             ("Wat is een conversie-optimalisatie audit?", "Een onderzoek naar waar bezoekers van je webshop afhaken en waarom, met een geprioriteerde lijst met verbeteringen als uitkomst. Het combineert een nulmeting, gedragsdata, een heuristische analyse en klantonderzoek."),
-            ("Wat kost een CRO-audit?", "Wij doen geen losse audits. De audit zit in de samenwerking: de CRO Kickstart kost vanaf " + eur_nl(PRIJS["kickstart"]) + " per maand en Start vanaf " + eur_nl(PRIJS["start"]) + " per maand. Je kunt beginnen met een gratis website scan."),
+            ("Wat kost een CRO-audit?", "Wij doen geen losse audits. De audit zit in de samenwerking: de CRO Kickstart kost vanaf " + eur_nl(PRIJS["kickstart"]) + " per maand en Start vanaf " + eur_nl(PRIJS["start"]) + " per maand. Je kunt beginnen met een gratis quickscan."),
             ("Kan ik alleen een audit laten doen?", "Nee. Een lijst die je daarna zelf moet uitvoeren, leveren we niet. Wij doen het onderzoek, de audit en het doorvoeren van de verbeteringen op je website, als onderdeel van een samenwerking."),
             ("Wat heb ik nodig voor een audit?", "Toegang tot de data die je al hebt, zoals Google Analytics, je webshopplatform, heatmaps, chatberichten, e-mails en reviews. Is die data verzameld en klopt die, dan kunnen we sneller starten. Ontbreekt er iets, dan zetten we de meting op."),
             ("Heb ik een audit nodig als ik te weinig verkeer heb om te A/B-testen?", "Ja, juist dan. Zonder testmogelijkheid is een goede onderbouwing nog belangrijker. We baseren de aanpassingen dan op data, klantonderzoek en best practices, en volgen daarna de omzet."),
@@ -1498,7 +1498,7 @@ INSIGHTS = {
         "tool": "",
         "faq": [
             ("Wat kost conversie-optimalisatie per maand?", "In onze ervaring start een gespecialiseerd bureau vanaf zo\u2019n \u20ac1.500 tot \u20ac2.000 per maand. Bij Boldframe begint een testprogramma vanaf \u20ac1.250 per maand voor shops met 500 tot 2.000 bestellingen per maand."),
-            ("Wat kost een CRO-audit?", "Dat hangt af van de omvang van je webshop en de hoeveelheid data die er al is. Je kunt starten met een gratis website scan; daarna bepalen we samen welke diepgang past."),
+            ("Wat kost een CRO-audit?", "Dat hangt af van de omvang van je webshop en de hoeveelheid data die er al is. Je kunt starten met een gratis quickscan; daarna bepalen we samen welke diepgang past."),
             ("Is conversie-optimalisatie maandelijks opzegbaar?", "Bij Boldframe zijn Start en Groei maandelijks opzegbaar. Het Partner-traject duurt vier maanden."),
             ("Hoeveel bestellingen heb ik nodig?", "Voor een betrouwbaar testprogramma raden we minimaal 500 bestellingen per maand aan. Heb je er minder, dan werken we met de CRO Kickstart: onderzoek en verbeteringen zonder tests, en we helpen je groeien naar het punt waarop testen zin heeft."),
             ("Wat kost een freelance CRO-specialist?", "<a href='https://searchlab.nl/kosten/wat-kost-conversie-optimalisatie' rel='noopener nofollow'>Searchlab</a> noemt \u20ac1.000 tot \u20ac4.000 per maand. Bij een uurtarief zonder maximum kunnen de kosten onverwacht hoog uitvallen, dus spreek vooraf een maximaal aantal uren af."),
@@ -1892,7 +1892,7 @@ def render_block(b, c):
         other = ""
         if b.get("other"):
             other = f' <a class="cta-other" href="{b["other"][0]}">{b["other"][1]}</a>'
-        return f'<section><div class="cta-band" data-reveal><h2>{b["h2"]}</h2><p class="lead">{b["lead"]}</p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a>{other}</div></section>'
+        return f'<section><div class="cta-band" data-reveal><h2>{b["h2"]}</h2><p class="lead">{b["lead"]}</p><a class="btn" href="#afspraak">Plan je gratis quickscan</a>{other}</div></section>'
     raise ValueError("onbekend blok: " + t)
 
 
@@ -2188,11 +2188,11 @@ def build_home():
         f'<li data-reveal style="--d:{i}"><a class="row" href="/insights/{slug}/"><h3>{INSIGHTS[slug]["title"]}</h3><span>{fmt_date(INSIGHTS[slug]["date"])}</span></a></li>'
         for i, slug in enumerate(LIVE_ORDER)
     )
-    body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Ik help Shopify- en WooCommerce-webshops aan meer omzet uit het verkeer dat je al hebt.</p><ul class="hero-list"><li>Onderzoek naar jouw klanten</li><li>Verbeteringen die ik zelf doorvoer</li><li>A/B-tests bij genoeg bestellingen</li></ul><a class="btn" href="#afspraak">Claim jouw gratis website scan</a><p class="hero-sub"><a href="/werkwijze/">Bekijk onze werkwijze →</a></p></header>
+    body = f'''<header class="hero hero-home">{HERO_ART_BIG}<h1>Van kliks naar klanten.</h1><p>Ik help Shopify- en WooCommerce-webshops aan meer omzet uit het verkeer dat je al hebt.</p><ul class="hero-list"><li>Onderzoek naar jouw klanten</li><li>Verbeteringen die ik zelf doorvoer</li><li>A/B-tests bij genoeg bestellingen</li></ul><a class="btn" href="#afspraak">Plan je gratis quickscan</a><p class="hero-sub"><a href="/werkwijze/">Bekijk onze werkwijze →</a></p></header>
 {build_logo_wall()}
 {mascots.thumbs()}
 <section class="who"><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Wie werkt er aan jouw webshop?</h2>
-<p class="lead" data-reveal style="max-width:66ch">Ik, Roy. Eén man, geen afdeling: dat is meteen mijn beperking en jouw voordeel, want je krijgt mij en geen junior. Ik werk al elf jaar in e-commerce, begon als webshopbouwer en richt me nu volledig op onderzoek en conversie-optimalisatie. Ik neem maximaal drie nieuwe webshops per maand aan en zeg dus vaker nee dan een bureau, zodat er altijd tijd is voor jouw project. Alle inzichten en testresultaten blijven van jou. <a href="/over-ons/">Meer over mij →</a></p></div></div></section>
+<p class="lead" data-reveal style="max-width:66ch">Ik, Roy. Ik werk al elf jaar in e-commerce, begon als webshopbouwer en richt me nu volledig op onderzoek en conversie-optimalisatie. Ik neem maximaal drie nieuwe webshops per maand aan en zeg dus vaker nee dan een bureau, zodat er altijd tijd is voor jouw project. Alle inzichten en testresultaten blijven van jou. <a href="/over-ons/">Meer over mij →</a></p></div></div></section>
 <section><h2 data-reveal>Cases</h2><p class="lead" data-reveal>Open een case om te zien wat we testten, waarom, en wat het opleverde. <a href="/cases/">Alle cases →</a></p><ul class="list">{case_rows}</ul></section>
 {build_testimonials()}
 {build_branches_section()}
@@ -2258,8 +2258,8 @@ def build_diensten():
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in DIENSTEN_FAQ)
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Conversie-optimalisatie, geen giswerk.</h1><p>Je advertenties trekken bezoekers, maar als je landingspagina's en checkout ze niet vasthouden, betaal je voor verkeer dat nooit klant wordt. Wij herstellen die correlatie tussen advertentie en landingspagina met data-gedreven A/B-tests.</p></header>
 <section><h2 data-reveal>Het Webshop Groei-Traject</h2><p class="lead" data-reveal>Meer rendement uit de bezoekers die je al hebt. Een hoge klikfrequentie is waardeloos als je checkout de verkoop blokkeert. Daarom onderzoeken we wat bezoekers echt tegenhoudt en meten we het effect van elke aanpassing met A/B-tests.</p>
-<div class="facts"><div data-reveal style="--d:0"><h3>Aanpak</h3><p>Onderzoek, A/B-tests en implementatie in één traject.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>Gratis website scan binnen 48 uur.</p></div><div data-reveal style="--d:2"><h3>Capaciteit</h3><p>Maximaal 3 nieuwe shops per maand, voor diepgang per klant.</p></div></div>
-<p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></p></section>
+<div class="facts"><div data-reveal style="--d:0"><h3>Aanpak</h3><p>Onderzoek, A/B-tests en implementatie in één traject.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>Gratis quickscan in 4 tot 5 werkdagen.</p></div><div data-reveal style="--d:2"><h3>Capaciteit</h3><p>Maximaal 3 nieuwe shops per maand, voor diepgang per klant.</p></div></div>
+<p><a class="btn" href="#afspraak">Plan je gratis quickscan</a></p></section>
 {build_branches_section(id_attr="")}
 <section><h2 data-reveal>Voor wie dit werkt</h2><p class="lead" data-reveal style="max-width:66ch">Wij werken met een doorlopend testprogramma: geen losse optimalisaties, maar een reeks onderbouwde experimenten die samen een strategie vormen. Dat werkt voor webshops met genoeg verkeer om betrouwbaar te testen, en die bereid zijn te leren van elke uitkomst, ook als een test verliest.</p>
 <p class="lead" data-reveal style="max-width:66ch">Conversie-optimalisatie (CRO) is voor ons meer dan het verhogen van een conversieratio. We sturen op omzet, op de juiste boodschap richting klanten en op een roadmap met doelen en metrics. <a href="/insights/cro-is-meer-dan-conversieratio/">Lees waarom CRO meer is dan conversieratio →</a></p></section>
@@ -2710,7 +2710,7 @@ def build_werkwijze():
 <section><h2 data-reveal>Hoe we prioriteren</h2><p class="lead" data-reveal>Met meerdere knelpunten tegelijk is de vraag niet wát we testen, maar in welke volgorde. We wegen elke hypothese op drie punten.</p>
 <div class="facts">{priority_html}</div>{u_prio}{mascots.ship()}</section>
 <section><h2 data-reveal>Wat je kunt verwachten</h2><p class="lead" data-reveal>Korte lijnen, geen dikke rapporten. Na elke afgeronde test krijg je een update met de uitkomst, de learning, en wat we daarna gaan testen — terug te zien in de testtijdlijn van je eigen <a href="/cases/">case</a>.</p>
-<p><a class="btn" href="#afspraak">Claim jouw gratis website scan</a></p></section>'''
+<p><a class="btn" href="#afspraak">Plan je gratis quickscan</a></p></section>'''
     return page(
         "Werkwijze",
         "Hoe een CRO-traject bij Boldframe werkt: onderzoek naar data én klanten, hypothese, A/B-test en implementatie, met prioritering op impact, zekerheid en inspanning.",
@@ -2729,8 +2729,8 @@ def build_over_ons():
 <div class="stats">{stats_html}</div>{mascots.juggle()}</section>
 <section><div class="about"><img class="about-photo" src="/assets/img/roy.jpg" alt="Roy van Hees, oprichter van Boldframe" width="190" height="190" data-reveal><div><h2 data-reveal>Roy van Hees</h2>
 <p class="lead" data-reveal style="max-width:66ch">Ik werk al elf jaar in de e-commerce. Ik begon met het bouwen van webshops, vooral in WooCommerce en Shopify, en richt me inmiddels volledig op onderzoek en conversie-optimalisatie. Dat bouwen komt nog steeds van pas: ik weet wat er technisch kan en wat een aanpassing kost.</p>
-<p class="lead" data-reveal style="max-width:66ch">Ik ben gek op het uitpluizen van data en van wat klanten zeggen, en op het maken van meetbare impact voor webshops. Ik ben maar één man. Dat is mijn beperking en jouw voordeel: je krijgt mij en geen junior. Daarom neem ik maximaal drie nieuwe webshops per maand aan en laat ik niets liggen.</p>
-<p class="lead" data-reveal style="max-width:66ch">Wat ik niet doe: een uplift beloven. Dat klinkt minder verkoopbaar dan een bureau dat een vaste stijging garandeert, maar het is de enige belofte die ik zeker kan nakomen. Ook lever ik geen losse lijst op die je daarna zelf moet uitvoeren. Ik werk in een samenwerking waarin ik het onderzoek doe, de audit uitvoer en de verbeteringen doorvoer.</p>
+<p class="lead" data-reveal style="max-width:66ch">Ik ben gek op het uitpluizen van data en van wat klanten zeggen, en op het maken van meetbare impact voor webshops. Ik neem maximaal drie nieuwe webshops per maand aan en laat niets liggen.</p>
+<p class="lead" data-reveal style="max-width:66ch">Een uplift beloof ik alleen waar ik hem ook kan meten. Bij Groei, en bij Start vanaf 1.000 bestellingen per maand, geef ik een <a href="/prijzen/#garantie">+5%-garantie</a>. Daaronder kan ik een effect niet betrouwbaar genoeg meten, en dan beloof ik ook niets. Ook lever ik geen losse lijst op die je daarna zelf moet uitvoeren. Ik werk in een samenwerking waarin ik het onderzoek doe, de audit uitvoer en de verbeteringen doorvoer.</p>
 <p class="lead" data-reveal style="max-width:66ch">Ik ben 28 en woon met mijn vrouw en twee zoontjes in Maassluis. <a href="mailto:roy@boldframe.nl">roy@boldframe.nl</a></p></div></div></section>
 {build_testimonials()}
 <section><h2 data-reveal>Hoe het traject eruitziet</h2><p class="lead" data-reveal style="max-width:66ch">Onderzoek, hypothese, test of doorvoeren, learning: dezelfde stappen bij elke shop. Bekijk een <a href="/werkwijze/#voorbeeldtraject">voorbeeldtraject</a> of kijk wat het heeft opgeleverd in de <a href="/cases/">cases</a>.</p>
