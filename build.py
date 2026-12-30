@@ -126,6 +126,7 @@ ICONS = {
     "baby": '<circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="11" r=".9" fill="currentColor"/><circle cx="15" cy="11" r=".9" fill="currentColor"/><path d="M9.5 15c1.4 1.2 3.6 1.2 5 0M12 3.5c0 1.5 1 2 2 2"/>',
     "bolt": '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
     "cart": '<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2.5l2.2 11h10.3L20 8H6.5"/>',
+    "link": '<path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/>',
     "heart": '<path d="M12 21s-7-4.35-9.5-8.5C1 9 2.5 5 6 5c2 0 3.5 1.2 4 2.3C10.5 6.2 12 5 14 5c3.5 0 5 4 3.5 7.5C19 16.65 12 21 12 21z"/>',
 }
 
@@ -2391,12 +2392,37 @@ VERHUIZEN_RESEARCH = [
     ("Foutmeldingen in de data", "Bezoekers komen op een foutpagina terecht als een uniek stuk is uitverkocht.", "Uitverkochte producten blijven online, met automatisch gekozen soortgelijke producten."),
     ("Concurrenten en wetenschappelijk onderzoek", "Bij dure, unieke stukken staan vertrouwen en een rustige, goed scanbare pagina centraal.", "Duidelijke specificaties, reviews en winkelinformatie in de koopflow, en tussenkoppen met kernwoorden."),
 ]
-VERHUIZEN_EXAMPLES = [
-    ("Ecodor: van OpenCart naar WooCommerce", "home", "Ecodor koos voor WooCommerce vanwege de meertaligheid: vanuit één CMS is de webshop in 19 talen en op evenveel domeinen beschikbaar. <a href='/cases/ecodor/'>Lees de case →</a>"),
-    ("De Gaafste Winkel: van WooCommerce naar een nieuw WooCommerce-thema", "palette", "Een frisse, gebruiksvriendelijke uitstraling en een betere mobiele ervaring, op basis van onderzoek naar de klanten van de shop. Dezelfde soort verhuizing deden we voor Drempelhulp en Hulpmiddelenspecialist."),
-    ("Spooq the Label: van WooCommerce naar Shopify", "hanger", "Spooq the Label is een fashion shop die vanuit één CMS zowel particuliere als zakelijke klanten wilde bedienen. Daarom kozen we voor Shopify en de ingebouwde B2B-functionaliteit."),
-    ("Charming Couture: van JouwWeb naar Shopify", "paw", "De site liep tegen de beperkingen van JouwWeb aan. Het was belangrijk om beter te meten wat advertentiecampagnes opleveren, de shop zelf eenvoudig te beheren en goed te koppelen met social media. Er is ook een atelier: in de toekomst kan een kassasysteem op locatie direct gekoppeld worden aan de voorraad van de webshop. De lancering is begin 2027."),
+VERHUIZEN_FROM = ["Lightspeed eCom", "CCV Shop", "JouwWeb", "Mijnwebwinkel", "Wix", "Squarespace", "OpenCart", "PrestaShop", "Gambio", "Oudere Magento"]
+VERHUIZEN_INTEGRATIONS = [("Boekhouding", "check"), ("Voorraadsysteem", "cart"), ("Verzending en pakketdiensten", "bolt"), ("Data-analysetools", "search")]
+VERHUIZEN_SHOPIFY = [
+    "Webshops waar blogberichten en losse pagina’s een klein deel zijn en het vooral om de producten draait",
+    "Goede integraties met social media",
+    "Makkelijk te onderhouden door je eigen personeel",
+    "Een AI-assistent voor kleine wijzigingen en eenvoudige verkoopanalyses",
+    "Mogelijk een volwaardig kassasysteem voor een fysieke winkel",
+    "Sterke B2B-functionaliteit, bijvoorbeeld een dealerkorting voor een selectie klanten",
 ]
+VERHUIZEN_WOO = [
+    "Webshops met veel custom functies",
+    "Veel blogberichten en pagina’s rond de webshop, dus een content-heavy website",
+    "Meertalig op meerdere domeinen vanuit één CMS",
+    "Volledige vrijheid in hoe de shop werkt en eruitziet",
+]
+VERHUIZEN_WOO_NOTE = "Goed om te weten: de leercurve is doorgaans iets groter en de technische eisen zijn hoger, omdat de shop op een server staat waarvoor jij verantwoordelijk bent. Wij ondersteunen daarbij en werken samen met hostingpartijen die je site in de lucht houden, de beveiliging monitoren en updates uitvoeren."
+VERHUIZEN_EXAMPLES = [
+    ("Ecodor", "ecodor.png", "OpenCart", "WooCommerce", "Ecodor koos voor WooCommerce vanwege de meertaligheid: vanuit één CMS is de webshop in 19 talen en op evenveel domeinen beschikbaar.", "/cases/ecodor/"),
+    ("De Gaafste Winkel", "de-gaafste-winkel.png", "WooCommerce", "WooCommerce, nieuw thema", "Een frisse, gebruiksvriendelijke uitstraling en een betere mobiele ervaring, op basis van onderzoek naar de klanten van de shop.", None),
+    ("Spooq the Label", "spooq.png", "WooCommerce", "Shopify", "Een fashion shop die vanuit één CMS zowel particuliere als zakelijke klanten wil bedienen. Daarom kozen we voor Shopify en de ingebouwde B2B-functionaliteit.", None),
+    ("Charming Couture", "charming-couture.png", "JouwWeb", "Shopify", "De site liep tegen de beperkingen van JouwWeb aan. Beter meten wat advertenties opleveren, makkelijk zelf beheren en goed koppelen met social media. Voor het atelier kan later een kassasysteem aan de voorraad worden gekoppeld. Lancering begin 2027.", None),
+]
+
+
+def verhuizen_logo(name, f):
+    if os.path.exists(os.path.join(ROOT, "assets/img/logos", f)):
+        return f'<img class="vlogo-img" src="/assets/img/logos/{f}" alt="{name}" loading="lazy">'
+    return ""
+
+
 VERHUIZEN_FAQ = [
     ("Verlies ik mijn Google-posities bij een verhuizing?", "We beschermen je posities door in de onderzoeksfase de nodige metingen te starten, exports te maken van je Google-rankings en de content die voor je ranking van belang is over te nemen op de nieuwe site. Waar nodig sturen we oude pagina’s door naar de nieuwe pagina’s."),
     ("Hoe lang is mijn webshop niet bereikbaar?", "De nieuwe shop bouwen we op de achtergrond, terwijl je huidige site live blijft. Bij de livegang is je webshop een paar minuten tot maximaal enkele uren niet bereikbaar. We kiezen samen een gunstig moment, zodat je de volgende dag gewoon gebruik kunt maken van de nieuwe site."),
@@ -2415,32 +2441,49 @@ def build_verhuizen():
         f'<div class="flow-row" data-reveal style="--d:{i}"><div><span class="flow-label">Wat we onderzochten</span><b>{a}</b></div><div><span class="flow-label">Wat we zagen</span><p>{b}</p></div><div><span class="flow-label">Wat het ontwerp doet</span><p>{c}</p></div></div>'
         for i, (a, b, c) in enumerate(VERHUIZEN_RESEARCH)
     )
-    ex_html = "".join(f'<div data-reveal style="--d:{i}">{icon(k)}<h3>{t}</h3><p>{d}</p></div>' for i, (t, k, d) in enumerate(VERHUIZEN_EXAMPLES))
-    faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in VERHUIZEN_FAQ)
-    body = f'''<header class="hero">{HERO_BG}<h1 class="case">Webshop verhuizen, op basis van onderzoek.</h1><p>Zit je webshop vast op een verouderd platform en wil je doorgroeien? Wij bouwen je nieuwe shop in WooCommerce of Shopify, en beginnen met onderzoek naar je klanten, zodat je niet het oude systeem kopieert.</p></header>
+    from_chips = "".join(f"<li>{x}</li>" for x in VERHUIZEN_FROM)
+    ticks = lambda items: "".join(f"<li>{x}</li>" for x in items)
+    int_chips = "".join(f'<li>{icon(k)}{t}</li>' for t, k in VERHUIZEN_INTEGRATIONS)
+    ex_html = ""
+    for i, (name, f, a, b, txt, href) in enumerate(VERHUIZEN_EXAMPLES):
+        lg = verhuizen_logo(name, f)
+        more = f' <a href="{href}">Lees de case →</a>' if href else ""
+        ex_html += f'<article class="vcard" data-reveal style="--d:{i}">{('<div class="vlogo">' + lg + '</div>') if lg else ""}<h3>{name}</h3><p class="vroute"><span>{a}</span><i aria-hidden="true">→</i><span>{b}</span></p><p>{txt}{more}</p></article>'
+    also = "".join(
+        f'<img src="/assets/img/logos/{f}" alt="{n}" loading="lazy">' for n, f in (("Drempelhulp", "drempelhulp.png"), ("Hulpmiddelenspecialist.nl", "hulpmiddelenspecialist.png"))
+    )
+    q, qn, qr = TESTIMONIALS[0]
+    faq_html = "".join(f"<details><summary>{q_}</summary><p>{a_}</p></details>" for q_, a_ in VERHUIZEN_FAQ)
+    body = f'''<header class="hero">{HERO_BG}<h1 class="case">Webshop verhuizen, op basis van onderzoek.</h1><p>Zit je webshop vast op een verouderd platform en wil je doorgroeien? Wij bouwen je nieuwe shop in WooCommerce of Shopify, en beginnen met onderzoek naar je klanten, zodat je niet het oude systeem kopieert.</p><p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></header>
 <section><h2 data-reveal>Voor wie</h2>
 <p class="lead" data-reveal style="max-width:66ch">Wij spreken veel webshopeigenaren die een aantal jaar geleden hebben gekozen voor een bepaald e-commercesysteem. Misschien was de webshop toen nog een uitprobeersel, maar inmiddels wordt er meer op de webshop ingezet. Toch komt het verhuizen naar een platform dat beter bij het bedrijf past en meer toestaat, qua nieuwste technieken, koppelingen en gebruiksvriendelijkheid voor klanten, er maar niet van. En waar begin je? Hoe weet je of je webshop na een migratie beter, of in ieder geval net zo goed, gaat presteren als voorheen?</p>
-<p class="lead" data-reveal style="max-width:66ch">Daar ondersteunen wij bij. We helpen bedrijven die op dit moment vastzitten in een relatief verouderd systeem en de ambitie hebben om door te groeien. Van verouderde webshops die zijn gebouwd op bijvoorbeeld Lightspeed eCom, CCV Shop, JouwWeb, Mijnwebwinkel, Wix, Squarespace, OpenCart, PrestaShop, Gambio of een oudere Magento-installatie bouwen we op een onderzoeksgedreven manier een nieuwe shop in WooCommerce of Shopify. Afhankelijk van wat jij nodig hebt, kiezen we het platform dat het beste past.</p></section>
+<p class="lead" data-reveal style="max-width:66ch">Daar ondersteunen wij bij. We helpen bedrijven die op dit moment vastzitten in een relatief verouderd systeem en de ambitie hebben om door te groeien. Van verouderde webshops die zijn gebouwd op bijvoorbeeld Lightspeed eCom, CCV Shop, JouwWeb, Mijnwebwinkel, Wix, Squarespace, OpenCart, PrestaShop, Gambio of een oudere Magento-installatie bouwen we op een onderzoeksgedreven manier een nieuwe shop in WooCommerce of Shopify. Afhankelijk van wat jij nodig hebt, kiezen we het platform dat het beste past.</p>
+<div class="mig" data-reveal><div class="mig-from"><p class="u-label">Van</p><ul>{from_chips}</ul></div><div class="mig-arrow" aria-hidden="true">→</div><div class="mig-to"><p class="u-label">Naar</p><ul><li>WooCommerce</li><li>Shopify</li></ul></div></div></section>
 <section><h2 data-reveal>Waarom shops verhuizen</h2><p class="lead" data-reveal>Dit horen we het vaakst van shopeigenaren die naar een ander platform willen.</p>
-<div class="facts">{reasons_html}</div></section>
+<div class="tiles">{reasons_html}</div></section>
 <section><h2 data-reveal>Zo verhuizen we je webshop</h2>
 <p class="lead" data-reveal style="max-width:66ch">Wij helpen bij het compleet verhuizen van de oude site naar een nieuw platform. De nieuwe website bouwen we op de achtergrond, en op de dag dat hij klaar is zetten we hem live op het domein waar je oude webshop stond. De oude webshop kan vaak nog op een subdomein worden bewaard als archief, waar je na de livegang nog naar terug kunt om bepaalde informatie of frontend-layouts opnieuw te bekijken.</p>
 <p class="lead" data-reveal style="max-width:66ch">Een verhuizing is niet niks en er komt veel bij kijken. Niet alleen moet alle product- en collectie- of categorie-informatie over worden genomen en op de juiste manier worden gestructureerd. Het is ook ontzettend belangrijk dat je geen of zo min mogelijk ranking verliest in bijvoorbeeld Google. De werkwijze gaat als volgt.</p>
 <ol class="steps">{steps_html}</ol>
-<p class="lead" data-reveal style="max-width:66ch">Na de volledige oplevering kun jij, of indien zo afgesproken wij, gebruikmaken van het nieuwe platform. Daar kunnen gebruikersmetingen worden gestart om te onderzoeken hoe je klanten de nieuwe website ervaren. Op basis daarvan ontdekken we thema’s om te verbeteren. Hiervoor bieden we een apart onderzoekstraject en implementatietraject aan, zodat je webshop ook na de lancering steeds verder verbetert. Een webshop is nooit helemaal af, en je concurrentie staat ook niet stil.</p></section>
+<div class="callout" data-reveal><h3>Na de oplevering</h3><p>Na de volledige oplevering kun jij, of indien zo afgesproken wij, gebruikmaken van het nieuwe platform. Daar kunnen gebruikersmetingen worden gestart om te onderzoeken hoe je klanten de nieuwe website ervaren. Op basis daarvan ontdekken we thema’s om te verbeteren. Hiervoor bieden we een apart onderzoekstraject en implementatietraject aan, zodat je webshop ook na de lancering steeds verder verbetert. Een webshop is nooit helemaal af, en je concurrentie staat ook niet stil.</p></div></section>
 <section id="onderzoek-voorbeeld"><h2 data-reveal>Zo ziet het onderzoek eruit</h2>
 <p class="lead" data-reveal style="max-width:66ch">Voordat we een pagina ontwerpen, onderzoeken we de shop, de klanten en de branche. Hieronder zie je een verkort voorbeeld uit het project voor <strong>De Gaafste Winkel</strong>, een verhuizing van een WooCommerce-thema naar een nieuw WooCommerce-thema dat beter past bij de klanten: wat we onderzochten, wat we zagen en wat dat in het ontwerp verandert. Het is een voorbeeld van onze werkwijze, geen resultaat.</p>
 <div class="flow">{flow_rows}</div>
 <p class="lead" data-reveal style="max-width:66ch">Bij weinig data zijn de bevindingen richtingen en geen bewijs. We toetsen ze daarom in gesprekken met de klant. De oude site één op één overzetten doen we niet.</p></section>
 <section><h2 data-reveal>Shopify of WooCommerce</h2>
 <p class="lead" data-reveal style="max-width:66ch">We bouwen nieuwe webshops op twee platformen. Welk platform het beste past bij jouw bedrijf bepalen we samen in een eerste kennismakingsgesprek.</p>
-<div class="facts"><div data-reveal><h3>Shopify</h3><p>Past vaak bij webshops waar blogberichten en losse pagina’s een klein aandeel hebben en het vooral om de producten draait. Shopify heeft goede integraties met social media en is makkelijker te onderhouden door je eigen personeel. Er zit een AI-assistent in die kan helpen met kleine wijzigingen en eenvoudige verkoopanalyses. Shopify kan mogelijk ook direct een volwaardig kassasysteem bieden voor een fysieke winkel, en heeft sterke B2B-functionaliteit, bijvoorbeeld een dealerkorting voor een selectie klanten.</p></div>
-<div data-reveal style="--d:1"><h3>WooCommerce</h3><p>Past vaak bij webshops met veel custom functies, veel blogberichten en veel pagina’s om de webshop heen, dus een content-heavy website. De leercurve is doorgaans iets groter en de technische eisen zijn wat hoger, omdat de shop op een server moet staan en je zelf verantwoordelijk bent voor onderhoud en beveiliging. We ondersteunen daarbij en hebben goede samenwerkingen met hostingpartijen die je WooCommerce-site in de lucht houden, de beveiliging monitoren en updates uitvoeren. Ook voor meertaligheid op meerdere domeinen vanuit één CMS kijken we vaker naar WooCommerce.</p></div></div>
-<p class="lead" data-reveal style="max-width:66ch">Zijn we samenwerkingspartner van een hostingpartij waar je shop naartoe verhuist, dan ontvangen wij daarvoor een commissie. We vertellen je dat altijd vooraf, en de keuze is aan jou.</p></section>
+<div class="platforms">
+<div class="plat" data-reveal><h3>Shopify</h3><p class="plat-for">Past vaak bij: producten centraal</p><ul class="vticks">{ticks(VERHUIZEN_SHOPIFY)}</ul></div>
+<div class="plat" data-reveal style="--d:1"><h3>WooCommerce</h3><p class="plat-for">Past vaak bij: maatwerk en content</p><ul class="vticks">{ticks(VERHUIZEN_WOO)}</ul><p class="plat-note">{VERHUIZEN_WOO_NOTE}</p></div>
+</div>
+<div class="callout slim" data-reveal><p>Zijn we samenwerkingspartner van een hostingpartij waar je shop naartoe verhuist, dan ontvangen wij daarvoor een commissie. We vertellen je dat altijd vooraf, en de keuze is aan jou.</p></div></section>
 <section><h2 data-reveal>Koppelingen</h2>
-<p class="lead" data-reveal style="max-width:66ch">Samen bepalen we in het offertetraject welke koppelingen je in een ideaal scenario zou willen hebben, bijvoorbeeld met je boekhouding, voorraadsysteem, data-analysetools of pakketdiensten. Dat inventariseren we, en we bepalen samen wie tijdens de bouw verantwoordelijk is voor het aanleggen van die verbindingen. Dit kunnen we faciliteren, maar we moeten er mogelijk intensief over overleggen met jou, je boekhouder of andere stakeholders, omdat deze koppelingsregels heel nauw verbonden zijn met hoe jouw bedrijf werkt.</p></section>
+<p class="lead" data-reveal style="max-width:66ch">Samen bepalen we in het offertetraject welke koppelingen je in een ideaal scenario zou willen hebben. Dat inventariseren we, en we bepalen samen wie tijdens de bouw verantwoordelijk is voor het aanleggen van die verbindingen. Dit kunnen we faciliteren, maar we moeten er mogelijk intensief over overleggen met jou, je boekhouder of andere stakeholders, omdat deze koppelingsregels heel nauw verbonden zijn met hoe jouw bedrijf werkt.</p>
+<ul class="chips" data-reveal>{int_chips}</ul></section>
 <section><h2 data-reveal>Voorbeelden</h2><p class="lead" data-reveal>Een korte blik op wat we hebben gedaan en waarom het platform steeds anders was.</p>
-<div class="facts">{ex_html}</div></section>
+<div class="vgrid">{ex_html}</div>
+<div class="valso" data-reveal><span>Dezelfde soort verhuizing, van WooCommerce-site naar nieuwe WooCommerce-site, deden we ook voor</span>{also}</div>
+<figure class="pull" data-reveal><blockquote>{q}</blockquote><figcaption><b>{qn}</b>, {qr}</figcaption></figure></section>
 <section><h2 data-reveal>Wat kost het?</h2>
 <p class="lead" data-reveal style="max-width:66ch">Na de kennismaking maken we een offerte. De prijs hangt vooral af van de grootte van de website: hoeveel producten, pagina’s, blogberichten, custom functionaliteiten en andere benodigdheden het gaat om. Hoe omvangrijker, hoe meer tijd de verhuizing kost en hoe hoger de offerte uitvalt.</p>
 <p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>
@@ -2538,7 +2581,7 @@ def build_landing():
 <p class="lead" data-reveal style="max-width:66ch">Ik neem het hele proces in handen: van onderzoek, naar test, naar inbouwen in de site. Je hoeft er dus geen developer of bureau naast te zetten.</p></section>
 <section id="quickscan"><h2 data-reveal>De gratis quickscan: een eerste blik in de blackbox</h2><p class="lead" data-reveal style="max-width:66ch">In de quickscan doe ik een eerste klantflow- en funnelcheck. Ik controleer of alle relevante informatie op het juiste moment getoond wordt, of de nodige vertrouwenssignalen naar voren komen en meer. In Figma breng ik de hele funnel in kaart en plak ik notities op de plekken waar de site volgens mij beter kan. Ik werk met een vast format voor een heuristische analyse, zodat de beoordeling objectief blijft.</p>
 <figure class="bbox qs" data-reveal>{QUICKSCAN_SVG}<figcaption>De quickscan in vijf stappen. Het duurt ongeveer 4 tot 5 werkdagen.</figcaption></figure>
-<div class="qs-get" data-reveal><div><h3>Je krijgt</h3><ul class="ticks"><li>De hele funnel in kaart in Figma, met notities</li><li>De bevindingen volgens een vast heuristisch format</li><li>De thema’s die verder onderzoek verdienen</li><li>Een gesprek van een half uur om alles door te nemen</li></ul></div><div><h3>Je krijgt niet</h3><ul class="ticks no"><li>Een lijst met verbeterpunten die gegarandeerd meer omzet oplevert</li><li>Een verplichting om daarna met mij verder te gaan</li></ul></div></div>
+<div class="qs-get" data-reveal><div><h3>Je krijgt</h3><ul class="vticks"><li>De hele funnel in kaart in Figma, met notities</li><li>De bevindingen volgens een vast heuristisch format</li><li>De thema’s die verder onderzoek verdienen</li><li>Een gesprek van een half uur om alles door te nemen</li></ul></div><div><h3>Je krijgt niet</h3><ul class="ticks no"><li>Een lijst met verbeterpunten die gegarandeerd meer omzet oplevert</li><li>Een verplichting om daarna met mij verder te gaan</li></ul></div></div>
 <figure class="funnelmap" data-reveal>{funnel_fig}</figure>
 {u_qs}
 <p><a class="btn" href="#afspraak">Plan je gratis quickscan</a></p></section>
@@ -2714,12 +2757,12 @@ def prijzen_traject_html():
     items = ""
     for i, (wk, t, punten, wij, rol) in enumerate(PRIJZEN_TRAJECT):
         lis = "".join(f"<li>{x}</li>" for x in punten)
-        items += (f'<li class="tj" data-n="{i + 1}" data-reveal style="--d:{i}"><span class="tj-wk">{wk}</span><h3>{t}</h3><ul class="ticks">{lis}</ul>'
+        items += (f'<li class="tj" data-n="{i + 1}" data-reveal style="--d:{i}"><span class="tj-wk">{wk}</span><h3>{t}</h3><ul class="vticks">{lis}</ul>'
                   f'<div class="tj-bar" role="img" aria-label="Boldframe doet ongeveer {wij} procent van het werk, jouw team ongeveer {100 - wij} procent"><span class="w" style="width:{wij}%"></span></div>'
                   f'<p class="tj-role"><strong>{rol}</strong> Wij ongeveer {wij}%, jullie ongeveer {100 - wij}%.</p></li>')
     return (f'''<div class="tw-traj"><h3 class="tw-h" data-reveal>Partner: in 16 weken naar een eigen experimenteersysteem</h3>
 <p class="lead" data-reveal style="max-width:66ch">Bij Partner zetten we niet alleen experimenten voor je op. We bouwen samen een systeem waarmee je team zelf experimenten opzet, prioriteert, analyseert en vastlegt. Dat is meer dan tooling: het is een andere manier van werken.</p>
-<div class="tj-need" data-reveal><h3>Wat we daarvoor van je vragen</h3><ul class="ticks">{need}</ul></div>
+<div class="tj-need" data-reveal><h3>Wat we daarvoor van je vragen</h3><ul class="vticks">{need}</ul></div>
 <p data-reveal style="max-width:66ch;color:var(--muted)">De balk onder elke stap toont wie het meeste werk doet: blauw is Boldframe, wit is jouw team. De percentages zijn indicatief.</p>
 <details class="more traj-more"><summary><span class="c">Bekijk het traject week voor week</span><span class="o">Traject inklappen</span></summary><ol class="traj">{items}</ol></details></div>''')
 
@@ -2731,9 +2774,9 @@ def tier_list_html(t):
     n = TIER_SHOW.get(t["key"], 99)
     first = "".join(f"<li>{x}</li>" for x in t["items"][:n])
     rest = "".join(f"<li>{x}</li>" for x in t["items"][n:])
-    out = f'<ul class="ticks">{first}</ul>'
+    out = f'<ul class="vticks">{first}</ul>'
     if rest:
-        out += f'<details class="more"><summary><span class="c">Bekijk alle punten</span><span class="o">Minder tonen</span></summary><ul class="ticks">{rest}</ul></details>'
+        out += f'<details class="more"><summary><span class="c">Bekijk alle punten</span><span class="o">Minder tonen</span></summary><ul class="vticks">{rest}</ul></details>'
     return out
 
 
