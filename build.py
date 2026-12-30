@@ -93,6 +93,7 @@ def eur_nl(n):
 NAV_ITEMS = [
     ("Cases", "/cases/"),
     ("Diensten", "/diensten/"),
+    ("Verhuizen", "/diensten/webshop-verhuizen/"),
     ("Prijzen", "/prijzen/"),
     ("Werkwijze", "/werkwijze/"),
     ("Over ons", "/over-ons/"),
@@ -1769,7 +1770,7 @@ def page(title, description, path, body, extra_head="", noindex=False, landing=F
     canonical = SITE_URL.rstrip("/") + path
     nav_links = []
     for label, href in NAV_ITEMS:
-        current = ' aria-current="page"' if path.startswith(href) and href != "/" else ""
+        current = ' aria-current="page"' if path.startswith(href) and href != "/" and not (href == "/diensten/" and path.startswith("/diensten/webshop-verhuizen/")) else ""
         nav_links.append(f'<li><a href="{href}"{current}>{label}</a></li>')
     nav_html = "".join(nav_links)
     cta_label = "Contact"
@@ -2392,6 +2393,7 @@ VERHUIZEN_RESEARCH = [
 ]
 VERHUIZEN_EXAMPLES = [
     ("Ecodor: van OpenCart naar WooCommerce", "home", "Ecodor koos voor WooCommerce vanwege de meertaligheid: vanuit één CMS is de webshop in 19 talen en op evenveel domeinen beschikbaar. <a href='/cases/ecodor/'>Lees de case →</a>"),
+    ("De Gaafste Winkel: van WooCommerce naar een nieuw WooCommerce-thema", "palette", "Een frisse, gebruiksvriendelijke uitstraling en een betere mobiele ervaring, op basis van onderzoek naar de klanten van de shop. Dezelfde soort verhuizing deden we voor Drempelhulp en Hulpmiddelenspecialist."),
     ("Spooq the Label: van WooCommerce naar Shopify", "hanger", "Spooq the Label is een fashion shop die vanuit één CMS zowel particuliere als zakelijke klanten wilde bedienen. Daarom kozen we voor Shopify en de ingebouwde B2B-functionaliteit."),
     ("Charming Couture: van JouwWeb naar Shopify", "paw", "De site liep tegen de beperkingen van JouwWeb aan. Het was belangrijk om beter te meten wat advertentiecampagnes opleveren, de shop zelf eenvoudig te beheren en goed te koppelen met social media. Er is ook een atelier: in de toekomst kan een kassasysteem op locatie direct gekoppeld worden aan de voorraad van de webshop. De lancering is begin 2027."),
 ]
@@ -2427,7 +2429,7 @@ def build_verhuizen():
 <ol class="steps">{steps_html}</ol>
 <p class="lead" data-reveal style="max-width:66ch">Na de volledige oplevering kun jij, of indien zo afgesproken wij, gebruikmaken van het nieuwe platform. Daar kunnen gebruikersmetingen worden gestart om te onderzoeken hoe je klanten de nieuwe website ervaren. Op basis daarvan ontdekken we thema’s om te verbeteren. Hiervoor bieden we een apart onderzoekstraject en implementatietraject aan, zodat je webshop ook na de lancering steeds verder verbetert. Een webshop is nooit helemaal af, en je concurrentie staat ook niet stil.</p></section>
 <section id="onderzoek-voorbeeld"><h2 data-reveal>Zo ziet het onderzoek eruit</h2>
-<p class="lead" data-reveal style="max-width:66ch">Voordat we een pagina ontwerpen, onderzoeken we de shop, de klanten en de branche. Hieronder zie je een verkort voorbeeld uit een lopend project: wat we onderzochten, wat we zagen en wat dat in het ontwerp verandert. Het is een voorbeeld van onze werkwijze, geen resultaat.</p>
+<p class="lead" data-reveal style="max-width:66ch">Voordat we een pagina ontwerpen, onderzoeken we de shop, de klanten en de branche. Hieronder zie je een verkort voorbeeld uit het project voor <strong>De Gaafste Winkel</strong>, een verhuizing van een WooCommerce-thema naar een nieuw WooCommerce-thema dat beter past bij de klanten: wat we onderzochten, wat we zagen en wat dat in het ontwerp verandert. Het is een voorbeeld van onze werkwijze, geen resultaat.</p>
 <div class="flow">{flow_rows}</div>
 <p class="lead" data-reveal style="max-width:66ch">Bij weinig data zijn de bevindingen richtingen en geen bewijs. We toetsen ze daarom in gesprekken met de klant. De oude site één op één overzetten doen we niet.</p></section>
 <section><h2 data-reveal>Shopify of WooCommerce</h2>
