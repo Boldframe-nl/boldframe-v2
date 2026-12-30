@@ -2351,8 +2351,8 @@ def build_diensten():
 <div class="facts"><div data-reveal style="--d:0"><h3>Aanpak</h3><p>Onderzoek, A/B-tests en implementatie in één traject.</p></div><div data-reveal style="--d:1"><h3>Start</h3><p>Gratis quickscan in 4 tot 5 werkdagen.</p></div><div data-reveal style="--d:2"><h3>Capaciteit</h3><p>Maximaal 3 nieuwe shops per maand, voor diepgang per klant.</p></div></div>
 <p><a class="btn" href="#afspraak">Plan je gratis quickscan</a></p></section>
 {build_branches_section(id_attr="")}
-<section><h2 data-reveal>Voor wie dit werkt</h2><p class="lead" data-reveal style="max-width:66ch">Wij werken met een doorlopend testprogramma: geen losse optimalisaties, maar een reeks onderbouwde experimenten die samen een strategie vormen. Dat werkt voor webshops met genoeg verkeer om betrouwbaar te testen, en die bereid zijn te leren van elke uitkomst, ook als een test verliest.</p>
-<p class="lead" data-reveal style="max-width:66ch">Conversie-optimalisatie (CRO) is voor ons meer dan het verhogen van een conversieratio. We sturen op omzet, op de juiste boodschap richting klanten en op een roadmap met doelen en metrics. <a href="/insights/cro-is-meer-dan-conversieratio/">Lees waarom CRO meer is dan conversieratio →</a></p></section>
+<section><h2 data-reveal>Voor wie dit werkt</h2><div class="callout" data-reveal><p class="lead" style="max-width:66ch">Wij werken met een doorlopend testprogramma: geen losse optimalisaties, maar een reeks onderbouwde experimenten die samen een strategie vormen. Dat werkt voor webshops met genoeg verkeer om betrouwbaar te testen, en die bereid zijn te leren van elke uitkomst, ook als een test verliest.</p>
+<p class="lead" style="max-width:66ch;margin-top:14px">Conversie-optimalisatie (CRO) is voor ons meer dan het verhogen van een conversieratio. We sturen op omzet, op de juiste boodschap richting klanten en op een roadmap met doelen en metrics. <a href="/insights/cro-is-meer-dan-conversieratio/">Lees waarom CRO meer is dan conversieratio →</a></p></div></section>
 <section><h2 data-reveal>Waar we conversie-lekken vinden</h2><p class="lead" data-reveal>Herkenbaar? Dit zijn de signalen waarmee webshopondernemers meestal bij ons aankloppen.</p>
 <div class="facts">{challenges_html}</div></section>
 {onderzoek_tags_html()}
@@ -2814,8 +2814,8 @@ def build_prijzen():
     u_vanjou = uitleg("Wie houdt wat", [("Van jou", "Het onderzoek, de inzichten, de testresultaten en je testgeschiedenis."), ("Van Boldframe", "Onze eigen werkwijze en templates.")], reveal=True)
     body = f'''<header class="hero">{HERO_BG}<h1 class="case">Vast bedrag, geen verrassingen.</h1><p>Vier niveaus voor webshops die serieus willen verbeteren, van een eerste onderzoekstraject tot een volledig testprogramma. Je betaalt een vast bedrag. Start en Groei zijn maandelijks opzegbaar. Daarvoor onderzoeken we je klanten, testen we wat daaruit komt en voeren we de winnaars door.</p><a class="btn" href="#afspraak">Plan een kennismaking</a></header>
 <section><h2 data-reveal>Zo testen wij</h2>
-<p class="lead" data-reveal style="max-width:66ch">Wij optimaliseren je webshop niet met trucjes. Je krijgt van ons geen aftelbalken die niet kloppen, geen “1000+ keer bekeken” en geen “nog maar 1 op voorraad” als dat niet waar is. Echte voorraadinformatie mag natuurlijk wel.</p>
-<p class="lead" data-reveal style="max-width:66ch">Wij geloven dat een prettige ervaring ervoor zorgt dat klanten terugkomen en je aanbevelen. Elke test komt voort uit onderzoek naar jouw klanten, en we sturen niet op een cijfer dat alleen mooi oogt. Een test die misleidt voeren we niet uit, ook niet als je erom vraagt.</p></section>
+<div class="callout" data-reveal><p class="lead" style="max-width:66ch">Wij optimaliseren je webshop niet met trucjes. Je krijgt van ons geen aftelbalken die niet kloppen, geen “1000+ keer bekeken” en geen “nog maar 1 op voorraad” als dat niet waar is. Echte voorraadinformatie mag natuurlijk wel.</p>
+<p class="lead" style="max-width:66ch;margin-top:14px">Wij geloven dat een prettige ervaring ervoor zorgt dat klanten terugkomen en je aanbevelen. Elke test komt voort uit onderzoek naar jouw klanten, en we sturen niet op een cijfer dat alleen mooi oogt. Een test die misleidt voeren we niet uit, ook niet als je erom vraagt.</p></div></section>
 <section><h2 data-reveal>En als je niet test?</h2>
 <p class="lead" data-reveal style="max-width:66ch">Niet testen is ook een keuze. Het alternatief ziet er meestal zo uit:</p>
 <ul class="ticks wide" data-reveal><li><strong>Je ontwikkelt niet door.</strong> Je shop blijft zoals hij is, terwijl concurrenten blijven verbeteren en klanten steeds meer verwachten.</li>
@@ -2828,31 +2828,34 @@ def build_prijzen():
 <section id="garantie"><h2 data-reveal>De 5%-garantie</h2>
 <p class="lead" data-reveal style="max-width:66ch">Wij geloven in ons werk, dus nemen we een deel van het risico. Haalt het programma na zes maanden geen +5%, dan werken we gratis door tot dat wel zo is.</p>
 <p data-reveal style="max-width:66ch"><strong>Voor wie:</strong> Groei, en Start vanaf 1.000 bestellingen per maand. Daaronder duurt één test te lang om in zes maanden genoeg te kunnen meten. Voor de CRO Kickstart en Partner geldt de garantie niet.</p>
-<h3 data-reveal>Wat we garanderen</h3>
-<ul class="ticks wide" data-reveal>
+<div class="cards3">
+<div class="card3" data-reveal><h3>Wat we garanderen</h3>
+<ul class="vticks">
 <li>Na zes maanden leveren de winnaars die je hebt doorgevoerd samen minstens <strong>+5% omzet per bezoeker</strong> op.</li>
 <li>We tellen het effect zoals gemeten in de tests zelf, niet je totale omzet. Zo vertekenen seizoenen, acties en advertenties de uitkomst niet, in je voordeel noch in het onze.</li>
 <li>Een winnaar is een test met minstens 90% kans dat de variant beter is, op de vooraf afgesproken hoofdmetric.</li>
 </ul>
-<h3 data-reveal>Als we het niet halen</h3>
-<ul class="ticks wide" data-reveal>
+</ul></div>
+<div class="card3" data-reveal style="--d:1"><h3>Als we het niet halen</h3>
+<ul class="vticks">
 <li>We werken gratis door, met dezelfde inzet, tot de +5% is gehaald.</li>
 <li>Dat doen we maximaal drie maanden. Halen we het ook dan niet, dan bespreken we eerlijk of doorgaan nog zinvol is, en stoppen we zonder kosten als jij dat wilt.</li>
 </ul>
-<h3 data-reveal>Wat we van jou vragen</h3>
-<ul class="ticks wide" data-reveal>
+</ul></div>
+<div class="card3" data-reveal style="--d:2"><h3>Wat we van jou vragen</h3>
+<ul class="vticks">
 <li>Je blijft minimaal zes maanden en betaalt op tijd.</li>
 <li>Je geeft toegang tot je webshop, analytics en testtool, en je keurt een testvoorstel binnen vijf werkdagen goed of af.</li>
 <li>Winnaars worden binnen twee weken doorgevoerd, door ons of door je eigen team.</li>
 <li>Je verkeer en assortiment blijven ongeveer gelijk. Halveert je verkeer of verandert de shop ingrijpend, dan herzien we samen de garantie.</li>
-</ul>
+</ul></div></div>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Waarom 5%? In onze gepubliceerde tests won ongeveer één op de vier (zeven van de zo’n dertig), met een mediaan van +10,5% omzet per bezoeker per winnaar. Bij de testfrequentie van Groei, en Start vanaf 1.000 bestellingen, is +5% in zes maanden haalbaar, maar niet vanzelfsprekend. Daarom staat er een garantie tegenover.</p></section>
 <section><h2 data-reveal>Voor Start, Groei en Partner</h2><ul class="ticks wide" data-reveal>{alle}</ul>{u_start}</section>
 <section><h2 data-reveal>Van jou, ook als we stoppen</h2>
 <p class="lead" data-reveal style="max-width:66ch">Alles wat we voor je ontdekken is en blijft van jou: het onderzoek, de inzichten, de testresultaten en je testgeschiedenis. Stopt de samenwerking, om welke reden dan ook, dan dragen we alles netjes aan je over. Kennis gaat nooit verloren.</p>
 <p data-reveal style="max-width:66ch;color:var(--muted)">Onze eigen werkwijze en templates blijven van Boldframe. Anonieme learnings die niet naar jou herleidbaar zijn mogen we delen, tenzij je dat liever niet wilt.</p>{u_vanjou}</section>
 <section><h2 data-reveal>Wat onze tests tot nu toe opleverden</h2><p class="lead" data-reveal style="max-width:66ch">De rekenhulp hieronder is een rekensom. Dit zijn de uitslagen die we zelf hebben gepubliceerd, bij een webshop voor huisdierproducten en een webshop voor dierenvoeding.</p>
-<div class="facts proof" data-reveal>
+<div class="facts proof statstrip" data-reveal>
 <div><h3>+10,5%</h3><p>Mediaan van de omzet per bezoeker bij onze zeven gepubliceerde winnaars. Het bereik loopt van +2,6% tot +49,9%.</p></div>
 <div><h3>3 van de 6</h3><p>Afgeronde tests bij de webshop voor dierenvoeding werden een winnaar. Bij de huisdiershop draaiden we 25 tests, waarvan het merendeel niet won.</p></div>
 <div><h3>-10,9% tot -27%</h3><p>Omzet per bezoeker bij drie verliezers: een sticky add-to-cart-balk, een opgeschoonde categoriepagina en groene tekstlinks. Dankzij de test gingen ze niet live.</p></div>
@@ -2910,7 +2913,7 @@ def build_werkwijze():
 <ul class="steps-detail">{steps_html}</ul></section>
 <section id="voorbeeldtraject"><h2 data-reveal>Een voorbeeldtraject: de CRO Kickstart</h2><p class="lead" data-reveal style="max-width:66ch">Zo ziet een traject van vier maanden eruit voor een webshop met minder dan 500 bestellingen per maand. Daar kun je niet betrouwbaar A/B-testen, dus werken we met onderzoek en voeren we de verbeteringen direct door. Het is een voorbeeld van de opzet: wat er elke maand precies gebeurt, bepaalt het onderzoek.</p>
 <p class="lead" data-reveal style="max-width:66ch"><strong>Heb je genoeg bestellingen, vanaf ongeveer 500 per maand, dan testen we wel.</strong> Het onderzoek blijft hetzelfde, maar de hypotheses uit de lijst toetsen we dan met A/B-tests tegen de huidige situatie, zodat je weet wat een aanpassing echt oplevert. Welk traject past, hangt af van je aantal bestellingen. Zie de <a href="/prijzen/">prijzen</a>.</p>
-{u_kick}<div class="facts">
+{u_kick}<div class="timeline">
 <div data-reveal><h3>Maand 1: onderzoek en nulmeting</h3><p>Toegang tot je data, een nulmeting en onderzoek naar je branche, je klanten, je reviews en klantvragen. Verbeteringen die voor de hand liggen voeren we direct door.</p></div>
 <div data-reveal style="--d:1"><h3>Maand 2: lijst en eerste thema</h3><p>Uit het onderzoek volgt een geprioriteerde lijst. Samen kiezen we het eerste thema en voeren we dat gebundeld door.</p></div>
 <div data-reveal style="--d:2"><h3>Maand 3: tweede thema</h3><p>Het volgende thema uit de lijst, met een meting vooraf en achteraf als indicatie van wat er verandert.</p></div>

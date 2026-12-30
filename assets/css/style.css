@@ -730,3 +730,18 @@ ul.ticks.no li::before{content:"×";border:0;transform:none;width:auto;height:au
 .pull figcaption{color:color-mix(in srgb,var(--onblue) 85%,var(--blue))}
 .pull figcaption b{color:var(--onblue)}
 @media (max-width:760px){.mig{grid-template-columns:1fr}.mig-arrow{transform:rotate(90deg);justify-self:start}.pull{padding:30px 24px}.pull blockquote{font-size:19px}}
+
+/* Extra bouwstenen: tijdlijn, cijferstrook, drie kaarten */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;margin:28px 0 0;counter-reset:tl;position:relative}
+.timeline>div{position:relative;padding-top:34px;counter-increment:tl}
+.timeline>div::before{content:"";position:absolute;left:0;right:-24px;top:11px;height:3px;background:var(--line)}
+.timeline>div:last-child::before{right:0;background:linear-gradient(90deg,var(--line),transparent)}
+.timeline>div::after{content:counter(tl);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--onblue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.timeline h3{margin:0 0 6px;font-size:18px;font-stretch:108%}
+.timeline p{margin:0;color:var(--muted)}
+.facts.statstrip>div{padding:22px 22px 24px;border:2px solid var(--line);border-radius:12px;background:var(--bg);border-top:6px solid var(--blue)}
+.facts.statstrip h3{color:var(--blue)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:24px 0 8px}
+.card3{padding:26px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.card3 h3{margin:0 0 16px;font-size:20px;font-stretch:108%}
+.card3 .vticks li{font-size:15.5px}

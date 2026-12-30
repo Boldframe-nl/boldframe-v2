@@ -121,6 +121,9 @@ Een pagina met alleen koppen en alinea's is niet af. Kies bij elke nieuwe pagina
 | Opsommingen van begrippen of tools | `.chips` (met `icon()`) |
 | Voorbeelden of cases | `.vgrid` met `.vcard` en logo (`assets/img/logos/`, eenkleurig merkblauw) |
 | Onderzoek: wat onderzocht, gezien, ontwerpkeuze | `.flow` met `.flow-row` |
+| Maand-voor-maand of fasen | `.timeline` (genummerd, met lijn) |
+| Drie kolommen met lijsten | `.cards3` met `.card3` en `ul.vticks` |
+| Kerncijfers als kaarten | `.facts.proof.statstrip` |
 | Klantquote | `.pull` (blauw blok) of `.quotes` |
 | Belangrijke noot of disclaimer | `.callout` (of `.callout.slim`) |
 | Kerncijfers of begrippen | `uitleg()` |
