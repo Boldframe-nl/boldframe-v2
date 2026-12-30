@@ -668,3 +668,15 @@ ul.ticks.no li::before{content:"×";border:0;transform:none;width:auto;height:au
 .insight-list .row.more h3{font-size:16px;font-weight:700;font-stretch:100%;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .insight-list .row.more span{color:var(--blue);font-weight:800;transition:transform .2s ease}
 .insight-list .row.more:hover span{transform:translateX(4px)}
+
+/* Onderzoeksschema op de verhuispagina: onderzocht, gezien, ontwerpkeuze */
+.flow{display:grid;gap:16px;margin:24px 0}
+.flow-row{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.flow-row>div{padding:18px 20px;position:relative}
+.flow-row>div+div{border-left:2px solid var(--line)}
+.flow-row>div:first-child{background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.flow-row>div+div::before{content:"\2192";position:absolute;left:-13px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900}
+.flow-label{display:block;margin-bottom:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.flow-row b{font-size:17px}
+.flow-row p{margin:0}
+@media (max-width:760px){.flow-row{grid-template-columns:1fr}.flow-row>div+div{border-left:0;border-top:2px solid var(--line)}.flow-row>div+div::before{content:"\2193";left:20px;top:-13px;transform:none}}

@@ -2304,6 +2304,7 @@ def build_llms():
     base = SITE_URL.rstrip("/")
     lines = ["# Boldframe", "", "> Boldframe doet data-gedreven conversie-optimalisatie (CRO) met A/B-tests voor webshops, gevestigd in Maassluis. Oprichter: Roy van Hees.", "", "## Pagina's",
              f"- [Diensten]({base}/diensten/): het Webshop Groei-Traject en veelgestelde vragen",
+             f"- [Webshop verhuizen]({base}/diensten/webshop-verhuizen/): je webshop verhuizen naar Shopify of WooCommerce, op basis van onderzoek",
              f"- [Prijzen]({base}/prijzen/): drie niveaus met een vast maandbedrag, maandelijks opzegbaar",
              f"- [Werkwijze]({base}/werkwijze/): onderzoek, hypothese, A/B-test en implementatie",
              f"- [Cases]({base}/cases/): resultaten van Ecodor, Bidet.nl, Petite Zara en Schuurman, uitgedrukt in multipliers",
@@ -2319,6 +2320,7 @@ def build_llms():
     en = lambda pth: base + i18n.en_path(pth)
     lines += ["", "# Boldframe (English)", "", "> Boldframe does data-driven conversion optimisation (CRO) with A/B tests for online stores, based in Maassluis, the Netherlands. Founder: Roy van Hees. The English version of this site lives under /en/.", "", "## Pages",
               f"- [Services]({en('/diensten/')}): the Online Store Growth Programme and frequently asked questions",
+              f"- [Migrate your online store]({en('/diensten/webshop-verhuizen/')}): moving your store to Shopify or WooCommerce, based on research",
               f"- [Pricing]({en('/prijzen/')}): three levels with a fixed monthly fee, cancellable monthly",
               f"- [Process]({en('/werkwijze/')}): research, hypothesis, A/B test and implementation",
               f"- [Cases]({en('/cases/')}): results for Ecodor, Bidet.nl, Petite Zara and Schuurman, expressed as multipliers",
@@ -2354,6 +2356,7 @@ def build_diensten():
 {onderzoek_tags_html()}
 <section><h2 data-reveal>Onze werkwijze</h2><p class="lead" data-reveal>Van vermoeden naar bewijs, in vier stappen — dezelfde stappen die je terugziet in elke testtijdlijn bij onze <a href="/cases/">cases</a>. <a href="/werkwijze/">Lees de volledige werkwijze →</a></p>
 <ul class="steps">{steps_html}</ul></section>
+<section><h2 data-reveal>Vastzitten op een verouderd platform?</h2><p class="lead" data-reveal style="max-width:66ch">Draait je webshop op een systeem dat je beperkt, zoals JouwWeb, Lightspeed of OpenCart? Dan verhuizen we je shop naar WooCommerce of Shopify, en beginnen we met onderzoek naar je klanten. <a href="/diensten/webshop-verhuizen/">Lees hoe we een webshop verhuizen →</a></p></section>
 <section><h2 data-reveal>Wat kost het?</h2><p class="lead" data-reveal style="max-width:66ch">Een vast bedrag per maand, maandelijks opzegbaar, vanaf {eur_nl(PRIJS["start"])}. Drie niveaus, afhankelijk van het aantal bestellingen van je webshop. <a href="/prijzen/">Bekijk wat je krijgt →</a></p></section>
 {mascots.faq()}
 <section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>'''
@@ -2363,6 +2366,89 @@ def build_diensten():
         "/diensten/",
         body,
         faq_schema(DIENSTEN_FAQ),
+    )
+
+
+VERHUIZEN_REASONS = [
+    ("Storingen en downtime", "clock", "De shop ligt er weleens uit, en je kunt er zelf niets aan doen."),
+    ("Weinig hulp", "phone", "Ontevreden over klantenservice, ondersteuning en de beschikbare informatie en documentatie van het oude platform."),
+    ("Beperkte mogelijkheden", "tool", "Maar weinig ruimte voor eigen functionaliteit."),
+    ("Slecht meten", "search", "Je kunt niet goed zien wat je advertenties opleveren, of hoe bezoekers zich door de site bewegen."),
+    ("Geen koppelingen", "cart", "Geen koppeling met een voorraadsysteem, boekhoudsysteem of verzendsysteem."),
+]
+VERHUIZEN_STEPS = [
+    ("Kennismaking", "calendar", "We plannen een gesprek om te ontdekken waar je nu tegenaan loopt, welke functies je graag zou hebben in de nieuwe shop en wat je van de verhuizing verwacht."),
+    ("Advies en offerte", "target", "Daarna volgt een advies of de nieuwe shop op WooCommerce of Shopify wordt gebouwd. Hierbij hoort een offerte met een inschatting van het aantal uren dat de verhuizing kost."),
+    ("Onderzoek", "search", "Bij akkoord starten we met uitgebreid onderzoek naar je bedrijf en wat de site moet kunnen. Daarna onderzoeken we je klanten: hoe ze de webshop nu ervaren, wat ze verwachten, wat hun motivaties en twijfels zijn. Dat doen we met data uit GA4, een complete funnel breakdown van de huidige site met heatmaps en sessie-opnames, en een reviewanalyse. We bekijken ook wat marktleiders in je branche aanbieden en wat jij mogelijk mist."),
+    ("Bouwplan en ontwerp", "palette", "Het onderzoek leidt tot een bouwplan en een concrete planning. Daarna ontwerpen we alle belangrijke pagina’s en bekijken we de hele klantreis. We bespreken het ontwerp en verantwoorden onze keuzes. Zo eindig je niet met een standaard template, maar met een site die zich richt op jouw klanten en de juiste woorden gebruikt."),
+    ("Bouwen", "bolt", "De nieuwe shop bouwen we op de achtergrond, terwijl je huidige site gewoon live blijft staan op het oude platform. Tijdens de bouw houden we je wekelijks via een kort mailtje op de hoogte, en er zijn meerdere overlegmomenten om de site waar nodig bij te sturen."),
+    ("Livegang en aftercare", "check", "Zodra de site akkoord is, gaan we live. Je shop is dan een paar minuten tot maximaal enkele uren niet bereikbaar. We kiezen samen een gunstig moment. Daarna volgt een afgesproken ondersteuningsfase. We spreken de verantwoordelijkheden voor het onderhoud af en nemen je medewerkers mee in een korte workshop over het nieuwe platform."),
+]
+VERHUIZEN_RESEARCH = [
+    ("Analytics van de huidige site", "Bezoekers bladeren door lange lijsten en zoeken veel, maar vinden niet snel wat ze zoeken.", "Filters op prijs, formaat en soort, en een zoekfunctie met een formulier als er niets wordt gevonden."),
+    ("Google-reviews", "Klanten kopen vanwege de persoonlijke aandacht van de eigenaar. Twijfel over het formaat wordt nu persoonlijk weggenomen, met een filmpje via WhatsApp.", "De eigenaar als gezicht, het formaat altijd zichtbaar, en bij dure stukken een persoonlijke route met een videoafspraak."),
+    ("Foutmeldingen in de data", "Bezoekers komen op een foutpagina terecht als een uniek stuk is uitverkocht.", "Uitverkochte producten blijven online, met automatisch gekozen soortgelijke producten."),
+    ("Concurrenten en wetenschappelijk onderzoek", "Bij dure, unieke stukken staan vertrouwen en een rustige, goed scanbare pagina centraal.", "Duidelijke specificaties, reviews en winkelinformatie in de koopflow, en tussenkoppen met kernwoorden."),
+]
+VERHUIZEN_EXAMPLES = [
+    ("Ecodor: van OpenCart naar WooCommerce", "home", "Ecodor koos voor WooCommerce vanwege de meertaligheid: vanuit één CMS is de webshop in 19 talen en op evenveel domeinen beschikbaar. <a href='/cases/ecodor/'>Lees de case →</a>"),
+    ("Spooq the Label: van WooCommerce naar Shopify", "hanger", "Spooq the Label is een fashion shop die vanuit één CMS zowel particuliere als zakelijke klanten wilde bedienen. Daarom kozen we voor Shopify en de ingebouwde B2B-functionaliteit."),
+    ("Charming Couture: van JouwWeb naar Shopify", "paw", "De site liep tegen de beperkingen van JouwWeb aan. Het was belangrijk om beter te meten wat advertentiecampagnes opleveren, de shop zelf eenvoudig te beheren en goed te koppelen met social media. Er is ook een atelier: in de toekomst kan een kassasysteem op locatie direct gekoppeld worden aan de voorraad van de webshop. De lancering is begin 2027."),
+]
+VERHUIZEN_FAQ = [
+    ("Verlies ik mijn Google-posities bij een verhuizing?", "We beschermen je posities door in de onderzoeksfase de nodige metingen te starten, exports te maken van je Google-rankings en de content die voor je ranking van belang is over te nemen op de nieuwe site. Waar nodig sturen we oude pagina’s door naar de nieuwe pagina’s."),
+    ("Hoe lang is mijn webshop niet bereikbaar?", "De nieuwe shop bouwen we op de achtergrond, terwijl je huidige site live blijft. Bij de livegang is je webshop een paar minuten tot maximaal enkele uren niet bereikbaar. We kiezen samen een gunstig moment, zodat je de volgende dag gewoon gebruik kunt maken van de nieuwe site."),
+    ("Wat gebeurt er met mijn oude webshop?", "De oude webshop kan vaak nog op een subdomein worden bewaard als archief. Daar kun je na de livegang nog naar terugkeren om informatie of frontend-layouts opnieuw te bekijken."),
+    ("Wat kost een verhuizing?", "Na de kennismaking maken we een offerte. De prijs hangt vooral af van de grootte van de website: het aantal producten, pagina’s, blogberichten en custom functionaliteiten. Hoe omvangrijker, hoe meer tijd de verhuizing kost en hoe hoger de offerte."),
+]
+
+
+def build_verhuizen():
+    reasons_html = "".join(f'<div data-reveal style="--d:{i}">{icon(k)}<h3>{t}</h3><p>{d}</p></div>' for i, (t, k, d) in enumerate(VERHUIZEN_REASONS))
+    steps_html = "".join(
+        f'<li data-reveal style="--d:{i}"><span class="num">{i+1}</span><div><h3>{icon(k)}{t}</h3><p>{d}</p></div></li>'
+        for i, (t, k, d) in enumerate(VERHUIZEN_STEPS)
+    )
+    flow_rows = "".join(
+        f'<div class="flow-row" data-reveal style="--d:{i}"><div><span class="flow-label">Wat we onderzochten</span><b>{a}</b></div><div><span class="flow-label">Wat we zagen</span><p>{b}</p></div><div><span class="flow-label">Wat het ontwerp doet</span><p>{c}</p></div></div>'
+        for i, (a, b, c) in enumerate(VERHUIZEN_RESEARCH)
+    )
+    ex_html = "".join(f'<div data-reveal style="--d:{i}">{icon(k)}<h3>{t}</h3><p>{d}</p></div>' for i, (t, k, d) in enumerate(VERHUIZEN_EXAMPLES))
+    faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in VERHUIZEN_FAQ)
+    body = f'''<header class="hero">{HERO_BG}<h1 class="case">Webshop verhuizen, op basis van onderzoek.</h1><p>Zit je webshop vast op een verouderd platform en wil je doorgroeien? Wij bouwen je nieuwe shop in WooCommerce of Shopify, en beginnen met onderzoek naar je klanten, zodat je niet het oude systeem kopieert.</p></header>
+<section><h2 data-reveal>Voor wie</h2>
+<p class="lead" data-reveal style="max-width:66ch">Wij spreken veel webshopeigenaren die een aantal jaar geleden hebben gekozen voor een bepaald e-commercesysteem. Misschien was de webshop toen nog een uitprobeersel, maar inmiddels wordt er meer op de webshop ingezet. Toch komt het verhuizen naar een platform dat beter bij het bedrijf past en meer toestaat, qua nieuwste technieken, koppelingen en gebruiksvriendelijkheid voor klanten, er maar niet van. En waar begin je? Hoe weet je of je webshop na een migratie beter, of in ieder geval net zo goed, gaat presteren als voorheen?</p>
+<p class="lead" data-reveal style="max-width:66ch">Daar ondersteunen wij bij. We helpen bedrijven die op dit moment vastzitten in een relatief verouderd systeem en de ambitie hebben om door te groeien. Van verouderde webshops die zijn gebouwd op bijvoorbeeld Lightspeed eCom, CCV Shop, JouwWeb, Mijnwebwinkel, Wix, Squarespace, OpenCart, PrestaShop, Gambio of een oudere Magento-installatie bouwen we op een onderzoeksgedreven manier een nieuwe shop in WooCommerce of Shopify. Afhankelijk van wat jij nodig hebt, kiezen we het platform dat het beste past.</p></section>
+<section><h2 data-reveal>Waarom shops verhuizen</h2><p class="lead" data-reveal>Dit horen we het vaakst van shopeigenaren die naar een ander platform willen.</p>
+<div class="facts">{reasons_html}</div></section>
+<section><h2 data-reveal>Zo verhuizen we je webshop</h2>
+<p class="lead" data-reveal style="max-width:66ch">Wij helpen bij het compleet verhuizen van de oude site naar een nieuw platform. De nieuwe website bouwen we op de achtergrond, en op de dag dat hij klaar is zetten we hem live op het domein waar je oude webshop stond. De oude webshop kan vaak nog op een subdomein worden bewaard als archief, waar je na de livegang nog naar terug kunt om bepaalde informatie of frontend-layouts opnieuw te bekijken.</p>
+<p class="lead" data-reveal style="max-width:66ch">Een verhuizing is niet niks en er komt veel bij kijken. Niet alleen moet alle product- en collectie- of categorie-informatie over worden genomen en op de juiste manier worden gestructureerd. Het is ook ontzettend belangrijk dat je geen of zo min mogelijk ranking verliest in bijvoorbeeld Google. De werkwijze gaat als volgt.</p>
+<ol class="steps">{steps_html}</ol>
+<p class="lead" data-reveal style="max-width:66ch">Na de volledige oplevering kun jij, of indien zo afgesproken wij, gebruikmaken van het nieuwe platform. Daar kunnen gebruikersmetingen worden gestart om te onderzoeken hoe je klanten de nieuwe website ervaren. Op basis daarvan ontdekken we thema’s om te verbeteren. Hiervoor bieden we een apart onderzoekstraject en implementatietraject aan, zodat je webshop ook na de lancering steeds verder verbetert. Een webshop is nooit helemaal af, en je concurrentie staat ook niet stil.</p></section>
+<section id="onderzoek-voorbeeld"><h2 data-reveal>Zo ziet het onderzoek eruit</h2>
+<p class="lead" data-reveal style="max-width:66ch">Voordat we een pagina ontwerpen, onderzoeken we de shop, de klanten en de branche. Hieronder zie je een verkort voorbeeld uit een lopend project: wat we onderzochten, wat we zagen en wat dat in het ontwerp verandert. Het is een voorbeeld van onze werkwijze, geen resultaat.</p>
+<div class="flow">{flow_rows}</div>
+<p class="lead" data-reveal style="max-width:66ch">Bij weinig data zijn de bevindingen richtingen en geen bewijs. We toetsen ze daarom in gesprekken met de klant. De oude site één op één overzetten doen we niet.</p></section>
+<section><h2 data-reveal>Shopify of WooCommerce</h2>
+<p class="lead" data-reveal style="max-width:66ch">We bouwen nieuwe webshops op twee platformen. Welk platform het beste past bij jouw bedrijf bepalen we samen in een eerste kennismakingsgesprek.</p>
+<div class="facts"><div data-reveal><h3>Shopify</h3><p>Past vaak bij webshops waar blogberichten en losse pagina’s een klein aandeel hebben en het vooral om de producten draait. Shopify heeft goede integraties met social media en is makkelijker te onderhouden door je eigen personeel. Er zit een AI-assistent in die kan helpen met kleine wijzigingen en eenvoudige verkoopanalyses. Shopify kan mogelijk ook direct een volwaardig kassasysteem bieden voor een fysieke winkel, en heeft sterke B2B-functionaliteit, bijvoorbeeld een dealerkorting voor een selectie klanten.</p></div>
+<div data-reveal style="--d:1"><h3>WooCommerce</h3><p>Past vaak bij webshops met veel custom functies, veel blogberichten en veel pagina’s om de webshop heen, dus een content-heavy website. De leercurve is doorgaans iets groter en de technische eisen zijn wat hoger, omdat de shop op een server moet staan en je zelf verantwoordelijk bent voor onderhoud en beveiliging. We ondersteunen daarbij en hebben goede samenwerkingen met hostingpartijen die je WooCommerce-site in de lucht houden, de beveiliging monitoren en updates uitvoeren. Ook voor meertaligheid op meerdere domeinen vanuit één CMS kijken we vaker naar WooCommerce.</p></div></div>
+<p class="lead" data-reveal style="max-width:66ch">Zijn we samenwerkingspartner van een hostingpartij waar je shop naartoe verhuist, dan ontvangen wij daarvoor een commissie. We vertellen je dat altijd vooraf, en de keuze is aan jou.</p></section>
+<section><h2 data-reveal>Koppelingen</h2>
+<p class="lead" data-reveal style="max-width:66ch">Samen bepalen we in het offertetraject welke koppelingen je in een ideaal scenario zou willen hebben, bijvoorbeeld met je boekhouding, voorraadsysteem, data-analysetools of pakketdiensten. Dat inventariseren we, en we bepalen samen wie tijdens de bouw verantwoordelijk is voor het aanleggen van die verbindingen. Dit kunnen we faciliteren, maar we moeten er mogelijk intensief over overleggen met jou, je boekhouder of andere stakeholders, omdat deze koppelingsregels heel nauw verbonden zijn met hoe jouw bedrijf werkt.</p></section>
+<section><h2 data-reveal>Voorbeelden</h2><p class="lead" data-reveal>Een korte blik op wat we hebben gedaan en waarom het platform steeds anders was.</p>
+<div class="facts">{ex_html}</div></section>
+<section><h2 data-reveal>Wat kost het?</h2>
+<p class="lead" data-reveal style="max-width:66ch">Na de kennismaking maken we een offerte. De prijs hangt vooral af van de grootte van de website: hoeveel producten, pagina’s, blogberichten, custom functionaliteiten en andere benodigdheden het gaat om. Hoe omvangrijker, hoe meer tijd de verhuizing kost en hoe hoger de offerte uitvalt.</p>
+<p><a class="btn" href="#afspraak">Plan een kennismaking</a></p></section>
+<section><h2 data-reveal>Veelgestelde vragen</h2><div class="faq">{faq_html}</div></section>'''
+    return page(
+        "Webshop verhuizen",
+        "Je webshop verhuizen naar Shopify of WooCommerce, op basis van onderzoek naar je klanten. Voor webshops op een verouderd platform die willen doorgroeien.",
+        "/diensten/webshop-verhuizen/",
+        body,
+        faq_schema(VERHUIZEN_FAQ),
     )
 
 
@@ -2866,7 +2952,7 @@ def build_privacy():
 
 def build_sitemap():
     base = SITE_URL.rstrip("/")
-    paths = ["/", "/cases/", "/diensten/", "/prijzen/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/", "/onderzoek/google-scholar/"]
+    paths = ["/", "/cases/", "/diensten/", "/diensten/webshop-verhuizen/", "/prijzen/", "/werkwijze/", "/over-ons/", "/insights/", "/onderzoek/", "/onderzoek/7e-scan/", "/onderzoek/google-scholar/"]
     paths += [f"/cases/{slug}/" for slug in CASES]
     paths += [f"/insights/{slug}/" for slug in LIVE_ORDER]
     urls = []
@@ -3316,6 +3402,7 @@ def main():
             i18n.SLUGS[f"/voorbeeld/{slug}/"] = "/en/preview/" + en_nl.rstrip("/").rsplit("/", 1)[1] + "/"
         write(f"/voorbeeld/{slug}/", build_insight(slug, INSIGHTS[slug], preview=True))
     write("/diensten/", build_diensten())
+    write("/diensten/webshop-verhuizen/", build_verhuizen())
     write("/gratis-quickscan/", build_landing())
     write("/prijzen/", build_prijzen())
     write("/werkwijze/", build_werkwijze())
