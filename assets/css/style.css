@@ -745,3 +745,10 @@ ul.ticks.no li::before{content:"×";border:0;transform:none;width:auto;height:au
 .card3{padding:26px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
 .card3 h3{margin:0 0 16px;font-size:20px;font-stretch:108%}
 .card3 .vticks li{font-size:15.5px}
+
+/* Insights: visuele blokken in lopende tekst */
+.art .vticks{margin:18px 0 26px;max-width:66ch;gap:16px}
+.art .callout{margin:22px 0;max-width:72ch}
+.art .callout p{margin:0 0 12px}
+.art .callout p:last-child{margin:0}
+.art .timeline{margin:24px 0 30px;max-width:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}

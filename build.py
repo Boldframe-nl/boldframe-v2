@@ -2036,6 +2036,40 @@ def build_signup():
 <button type="submit" class="btn small">Schrijf me in</button></form><iframe name="su-frame" id="su-frame" title="Inschrijfbevestiging" hidden></iframe></div></section>'''
 
 
+
+def _as_p(t):
+    return t if t.startswith(("<p", "<ul", "<div", "<figure", "<h")) else f"<p>{t}</p>"
+
+
+def enhance_body(slug, body):
+    """Voegt visuele blokken toe aan insights zonder de tekst te veranderen (volgorde van de indexen blijft gelijk)."""
+    b = list(body)
+    def callout(idxs):
+        return '<div class="callout">' + "".join(_as_p(b[i]) for i in idxs) + "</div>"
+    def ticks(idxs):
+        return '<ul class="vticks">' + "".join(f"<li>{b[i]}</li>" for i in idxs) + "</ul>"
+    def swap(idxs, html):
+        b[idxs[0]] = html
+        for i in idxs[1:]:
+            b[i] = None
+    if slug == "conversie-optimalisatie-audit" and len(b) > 16:
+        steps = ["De nulmeting", "Gedragsdata en funnelanalyse", "Heuristische analyse op zeven niveaus", "Klantonderzoek", "Prioriteren"]
+        tl = '<div class="timeline">' + "".join(f"<div><h3>{t}</h3></div>" for t in steps) + "</div>"
+        swap([3], callout([3]))
+        b[1] = b[1] + "\x00" + tl
+    elif slug == "wat-kost-conversie-optimalisatie" and len(b) > 15:
+        swap([11, 12], callout([11, 12])); swap([13, 14], callout([13, 14])); swap([15], callout([15]))
+    elif slug == "confirmation-bias-ab-testen" and len(b) > 15:
+        swap([11, 12, 13, 14, 15], ticks([11, 12, 13, 14, 15]))
+    elif slug == "cro-is-meer-dan-conversieratio" and len(b) > 11:
+        swap([8, 9, 10, 11], ticks([8, 9, 10, 11]))
+    out = []
+    for p in b:
+        if p is None:
+            continue
+        out.extend(p.split("\x00") if "\x00" in p else [p])
+    return out
+
 def build_insight(slug, x, preview=False):
     steps_html = ""
     if x["steps"]:
@@ -2174,7 +2208,7 @@ def build_insight(slug, x, preview=False):
     banner = f'<p style="background:var(--blue);color:var(--onblue);padding:12px 16px;border-radius:8px">Voorbeeld: deze insight verschijnt op {fmt_date(x["publish"])}. Deze pagina is niet vindbaar via zoekmachines of het overzicht.</p>' if preview else ""
     body = f'''<a class="back" href="/insights/">← Alle insights</a>
 <header class="hero" style="padding-top:32px;padding-bottom:24px">{HERO_BG}<span class="meta">{fmt_date(x['date'])} · Door Roy van Hees</span><h1 class="case">{x['title']}</h1><p>{x['dek']}</p></header>
-<section class="art">{banner}{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith(("<ul", "<figure", "<div")) else f"<p>{p}</p>")) for p in x['body'])}{steps_html}{tool_html}{prijs_cta}</section>
+<section class="art">{banner}{"".join((f"<h2>{p[3:]}</h2>" if p.startswith("## ") else (p if p.startswith(("<ul", "<figure", "<div")) else f"<p>{p}</p>")) for p in enhance_body(slug, x['body']))}{steps_html}{tool_html}{prijs_cta}</section>
 {faq_html}<section class="art"><div class="byline"><img src="/assets/img/roy.jpg" alt="Roy van Hees" width="72" height="72" loading="lazy"><p><strong>Geschreven door <a href="/over-ons/">Roy van Hees</a></strong>, oprichter van Boldframe. Hij werkt al elf jaar in de e-commerce en doet tegenwoordig vooral onderzoek en A/B-tests voor webshops.</p></div></section>{build_signup()}'''
     desc = x["dek"] if len(x["dek"]) <= 160 else x["dek"][:157].rsplit(" ", 1)[0] + "…"
     desc = x.get("seo_desc", desc)
