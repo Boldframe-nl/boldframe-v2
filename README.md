@@ -107,3 +107,23 @@ op `/voorbeeld/<slug>/` (Engels: `/en/preview/<slug>/`), zodat je hem kunt nalez
 De GitHub Action `.github/workflows/publiceer.yml` bouwt de site elke ochtend (ca. 06:15) opnieuw en
 pusht de wijziging; Netlify deployt dan. Datum aanpassen = `publish` en `date` wijzigen en pushen.
 Lokaal testen met een andere dag: `BUILD_DATE=2026-12-03 python3 build.py`.
+
+## Visuele bouwstenen voor nieuwe pagina's
+
+Een pagina met alleen koppen en alinea's is niet af. Kies bij elke nieuwe pagina bouwstenen die al in `assets/css/style.css` staan (voorbeeld: `build_verhuizen()` in `build.py`):
+
+| Inhoud | Bouwsteen |
+|---|---|
+| Lijst met 3 tot 6 korte punten (redenen, voordelen) | `.tiles` (kaartjes met icoon) of `.facts` |
+| Vergelijking van twee opties | `.platforms` met `.plat` en `ul.vticks` (vinkjes) |
+| Stappen in volgorde | `ol.steps` |
+| Van-naar, route of overgang | `.mig` (chips met pijl), `.vroute` |
+| Opsommingen van begrippen of tools | `.chips` (met `icon()`) |
+| Voorbeelden of cases | `.vgrid` met `.vcard` en logo (`assets/img/logos/`, eenkleurig merkblauw) |
+| Onderzoek: wat onderzocht, gezien, ontwerpkeuze | `.flow` met `.flow-row` |
+| Klantquote | `.pull` (blauw blok) of `.quotes` |
+| Belangrijke noot of disclaimer | `.callout` (of `.callout.slim`) |
+| Kerncijfers of begrippen | `uitleg()` |
+| Veelgestelde vragen | `.faq` met `<details>` |
+
+Afspraken: minstens één visueel blok per sectie van meer dan twee alinea's, een quote of logo's waar die er zijn, en nooit een tekstblok direct onder een rij kaarten zonder ruimte (gebruik `.callout` of een eigen sectie). Nieuwe losse klassen krijgen een eigen naam; `.ticks` bestaat al voor andere pagina's. Logo's: blauw (#1800ad) op transparante achtergrond, getrimd, ongeveer 2x de weergavegrootte.
