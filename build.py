@@ -2424,8 +2424,12 @@ VERHUIZEN_RESEARCH = [
     ("Analytics van de huidige site", "Bezoekers bladeren door lange lijsten en zoeken veel, maar vinden niet snel wat ze zoeken.", "Filters op prijs, formaat en soort, en een zoekfunctie met een formulier als er niets wordt gevonden."),
     ("Google-reviews", "Klanten kopen vanwege de persoonlijke aandacht van de eigenaar. Twijfel over het formaat wordt nu persoonlijk weggenomen, met een filmpje via WhatsApp.", "De eigenaar als gezicht, het formaat altijd zichtbaar, en bij dure stukken een persoonlijke route met een videoafspraak."),
     ("Foutmeldingen in de data", "Bezoekers komen op een foutpagina terecht als een uniek stuk is uitverkocht.", "Uitverkochte producten blijven online, met automatisch gekozen soortgelijke producten."),
-    ("Concurrenten en wetenschappelijk onderzoek", "Bij dure, unieke stukken staan vertrouwen en een rustige, goed scanbare pagina centraal.", "Duidelijke specificaties, reviews en winkelinformatie in de koopflow, en tussenkoppen met kernwoorden."),
+    ("Wetenschappelijk onderzoek", "Bij unieke, tastbare stukken draait het om twijfel wegnemen over formaat, materiaal en echtheid, en om de persoon en het verhaal erachter.", "Formaatbeelden bij de dure stukken, de eigenaar met foto en naam, en eerlijk tonen dat een stuk uniek is, zonder nep-haast."),
+    ("Voorbeelden uit het buitenland", "Bij internationale winkels in unieke interieurstukken staan foto’s, formaat en een persoonlijke route bij dure stukken overal centraal. Op de huidige site ontbreken ze alle drie.", "Grote foto’s, het formaat altijd zichtbaar en een route om persoonlijk contact op te nemen."),
 ]
+VERHUIZEN_STATS = [("97", "Google-reviews gelezen en ingedeeld"), ("24", "Instagram-posts geanalyseerd"), ("8", "principes uit wetenschappelijk onderzoek"), ("2", "voorbeelden uit het buitenland"), ("5", "klanttypen als eerste aanname")]
+VERHUIZEN_SOURCES = [("1", "Webshopdata", "Google Analytics en WooCommerce"), ("2", "Klanten", "Google-reviews en Instagram"), ("3", "Literatuur", "Principes uit onderzoek naar online kopen van unieke stukken"), ("4", "Voorbeelden", "Internationale winkels in unieke interieurstukken")]
+VERHUIZEN_TYPES = ["De dromer", "De interieurstyler", "De cadeaukoper", "De vaste klant", "De zakelijke klant"]
 VERHUIZEN_FROM = ["Lightspeed eCom", "CCV Shop", "JouwWeb", "Mijnwebwinkel", "Wix", "Squarespace", "OpenCart", "PrestaShop", "Gambio", "Oudere Magento"]
 VERHUIZEN_INTEGRATIONS = [("Boekhouding", "check"), ("Voorraadsysteem", "cart"), ("Verzending en pakketdiensten", "bolt"), ("Data-analysetools", "search")]
 VERHUIZEN_SHOPIFY = [
@@ -2475,6 +2479,9 @@ def build_verhuizen():
         f'<div class="flow-row" data-reveal style="--d:{i}"><div><span class="flow-label">Wat we onderzochten</span><b>{a}</b></div><div><span class="flow-label">Wat we zagen</span><p>{b}</p></div><div><span class="flow-label">Wat het ontwerp doet</span><p>{c}</p></div></div>'
         for i, (a, b, c) in enumerate(VERHUIZEN_RESEARCH)
     )
+    stats_html = "".join(f'<div data-reveal style="--d:{i}"><h3>{n}</h3><p>{t}</p></div>' for i, (n, t) in enumerate(VERHUIZEN_STATS))
+    src_html = "".join(f'<div class="src" data-reveal style="--d:{i}"><span class="num">{n}</span><h3>{t}</h3><p>{d}</p></div>' for i, (n, t, d) in enumerate(VERHUIZEN_SOURCES))
+    types_html = "".join(f"<li>{t}</li>" for t in VERHUIZEN_TYPES)
     from_chips = "".join(f"<li>{x}</li>" for x in VERHUIZEN_FROM)
     ticks = lambda items: "".join(f"<li>{x}</li>" for x in items)
     int_chips = "".join(f'<li>{icon(k)}{t}</li>' for t, k in VERHUIZEN_INTEGRATIONS)
@@ -2502,8 +2509,14 @@ def build_verhuizen():
 <div class="callout" data-reveal><h3>Na de oplevering</h3><p>Na de volledige oplevering kun jij, of indien zo afgesproken wij, gebruikmaken van het nieuwe platform. Daar kunnen gebruikersmetingen worden gestart om te onderzoeken hoe je klanten de nieuwe website ervaren. Op basis daarvan ontdekken we thema’s om te verbeteren. Hiervoor bieden we een apart onderzoekstraject en implementatietraject aan, zodat je webshop ook na de lancering steeds verder verbetert. Een webshop is nooit helemaal af, en je concurrentie staat ook niet stil.</p></div></section>
 <section id="onderzoek-voorbeeld"><h2 data-reveal>Zo ziet het onderzoek eruit</h2>
 <p class="lead" data-reveal style="max-width:66ch">Voordat we een pagina ontwerpen, onderzoeken we de shop, de klanten en de branche. Hieronder zie je een verkort voorbeeld uit het project voor <strong>De Gaafste Winkel</strong>, een verhuizing van een WooCommerce-thema naar een nieuw WooCommerce-thema dat beter past bij de klanten: wat we onderzochten, wat we zagen en wat dat in het ontwerp verandert. Het is een voorbeeld van onze werkwijze, geen resultaat.</p>
+<div class="facts proof statstrip" data-reveal style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:28px">{stats_html}</div>
+<div class="srcflow" data-reveal>{src_html}<div class="src-out"><span class="u-label">Het resultaat</span><h3>Een ontwerp dat uit deze bronnen volgt</h3><p>Mobiel eerst, op WooCommerce met het WoodMart-thema.</p></div></div>
+<h3 data-reveal style="margin-top:36px">Van onderzoek naar ontwerpkeuze</h3>
 <div class="flow">{flow_rows}</div>
-<p class="lead" data-reveal style="max-width:66ch">Bij weinig data zijn de bevindingen richtingen en geen bewijs. We toetsen ze daarom in gesprekken met de klant. De oude site één op één overzetten doen we niet.</p></section>
+<h3 data-reveal style="margin-top:36px">Vijf soorten klanten</h3>
+<p class="lead" data-reveal style="max-width:66ch">Uit de reviews en Instagram halen we eerste aannames over soorten klanten. Dat zijn hypotheses die we in gesprekken met de klant toetsen.</p>
+<ul class="chips" data-reveal>{types_html}</ul>
+<p class="lead" data-reveal style="max-width:66ch;margin-top:32px">Bij weinig data zijn de bevindingen richtingen en geen bewijs. We toetsen ze daarom in gesprekken met de klant. De oude site één op één overzetten doen we niet.</p></section>
 <section><h2 data-reveal>Shopify of WooCommerce</h2>
 <p class="lead" data-reveal style="max-width:66ch">We bouwen nieuwe webshops op twee platformen. Welk platform het beste past bij jouw bedrijf bepalen we samen in een eerste kennismakingsgesprek.</p>
 <div class="platforms">

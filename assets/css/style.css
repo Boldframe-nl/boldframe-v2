@@ -752,3 +752,16 @@ ul.ticks.no li::before{content:"×";border:0;transform:none;width:auto;height:au
 .art .callout p{margin:0 0 12px}
 .art .callout p:last-child{margin:0}
 .art .timeline{margin:24px 0 30px;max-width:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+/* Onderzoeksschema: bronnen naar ontwerp */
+.srcflow{display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;gap:0;margin:28px 0 0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.srcflow>div{padding:22px 20px;position:relative}
+.srcflow>div+div{border-left:2px solid var(--line)}
+.srcflow>div+div::before{content:"\2192";position:absolute;left:-13px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--blue);color:var(--onblue);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;z-index:1}
+.src .num{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:color-mix(in srgb,var(--blue) 10%,var(--bg));color:var(--blue);font-weight:900;margin-bottom:10px}
+.srcflow h3{margin:0 0 6px;font-size:18px;font-stretch:108%}
+.srcflow p{margin:0;font-size:14.5px;color:var(--muted)}
+.src-out{background:var(--blue);color:var(--onblue)}
+.src-out p,.src-out .u-label{color:color-mix(in srgb,var(--onblue) 85%,var(--blue))}
+.src-out .u-label{display:block;margin-bottom:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:900px){.srcflow{grid-template-columns:1fr 1fr}.srcflow>div+div{border-left:0}.srcflow>div{border-top:2px solid var(--line)}.srcflow>div+div::before{display:none}.src-out{grid-column:1/-1}}
